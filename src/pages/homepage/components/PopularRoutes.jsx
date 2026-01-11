@@ -4,7 +4,18 @@ import { useNavigate } from 'react-router-dom';
 const PopularRoutes = () => {
   const navigate = useNavigate();
 
-  const popularRoutes = [
+  const routes = [
+  {
+    from: "Delhi",
+    to: "Ludhiana",
+    distance: "310 km",
+    duration: "5-6 hours",
+    price: 6500,
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_12a67aab7-1768010393471.png",
+    imageAlt: "Delhi to Ludhiana taxi route - scenic highway view with modern vehicles",
+    popular: true,
+    link: "/delhi-to-ludhiana"
+  },
   {
     id: 1,
     from: 'Chandigarh',
@@ -122,7 +133,7 @@ const PopularRoutes = () => {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {popularRoutes?.map((route) =>
+          {routes?.map((route) =>
           <div
             key={route?.id}
             onClick={() => handleBookRoute(route)}

@@ -19,6 +19,7 @@ import TourPackageDetails from './pages/tour-package-details';
 import TempoTravellerDetails from './pages/tempo-traveller-details';
 import TempoTravellerBooking from './pages/tempo-traveller-booking';
 import ForceUrbaniaDetails from './pages/force-urbania-details';
+import DelhiToLudhiana from './pages/delhi-to-ludhiana';
 
 const Routes = () => {
   return (
@@ -33,6 +34,7 @@ const Routes = () => {
         <Route path="/contact-support" element={<ContactSupport />} />
         <Route path="/user-dashboard" element={<UserDashboard />} />
         <Route path="/route-details" element={<RouteDetails />} />
+        <Route path="/delhi-to-ludhiana" element={<DelhiToLudhiana />} />
         <Route path="/homepage" element={<Homepage />} />
         <Route path="/service-selection" element={<ServiceSelection />} />
         <Route path="/route-selection" element={<RouteSelection />} />

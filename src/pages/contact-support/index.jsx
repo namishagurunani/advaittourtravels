@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Helmet } from 'react-helmet';
+import SEO from '../../components/SEO';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
 import Icon from '../../components/AppIcon';
@@ -13,6 +13,25 @@ import EmergencyContact from './components/EmergencyContact';
 
 const ContactSupport = () => {
   const [searchQuery, setSearchQuery] = useState('');
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "mainEntity": {
+      "@type": "LocalBusiness",
+      "name": "Advait Travels",
+      "telephone": "+91-79986-66660",
+      "email": "harnamnagpal7@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "h No -39, new shivpuri",
+        "addressLocality": "Ludhiana",
+        "addressRegion": "Punjab",
+        "postalCode": "141008",
+        "addressCountry": "IN"
+      }
+    }
+  };
 
   const contactMethods = [
     {
@@ -115,10 +134,16 @@ const ContactSupport = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Contact & Support - Sardar Travels | 24/7 Customer Service</title>
-        <meta name="description" content="Get in touch with Sardar Travels through WhatsApp, phone, or email. 24/7 customer support for bookings, inquiries, and emergency assistance. Call 7998666660 now." />
-      </Helmet>
+      <SEO 
+        title="Contact Advait Travels - 24/7 Customer Support | Chandigarh Taxi Service"
+        description="Contact Advait Travels for taxi booking support in Chandigarh. Call +91-79986-66660, WhatsApp support, or email us. 24/7 customer service for all your travel needs."
+        keywords="contact Advait Travels, taxi booking support, Chandigarh taxi contact, customer service, 24/7 support, WhatsApp taxi booking, emergency taxi contact"
+        ogTitle="Contact Advait Travels - 24/7 Customer Support | Chandigarh Taxi Service"
+        ogDescription="Contact Advait Travels for taxi booking support in Chandigarh. Call +91-79986-66660, WhatsApp support, or email us. 24/7 customer service for all your travel needs."
+        ogUrl={typeof window !== 'undefined' ? window.location.href : 'https://sardartravels.com/contact-support'}
+        canonicalUrl={typeof window !== 'undefined' ? window.location.href : 'https://sardartravels.com/contact-support'}
+        structuredData={structuredData}
+      />
       <div className="min-h-screen bg-background">
         <Header />
 

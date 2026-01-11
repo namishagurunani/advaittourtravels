@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/SEO';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
 import Icon from '../../components/AppIcon';
@@ -15,6 +16,51 @@ import ServiceTabs from './components/ServiceTabs';
 const ServiceSelection = () => {
   const navigate = useNavigate();
   const [activeService, setActiveService] = useState('one-way');
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Taxi and Transportation Services",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Advait Travels",
+      "telephone": "+91-79986-66660"
+    },
+    "areaServed": {
+      "@type": "State",
+      "name": "Punjab, Haryana, Himachal Pradesh"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Transportation Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "One Way Taxi",
+            "description": "Point to point travel service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Round Trip Taxi",
+            "description": "Complete round trip service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Local Tours",
+            "description": "City exploration and local sightseeing"
+          }
+        }
+      ]
+    }
+  };
 
   const services = [
   {
@@ -530,6 +576,16 @@ const ServiceSelection = () => {
 
   return (
     <>
+      <SEO
+        title="Our Services - Advait Travels | Taxi, Tempo Traveller & Force Urbania Booking"
+        description="Explore comprehensive travel services from Advait Travels: One Way trips, Round trips, Local tours, Tempo Traveller, and luxury Force Urbania. Premium taxi services across North India."
+        keywords="taxi services, one way taxi, round trip cab, local tours, tempo traveller booking, Force Urbania rental, outstation taxi, travel services Chandigarh"
+        structuredData={structuredData}
+        ogTitle="Our Services - Advait Travels | Taxi, Tempo Traveller & Force Urbania Booking"
+        ogDescription="Explore comprehensive travel services from Advait Travels: One Way trips, Round trips, Local tours, Tempo Traveller, and luxury Force Urbania. Premium taxi services across North India."
+        ogUrl="https://www.sardartravels.com/services"
+        canonicalUrl="https://www.sardartravels.com/services"
+      />
       <Helmet>
         <title>Our Services - Sardar Travels | Premium Taxi & Travel Solutions</title>
         <meta name="description" content="Explore our comprehensive range of travel services including One Way trips, Local tours, Round trips, Tempo Traveller, and luxury Force Urbania. Trusted travel companion across North India." />

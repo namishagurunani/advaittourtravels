@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import SEO from '../../components/SEO';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
 import RouteHero from './components/RouteHero';
@@ -24,6 +25,26 @@ const RouteDetails = () => {
     duration: "7-8 hours",
     rating: 4.8,
     startingPrice: 8500
+  };
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "TravelAction",
+    "name": `${routeData?.from} to ${routeData?.to} Taxi Service`,
+    "description": `Book taxi from ${routeData?.from} to ${routeData?.to}. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}`,
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Advait Travels",
+      "telephone": "+91-79986-66660"
+    },
+    "fromLocation": {
+      "@type": "Place",
+      "name": routeData?.from
+    },
+    "toLocation": {
+      "@type": "Place",
+      "name": routeData?.to
+    }
   };
 
   const vehicles = [
@@ -291,36 +312,49 @@ const RouteDetails = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      
-      <main className="pt-16 lg:pt-20">
-        <RouteHero route={routeData} onBookNow={handleBookNow} />
+    <>
+      <SEO 
+        title={`${routeData?.from} to ${routeData?.to} Taxi Service | Book Cab Online - Advait Travels`}
+        description={`Book taxi from ${routeData?.from} to ${routeData?.to} with Advait Travels. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}. Safe, comfortable, and affordable cab booking.`}
+        keywords={`${routeData?.from} to ${routeData?.to} taxi, ${routeData?.from} ${routeData?.to} cab booking, taxi fare ${routeData?.from} ${routeData?.to}, outstation taxi, intercity cab service`}
+        ogTitle={`${routeData?.from} to ${routeData?.to} Taxi Service | Book Cab Online - Advait Travels`}
+        ogDescription={`Book taxi from ${routeData?.from} to ${routeData?.to} with Advait Travels. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}. Safe, comfortable, and affordable cab booking.`}
+        ogUrl={typeof window !== 'undefined' ? window.location.href : ''}
+        canonicalUrl={typeof window !== 'undefined' ? window.location.href : ''}
+        structuredData={structuredData}
+      />
+      <div className="min-h-screen bg-background">
+        <Header />
         
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-16 space-y-12 md:space-y-16 lg:space-y-20">
-          <VehicleOptions vehicles={vehicles} onSelectVehicle={handleSelectVehicle} />
+        <main className="pt-16 lg:pt-20">
+          <RouteHero route={routeData} onBookNow={handleBookNow} />
           
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12" id="booking-section">
-            <div className="lg:col-span-2 space-y-8 md:space-y-12">
-              <RouteInformation routeInfo={routeInfo} />
-              <CustomerReviews reviews={reviews} />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 lg:py-16 space-y-12 md:space-y-16 lg:space-y-20">
+            <VehicleOptions vehicles={vehicles} onSelectVehicle={handleSelectVehicle} />
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12" id="booking-section">
+              <div className="lg:col-span-2 space-y-8 md:space-y-12">
+                <RouteInformation routeInfo={routeInfo} />
+                <CustomerReviews reviews={reviews} />
+              </div>
+              
+              <div className="lg:col-span-1">
+                {showBookingForm &&
+                <BookingForm route={routeData} selectedVehicle={selectedVehicle} />
+                }
+              </div>
             </div>
             
-            <div className="lg:col-span-1">
-              {showBookingForm &&
-              <BookingForm route={routeData} selectedVehicle={selectedVehicle} />
-              }
-            </div>
+            <SafetyFeatures features={safetyFeatures} />
+            
+            <PopularRoutes routes={popularRoutes} currentRoute={routeData} />
           </div>
-          
-          <SafetyFeatures features={safetyFeatures} />
-          
-          <PopularRoutes routes={popularRoutes} currentRoute={routeData} />
-        </div>
-      </main>
-      
-      <Footer />
-    </div>);
+        </main>
+        
+        <Footer />
+      </div>
+    </>
+  );
 
 };
 
