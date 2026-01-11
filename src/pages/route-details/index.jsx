@@ -197,7 +197,7 @@ const RouteDetails = () => {
     avatarAlt: "Professional headshot of Indian man with short black hair wearing blue formal shirt smiling at camera",
     rating: 5,
     date: "2 days ago",
-    comment: "Excellent service! The driver was punctual, professional, and the car was very clean. Made multiple stops as requested without any issues. Highly recommend Sardar Travels for this route."
+    comment: "Excellent service! The driver was punctual, professional, and the car was very clean. Made multiple stops as requested without any issues. Highly recommend Advait Tour and Travels for this route."
   },
   {
     id: 2,
@@ -313,16 +313,16 @@ const RouteDetails = () => {
 
   return (
     <>
-      <SEO 
+      <SEO
         title={`${routeData?.from} to ${routeData?.to} Taxi Service | Book Cab Online - Advait Travels`}
         description={`Book taxi from ${routeData?.from} to ${routeData?.to} with Advait Travels. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}. Safe, comfortable, and affordable cab booking.`}
         keywords={`${routeData?.from} to ${routeData?.to} taxi, ${routeData?.from} ${routeData?.to} cab booking, taxi fare ${routeData?.from} ${routeData?.to}, outstation taxi, intercity cab service`}
         ogTitle={`${routeData?.from} to ${routeData?.to} Taxi Service | Book Cab Online - Advait Travels`}
         ogDescription={`Book taxi from ${routeData?.from} to ${routeData?.to} with Advait Travels. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}. Safe, comfortable, and affordable cab booking.`}
-        ogUrl={typeof window !== 'undefined' ? window.location.href : ''}
-        canonicalUrl={typeof window !== 'undefined' ? window.location.href : ''}
-        structuredData={structuredData}
-      />
+        ogUrl={typeof window !== 'undefined' ? window.location?.href : ''}
+        canonicalUrl={typeof window !== 'undefined' ? window.location?.href : ''}
+        structuredData={structuredData} />
+
       <div className="min-h-screen bg-background">
         <Header />
         
@@ -353,8 +353,8 @@ const RouteDetails = () => {
         
         <Footer />
       </div>
-    </>
-  );
+    </>);
+
 
 };
 

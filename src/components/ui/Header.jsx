@@ -2,41 +2,53 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Icon from '../AppIcon';
 import Button from './Button';
+import CallMeBackPopup from '../CallMeBackPopup';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
+  const [isCallMeBackOpen, setIsCallMeBackOpen] = useState(false);
   const location = useLocation();
 
   // Main navigation items for desktop navbar
   const mainNavItems = [
-    { label: 'Popular Cities', path: '/route-details' },
-    { label: 'Tour Packages', path: '/service-selection' },
-    { label: 'Tempo Traveller', path: '/car-selection' },
-    { label: 'Force Urbania', path: '/car-details' },
-    { label: 'Our Services', path: '/service-selection' },
+    { label: 'Popular Cities', path: '/popular-cities' },
+    { label: 'Tour Packages', path: '/tour-packages' },
+    { label: 'Tempo Traveller', path: '/tempo-traveller' },
+    { label: 'Force Urbania', path: '/force-urbania' },
+  ];
+
+  // Our Services dropdown items
+  const servicesDropdownItems = [
+    { label: 'Local Cab', path: '/local-cab' },
+    { label: 'Self Drive Car Rental Service', path: '/self-drive' },
+    { label: 'Wedding Car', path: '/wedding-car' },
+    { label: 'Yatra', path: '/yatra' },
+    { label: 'Daily Pick & Drop Service', path: '/daily-pick-drop' },
+    { label: 'Corporate Car Rental', path: '/corporate-car-rental' },
+    { label: 'Monthly Cab Service', path: '/monthly-cab-service' },
   ];
 
   // All navigation items for mobile menu
   const navigationItems = [
     { label: 'Home', path: '/homepage' },
-    { label: 'Popular Cities', path: '/route-details' },
-    { label: 'Tour Packages', path: '/service-selection' },
-    { label: 'Tempo Traveller', path: '/car-selection' },
-    { label: 'Force Urbania', path: '/car-details' },
-    { label: 'Local Cab', path: '/service-selection' },
-    { label: 'Self Drive Car Rental', path: '/car-selection' },
-    { label: 'Wedding Car', path: '/car-selection' },
-    { label: 'Yatra', path: '/service-selection' },
-    { label: 'Daily Pick & Drop', path: '/service-selection' },
-    { label: 'Corporate Car Rental', path: '/service-selection' },
-    { label: 'Monthly Cab Service', path: '/service-selection' },
+    { label: 'Popular Cities', path: '/popular-cities' },
+    { label: 'Tour Packages', path: '/tour-packages' },
+    { label: 'Tempo Traveller', path: '/tempo-traveller' },
+    { label: 'Force Urbania', path: '/force-urbania' },
+    { label: 'Local Cab', path: '/local-cab' },
+    { label: 'Self Drive Car Rental', path: '/self-drive' },
+    { label: 'Wedding Car', path: '/wedding-car' },
+    { label: 'Yatra', path: '/yatra' },
+    { label: 'Daily Pick & Drop', path: '/daily-pick-drop' },
+    { label: 'Corporate Car Rental', path: '/corporate-car-rental' },
     { label: 'Our Cabs', path: '/car-selection' },
-    { label: 'Reviews', path: '/contact-support' },
-    { label: 'Blogs', path: '/service-selection' },
-    { label: 'FAQ', path: '/contact-support' },
-    { label: 'About Us', path: '/homepage' },
-    { label: 'Contact Us', path: '/contact-support' },
+    { label: 'Reviews', path: '/reviews' },
+    { label: 'Blogs', path: '/blogs' },
+    { label: 'FAQ', path: '/faq' },
+    { label: 'About Us', path: '/about-us' },
+    { label: 'Contact Us', path: '/contact-us' },
   ];
 
   useEffect(() => {
@@ -81,207 +93,182 @@ const Header = () => {
   };
 
   const handleCallMeBack = () => {
-    window.location.href = '/contact-support';
+    setIsCallMeBackOpen(true);
   };
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled ? 'bg-white shadow-lg' : 'bg-white'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled ? 'bg-white shadow-lg' : 'bg-white/95 backdrop-blur-sm'
         }`}
       >
-        <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
-            {/* Hamburger Menu - Left Side with Yellow Background */}
-            <button
-              onClick={handleMobileMenuToggle}
-              className="p-3 rounded bg-yellow-400 text-gray-900 hover:bg-yellow-500 transition-colors focus-ring lg:hidden"
-              aria-label="Toggle menu"
-              aria-expanded={isMobileMenuOpen}
-            >
-              <Icon name={isMobileMenuOpen ? 'X' : 'Menu'} size={24} strokeWidth={2.5} />
-            </button>
-
-            {/* Logo with Creative Text - Left */}
-            <Link
-              to="/homepage"
-              className="flex items-center gap-2 group ml-0 lg:ml-0"
-              onClick={handleNavClick}
-            >
-              <div className="flex items-center justify-center">
-                <img 
-                  src="/assets/images/image-1768073645428.png" 
-                  alt="Advait Travels Logo" 
-                  className="h-[1.5rem] lg:h-[1.875rem] w-auto object-contain"
-                />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
+            {/* Logo */}
+            <Link to="/" className="flex items-center gap-3 flex-shrink-0">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-400 rounded-full flex items-center justify-center">
+                <Icon name="Car" size={24} className="text-white" />
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl lg:text-3xl font-heading font-bold text-blue-600 tracking-wide leading-tight">
-                  Advait
-                </span>
-                <span className="text-sm lg:text-base font-heading font-medium text-orange-500 tracking-wide leading-tight">
-                  Travels
-                </span>
+                <span className="text-xl font-bold text-gray-900">Advait</span>
+                <span className="text-sm text-blue-600 font-semibold">Travels</span>
               </div>
             </Link>
 
-            {/* Main Navigation Items - Center (visible on desktop) */}
-            <nav className="hidden lg:flex items-center gap-2 flex-1 justify-center">
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center gap-8">
               {mainNavItems?.map((item) => (
                 <Link
-                  key={item?.path + item?.label}
+                  key={item?.path}
                   to={item?.path}
-                  className={`px-4 py-2 rounded font-semibold text-sm transition-all duration-200 whitespace-nowrap uppercase ${
+                  className={`text-sm font-semibold transition-colors duration-200 ${
                     isActivePath(item?.path)
-                      ? 'bg-blue-600 text-white' :'text-gray-800 hover:text-blue-600'
+                      ? 'text-blue-600' :'text-gray-700 hover:text-blue-600'
                   }`}
                 >
                   {item?.label}
                 </Link>
               ))}
-              <button
-                onClick={handleCallMeBack}
-                className="px-4 py-2 rounded font-semibold text-sm transition-all duration-200 whitespace-nowrap uppercase text-gray-800 hover:text-blue-600"
-              >
-                Call Me Back
-              </button>
+              
+              {/* Our Services Dropdown */}
+              <div className="relative">
+                <button
+                  onClick={() => setIsServicesDropdownOpen(!isServicesDropdownOpen)}
+                  className="flex items-center gap-1 text-sm font-semibold text-gray-700 hover:text-blue-600 transition-colors duration-200"
+                >
+                  OUR SERVICES
+                  <Icon name={isServicesDropdownOpen ? "ChevronUp" : "ChevronDown"} size={16} />
+                </button>
+                
+                {isServicesDropdownOpen && (
+                  <div className="absolute top-full right-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+                    {servicesDropdownItems?.map((item) => (
+                      <Link
+                        key={item?.path}
+                        to={item?.path}
+                        onClick={() => setIsServicesDropdownOpen(false)}
+                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-200"
+                      >
+                        {item?.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             </nav>
 
-            {/* Phone Number & WhatsApp - Right Side */}
-            <div className="hidden lg:flex items-center gap-3">
+            {/* Desktop Actions */}
+            <div className="hidden lg:flex items-center gap-4">
               <button
                 onClick={handlePhoneClick}
                 className="flex items-center gap-2 px-4 py-2.5 bg-yellow-400 text-gray-900 rounded font-bold hover:bg-yellow-500 transition-all duration-200"
               >
                 <Icon name="Phone" size={18} />
-                <span className="text-sm">+91-7998666660</span>
+                <span className="text-sm">+91-79986-66660</span>
               </button>
               <Button
                 variant="default"
-                size="default"
-                onClick={handleWhatsAppClick}
-                className="bg-green-500 hover:bg-green-600 text-white font-bold px-5 py-2.5 whatsapp-pulse uppercase text-sm"
+                size="sm"
+                onClick={handleCallMeBack}
+                className="bg-blue-600 hover:bg-blue-700 text-white"
               >
-                WhatsApp
+                Call Me Back
               </Button>
             </div>
 
-            {/* Mobile Phone & WhatsApp */}
-            <div className="flex lg:hidden items-center gap-2">
-              <button
-                onClick={handlePhoneClick}
-                className="p-2.5 bg-yellow-400 text-gray-900 rounded-lg hover:bg-yellow-500 transition-colors"
-                aria-label="Call us"
-              >
-                <Icon name="Phone" size={20} />
-              </button>
-              <button
-                onClick={handleWhatsAppClick}
-                className="p-2.5 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors whatsapp-pulse"
-                aria-label="WhatsApp"
-              >
-                <Icon name="MessageCircle" size={20} />
-              </button>
-            </div>
+            {/* Mobile Menu Button */}
+            <button
+              onClick={handleMobileMenuToggle}
+              className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200"
+              aria-label="Toggle menu"
+            >
+              <Icon name={isMobileMenuOpen ? 'X' : 'Menu'} size={24} className="text-gray-900" />
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Menu Sidebar */}
+      {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div
-          className="fixed inset-0 z-50"
-          role="dialog"
-          aria-modal="true"
-        >
+        <div className="fixed inset-0 z-40 lg:hidden">
           <div
             className="fixed inset-0 bg-black/50 backdrop-blur-sm"
             onClick={handleMobileMenuToggle}
           />
-
-          <div className="fixed inset-y-0 left-0 w-full max-w-sm bg-white shadow-2xl animate-slide-right">
-            <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-blue-600">
-              <div className="flex items-center gap-3">
-                <img 
-                  src="/assets/images/image-1768073645428.png" 
-                  alt="Advait Travels Logo" 
-                  className="w-10 h-10 object-contain"
-                />
-                <span className="text-lg font-heading font-bold text-white">
-                  Advait Travels
-                </span>
+          <div className="fixed top-0 right-0 bottom-0 w-80 bg-white shadow-2xl overflow-y-auto">
+            <div className="p-6">
+              <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center gap-2">
+                  <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-400 rounded-full flex items-center justify-center">
+                    <Icon name="Car" size={20} className="text-white" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-lg font-bold text-gray-900">Advait</span>
+                    <span className="text-xs text-blue-600 font-semibold">Travels</span>
+                  </div>
+                </div>
+                <button
+                  onClick={handleMobileMenuToggle}
+                  className="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200"
+                >
+                  <Icon name="X" size={24} className="text-gray-900" />
+                </button>
               </div>
-              <button
-                onClick={handleMobileMenuToggle}
-                className="p-2 rounded-lg text-white hover:bg-blue-700 transition-colors"
-                aria-label="Close menu"
-              >
-                <Icon name="X" size={24} />
-              </button>
-            </div>
 
-            <nav className="flex flex-col p-4 space-y-2 overflow-y-auto max-h-[calc(100vh-200px)]">
-              {navigationItems?.map((item) => (
-                <Link
-                  key={item?.path + item?.label}
-                  to={item?.path}
-                  onClick={handleNavClick}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-all duration-200 ${
-                    isActivePath(item?.path)
-                      ? 'bg-blue-600 text-white' :'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
-                  }`}
-                >
-                  <span>{item?.label}</span>
-                </Link>
-              ))}
+              <nav className="space-y-2 mb-6">
+                {navigationItems?.map((item) => (
+                  <Link
+                    key={item?.path}
+                    to={item?.path}
+                    onClick={handleNavClick}
+                    className={`block px-4 py-3 rounded-lg font-semibold transition-all duration-200 ${
+                      isActivePath(item?.path)
+                        ? 'bg-blue-50 text-blue-600' :'text-gray-700 hover:bg-gray-50'
+                    }`}
+                  >
+                    {item?.label}
+                  </Link>
+                ))}
+              </nav>
 
-              <div className="pt-4 space-y-3 border-t border-gray-200 mt-4">
-                <Button
-                  variant="default"
-                  size="lg"
-                  onClick={() => {
-                    handleNavClick();
-                    window.location.href = '/route-selection';
-                  }}
-                  fullWidth
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-bold"
-                >
-                  Book Taxi
-                </Button>
+              <div className="space-y-3 pt-6 border-t border-gray-200">
                 <button
                   onClick={handlePhoneClick}
                   className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-all duration-200"
                 >
                   <Icon name="Phone" size={20} />
-                  <span>+91-7998666660</span>
+                  <span>+91-79986-66660</span>
                 </button>
                 <Button
                   variant="default"
                   size="lg"
                   onClick={() => {
-                    handleWhatsAppClick();
+                    handleCallMeBack();
                     handleNavClick();
                   }}
-                  fullWidth
-                  className="bg-green-500 hover:bg-green-600 text-white font-bold whatsapp-pulse"
+                  className="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-900"
                 >
-                  WhatsApp Us
+                  Call Me Back
                 </Button>
+                <button
+                  onClick={handleWhatsAppClick}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-green-500 text-white rounded-lg font-bold hover:bg-green-600 transition-all duration-200"
+                >
+                  <Icon name="MessageCircle" size={20} />
+                  <span>WhatsApp</span>
+                </button>
               </div>
-            </nav>
-
-            <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 bg-gray-50">
-              <p className="text-sm text-center text-gray-600">
-                Your Journey, Our Passion
-              </p>
-              <p className="text-xs text-center text-gray-500 mt-1">
-                © 2026 Advait Travels. All rights reserved.
-              </p>
             </div>
           </div>
         </div>
       )}
+
+      {/* Call Me Back Popup */}
+      <CallMeBackPopup 
+        isOpen={isCallMeBackOpen} 
+        onClose={() => setIsCallMeBackOpen(false)} 
+      />
     </>
   );
 };

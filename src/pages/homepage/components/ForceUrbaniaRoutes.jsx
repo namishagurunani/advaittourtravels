@@ -42,7 +42,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Mussoorie',
     price: '₹ 28800/-',
-    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1f6760f70-1764925492939.png',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_193fd62b8-1768082667331.png",
     alt: 'Mussoorie Queen of Hills with scenic mountain views and lush greenery'
   },
   {
@@ -58,7 +58,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Vaishno Devi',
     price: '₹ 36000/-',
-    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_199c915dc-1768086569057.png',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b9e54d8b-1768083988138.png",
     alt: 'Vaishno Devi temple shrine in mountains with pilgrimage path'
   },
   {
@@ -98,7 +98,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Dehradun',
     price: '₹ 16600/-',
-    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_14acd4653-1768086569390.png',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b204476e-1768083987688.png",
     alt: 'Dehradun valley city with Doon valley views and surrounding hills'
   }];
 

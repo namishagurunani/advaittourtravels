@@ -54,7 +54,7 @@ const SearchResults = () => {
       seats: 6,
       luggage: 5,
       price: 4100,
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1272b017a-1768086569650.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_10c28221a-1768075340455.png",
       imageAlt: 'Kia Carens premium MPV with modern styling and comfortable interiors'
     },
     {
@@ -139,7 +139,7 @@ const SearchResults = () => {
       seats: 6,
       luggage: 5,
       price: 5500,
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1272b017a-1768086569650.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_10c28221a-1768075340455.png",
       imageAlt: 'Kia Carens premium MPV with modern styling and comfortable interiors'
     },
     {
@@ -186,7 +186,7 @@ const SearchResults = () => {
       seats: 6,
       luggage: 5,
       price: 7900,
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1272b017a-1768086569650.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_10c28221a-1768075340455.png",
       imageAlt: 'Kia Carens premium MPV with modern styling and comfortable interiors'
     },
     {

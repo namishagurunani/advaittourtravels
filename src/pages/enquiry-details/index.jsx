@@ -171,7 +171,7 @@ const EnquiryDetails = () => {
                       iconPosition="left"
                       onClick={() => window.open('tel:+917998666660', '_self')}
                     >
-                      Call +91-7998666660
+                      Call +91-79986-66660
                     </Button>
                     <Button
                       variant="outline"

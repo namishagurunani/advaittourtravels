@@ -180,7 +180,7 @@ const BookingSuccess = ({ bookingDetails }) => {
               <li>• Driver details will be shared 2 hours before pickup time</li>
               <li>• Please be ready 10 minutes before scheduled pickup</li>
               <li>• Free cancellation available up to 24 hours before journey</li>
-              <li>• For any changes, contact support at 7998666660</li>
+              <li>• For any changes, contact support at 79986-66660</li>
             </ul>
           </div>
         </div>
@@ -195,7 +195,7 @@ const BookingSuccess = ({ bookingDetails }) => {
             size="default"
             iconName="Phone"
             iconPosition="left"
-            onClick={() => window.open('tel:7998666660', '_self')}
+            onClick={() => window.open('tel:79986-66660', '_self')}
           >
             Call Support
           </Button>

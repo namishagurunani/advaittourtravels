@@ -7,24 +7,23 @@ const Footer = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
 
   const footerLinks = [
-    { label: 'Blogs', path: '/homepage' },
-    { label: 'Reviews', path: '/homepage' },
-    { label: 'FAQ', path: '/contact-support' },
-    { label: 'About Us', path: '/homepage' },
-    { label: 'Contact Us', path: '/contact-support' },
+    { label: 'Blogs', path: '/blogs' },
+    { label: 'Reviews', path: '/reviews' },
+    { label: 'FAQ', path: '/faq' },
+    { label: 'About Us', path: '/about-us' },
+    { label: 'Contact Us', path: '/contact-us' },
   ];
 
   const ourServices = [
-    { label: 'Force Urbania', path: '/force-urbania-details' },
-    { label: 'Tempo Traveller', path: '/tempo-traveller-details' },
-    { label: 'Local Cab', path: '/service-selection' },
-    { label: 'Taxi Tour Packages', path: '/homepage' },
-    { label: 'Self drive car Rental Service', path: '/service-selection' },
-    { label: 'Wedding Car', path: '/service-selection' },
-    { label: 'Yatra', path: '/homepage' },
-    { label: 'Daily Pick and Drop Service', path: '/service-selection' },
-    { label: 'Corporate Car Rental', path: '/service-selection' },
-    { label: 'Monthly Cab Service', path: '/service-selection' },
+    { label: 'Force Urbania', path: '/force-urbania' },
+    { label: 'Tempo Traveller', path: '/tempo-traveller' },
+    { label: 'Local Cab', path: '/local-cab' },
+    { label: 'Taxi Tour Packages', path: '/tour-packages' },
+    { label: 'Self drive car Rental Service', path: '/self-drive' },
+    { label: 'Wedding Car', path: '/wedding-car' },
+    { label: 'Yatra', path: '/yatra' },
+    { label: 'Daily Pick and Drop Service', path: '/daily-pick-drop' },
+    { label: 'Corporate Car Rental', path: '/corporate-car-rental' },
   ];
 
   const handleCallMe = () => {
@@ -43,7 +42,7 @@ const Footer = () => {
               About Us
             </h3>
             <p className="text-sm text-gray-300 leading-relaxed">
-              <span className="font-semibold text-white">Advait Travels</span> is one of the leading tour and travel companies in Chandigarh. With an aim of fulfilling the transportation needs of the customers, we have been providing our clients the best cab booking services
+              <span className="font-semibold text-white">Advait Tour and Travels</span> is one of the leading tour and travel companies in Chandigarh. With an aim of fulfilling the transportation needs of the customers, we have been providing our clients the best cab booking services
             </p>
           </div>
 
@@ -123,7 +122,7 @@ const Footer = () => {
                 {/* Contact Options */}
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-gray-300">
-                    <Icon name="Phone" size={16} className="text-blue-400" />
+                    <Icon name="Phone" size={18} />
                     <span className="text-sm font-semibold">Give a ring</span>
                   </div>
                   <a
@@ -134,7 +133,7 @@ const Footer = () => {
                   </a>
 
                   <div className="flex items-center gap-2 text-gray-300 mt-3">
-                    <Icon name="MessageCircle" size={16} className="text-green-400" />
+                    <Icon name="MessageCircle" size={18} />
                     <span className="text-sm font-semibold">WhatsApp</span>
                   </div>
                   <a
@@ -147,55 +146,47 @@ const Footer = () => {
                   </a>
 
                   <div className="flex items-center gap-2 text-gray-300 mt-3">
-                    <Icon name="Mail" size={16} className="text-red-400" />
-                    <span className="text-sm font-semibold">Get a Quote</span>
+                    <Icon name="Mail" size={18} />
+                    <span className="text-sm font-semibold">Email</span>
                   </div>
                   <a
-                    href="mailto:harnamnagpal7@gmail.com"
-                    className="text-red-400 font-semibold text-sm hover:underline block"
+                    href="mailto:Advaittourtravel666@gmail.com"
+                    className="text-blue-400 font-semibold text-sm hover:underline block break-all"
                   >
-                    harnamnagpal7@gmail.com
+                    Advaittourtravel666@gmail.com
                   </a>
-                </div>
-              </div>
 
-              {/* Contact Details */}
-              <div className="space-y-2 mt-4">
-                <p className="text-sm font-semibold text-white">Contact Details</p>
-                <div className="flex items-start gap-2 text-gray-300">
-                  <Icon name="MapPin" size={16} className="mt-1 flex-shrink-0" />
-                  <p className="text-sm">
-                    h No -39, new shivpuri ludhiana
+                  <div className="flex items-center gap-2 text-gray-300 mt-3">
+                    <Icon name="MapPin" size={18} />
+                    <span className="text-sm font-semibold">Address</span>
+                  </div>
+                  <p className="text-gray-300 text-sm">
+                    New Shivpuri, Ludhiana
                   </p>
                 </div>
-              </div>
-
-              {/* Phone Input and Call Me Button */}
-              <div className="space-y-2 mt-4">
-                <input
-                  type="tel"
-                  placeholder="Enter phone number"
-                  value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(e?.target?.value)}
-                  className="w-full px-4 py-2 rounded-lg border border-gray-300 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <button
-                  onClick={handleCallMe}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
-                >
-                  <Icon name="Phone" size={18} />
-                  Call Me
-                </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Copyright Section */}
-        <div className="mt-12 pt-8 border-t border-gray-800">
-          <p className="text-center text-sm text-gray-400">
-            Advait Travels ©{currentYear} | All rights Reserved.
-          </p>
+        {/* Bottom Bar */}
+        <div className="border-t border-gray-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <p className="text-sm text-gray-400 text-center md:text-left">
+                © {currentYear} <span className="font-semibold text-white">Advait Tour and Travels</span>. All rights reserved.
+              </p>
+              <div className="flex items-center gap-4">
+                <Link to="/faq" className="text-sm text-gray-400 hover:text-white transition-colors duration-200">
+                  FAQ
+                </Link>
+                <span className="text-gray-600">|</span>
+                <Link to="/contact-us" className="text-sm text-gray-400 hover:text-white transition-colors duration-200">
+                  Contact
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

@@ -133,12 +133,10 @@ const TourPackageDetails = () => {
 
   const handleSelectCar = (car) => {
     setSelectedCar(car?.id);
-    navigate('/booking-confirmation', {
+    navigate('/car-details', {
       state: {
         route,
-        vehicle: car,
-        serviceType: 'Tour',
-        days: selectedDay
+        vehicle: car
       }
     });
   };

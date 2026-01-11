@@ -143,11 +143,8 @@ const CarDetails = () => {
         <div className="bg-gradient-journey text-white py-12 md:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold mb-4">
-              {route?.from} to {route?.to} {vehicle?.name} Cab
+              {route?.from} to {route?.to} {vehicle?.name} Cab Fare ₹{vehicle?.price?.toLocaleString('en-IN')}
             </h1>
-            <p className="text-2xl md:text-3xl font-bold text-accent">
-              Fare ₹{vehicle?.price?.toLocaleString('en-IN')}
-            </p>
           </div>
         </div>
 
@@ -345,7 +342,7 @@ const CarDetails = () => {
                       onClick={handleWhatsAppCall}
                       className="whatsapp-pulse"
                     >
-                      +91-7998666660
+                      +91-79986-66660
                     </Button>
                   </div>
                 </div>

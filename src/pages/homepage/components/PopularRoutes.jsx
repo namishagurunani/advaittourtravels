@@ -10,7 +10,7 @@ const PopularRoutes = () => {
     to: "Ludhiana",
     distance: "310 km",
     duration: "5-6 hours",
-    price: 6500,
+    price: 4500,
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_12a67aab7-1768010393471.png",
     imageAlt: "Delhi to Ludhiana taxi route - scenic highway view with modern vehicles",
     popular: true,

@@ -23,7 +23,7 @@ const TourPackages = () => {
     id: 3,
     destination: 'Chandigarh To Mussoorie',
     price: '₹ 7000/-',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1c00fa6ff-1768086569654.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_193fd62b8-1768082667331.png",
     alt: 'Mussoorie Queen of Hills with misty mountains and colonial architecture'
   },
   {
@@ -86,7 +86,7 @@ const TourPackages = () => {
     id: 12,
     destination: 'Chandigarh To Vaishno Devi',
     price: '₹ 10000/-',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1f7c3f3e4-1765108446330.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b9e54d8b-1768083988138.png",
     alt: 'Vaishno Devi temple mountain path with pilgrims and scenic Himalayan views'
   }];
 

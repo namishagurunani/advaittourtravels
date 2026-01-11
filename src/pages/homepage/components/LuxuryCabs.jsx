@@ -5,6 +5,7 @@ import AppImage from '../../../components/AppImage';
 const LuxuryCabs = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [itemsPerView, setItemsPerView] = useState(4);
 
   const luxuryCabs = [
   {
@@ -63,8 +64,23 @@ const LuxuryCabs = () => {
   }];
 
 
-  const itemsPerView = 4;
   const maxIndex = Math.max(0, luxuryCabs?.length - itemsPerView);
+
+  useEffect(() => {
+    const updateItemsPerView = () => {
+      if (window.innerWidth < 640) {
+        setItemsPerView(1);
+      } else if (window.innerWidth < 1024) {
+        setItemsPerView(2);
+      } else {
+        setItemsPerView(4);
+      }
+    };
+
+    updateItemsPerView();
+    window.addEventListener('resize', updateItemsPerView);
+    return () => window.removeEventListener('resize', updateItemsPerView);
+  }, []);
 
   useEffect(() => {
     if (!isAutoPlaying) return;

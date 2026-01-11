@@ -20,6 +20,29 @@ import TempoTravellerDetails from './pages/tempo-traveller-details';
 import TempoTravellerBooking from './pages/tempo-traveller-booking';
 import ForceUrbaniaDetails from './pages/force-urbania-details';
 import DelhiToLudhiana from './pages/delhi-to-ludhiana';
+import PopularCities from './pages/popular-cities';
+import CityDetail from './pages/city-detail';
+import TourPackagesMain from './pages/tour-packages-main';
+import TourPackageCity from './pages/tour-package-city';
+import TempoTravellerMain from './pages/tempo-traveller-main';
+import TempoTravellerCity from './pages/tempo-traveller-city';
+import ForceUrbaniaMain from './pages/force-urbania-main';
+import ForceUrbaniaCity from './pages/force-urbania-city';
+import LocalCabMain from './pages/local-cab-main';
+import LocalCabCity from './pages/local-cab-city';
+import SelfDriveMain from './pages/self-drive-main';
+import SelfDriveCity from './pages/self-drive-city';
+import WeddingCar from './pages/wedding-car';
+import YatraMain from './pages/yatra-main';
+import YatraCity from './pages/yatra-city';
+import YatraBooking from './pages/yatra-booking';
+import DailyPickDrop from './pages/daily-pick-drop';
+import CorporateCarRental from './pages/corporate-car-rental';
+import FAQ from './pages/faq';
+import AboutUs from './pages/about-us';
+import ContactUs from './pages/contact-us';
+import Blogs from './pages/blogs';
+import Reviews from './pages/reviews';
 
 const Routes = () => {
   return (
@@ -46,6 +69,29 @@ const Routes = () => {
         <Route path="/tempo-traveller-details" element={<TempoTravellerDetails />} />
         <Route path="/tempo-traveller-booking" element={<TempoTravellerBooking />} />
         <Route path="/force-urbania-details" element={<ForceUrbaniaDetails />} />
+        <Route path="/popular-cities" element={<PopularCities />} />
+        <Route path="/city/:cityName" element={<CityDetail />} />
+        <Route path="/tour-packages" element={<TourPackagesMain />} />
+        <Route path="/tour-packages/:cityName" element={<TourPackageCity />} />
+        <Route path="/tempo-traveller" element={<TempoTravellerMain />} />
+        <Route path="/tempo-traveller/:cityName" element={<TempoTravellerCity />} />
+        <Route path="/force-urbania" element={<ForceUrbaniaMain />} />
+        <Route path="/force-urbania/:cityName" element={<ForceUrbaniaCity />} />
+        <Route path="/local-cab" element={<LocalCabMain />} />
+        <Route path="/local-cab/:cityName" element={<LocalCabCity />} />
+        <Route path="/self-drive" element={<SelfDriveMain />} />
+        <Route path="/self-drive/:cityName" element={<SelfDriveCity />} />
+        <Route path="/wedding-car" element={<WeddingCar />} />
+        <Route path="/yatra" element={<YatraMain />} />
+        <Route path="/yatra/:cityName" element={<YatraCity />} />
+        <Route path="/yatra-booking/:cityName/:destination" element={<YatraBooking />} />
+        <Route path="/daily-pick-drop" element={<DailyPickDrop />} />
+        <Route path="/corporate-car-rental" element={<CorporateCarRental />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/contact-us" element={<ContactUs />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/reviews" element={<Reviews />} />
         <Route path="*" element={<NotFound />} />
       </RouterRoutes>
       </ErrorBoundary>

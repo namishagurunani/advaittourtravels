@@ -5,6 +5,7 @@ import AppImage from '../../../components/AppImage';
 const CustomerReviews = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [itemsPerView, setItemsPerView] = useState(2);
 
   const reviews = [
   {
@@ -50,9 +51,29 @@ const CustomerReviews = () => {
     review: 'Fantastic service! Used their tempo traveller for a group trip to Dharamshala. Spacious, comfortable, and the driver knew all the best routes. Great value for money. Advait Travels has become our go-to choice for all trips.'
   }];
 
+  // Handle responsive items per view
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setItemsPerView(1); // Mobile: 1 slide
+      } else {
+        setItemsPerView(2); // Tablet/Desktop: 2 slides
+      }
+    };
 
-  const itemsPerView = 2;
+    handleResize(); // Set initial value
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const maxIndex = Math.max(0, reviews?.length - itemsPerView);
+
+  // Reset currentIndex if it exceeds maxIndex when itemsPerView changes
+  useEffect(() => {
+    if (currentIndex > maxIndex) {
+      setCurrentIndex(maxIndex);
+    }
+  }, [maxIndex, currentIndex]);
 
   useEffect(() => {
     if (!isAutoPlaying) return;

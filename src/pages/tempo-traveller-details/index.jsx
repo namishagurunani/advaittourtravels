@@ -59,7 +59,7 @@ const TempoTravellerDetails = () => {
     luggage: 16,
     seats: 16,
     price: 19000,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1e968eef3-1767645976455.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png",
     alt: 'Force Urbania luxury van 16 seater with premium interiors'
   }];
 

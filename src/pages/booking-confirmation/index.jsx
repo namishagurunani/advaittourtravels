@@ -269,7 +269,7 @@ const BookingConfirmation = () => {
               Complete Your Booking
             </h1>
             <p className="text-sm md:text-base text-muted-foreground">
-              Fill in the details below to confirm your journey with Sardar Travels
+              Fill in the details below to confirm your journey with Advait Tour and Travels
             </p>
           </div>
 
@@ -353,9 +353,9 @@ const BookingConfirmation = () => {
                 size="default"
                 iconName="Phone"
                 iconPosition="left"
-                onClick={() => window.open('tel:7998666660', '_self')}
+                onClick={() => window.open('tel:79986-66660', '_self')}
               >
-                7998666660
+                79986-66660
               </Button>
               <Button
                 variant="default"

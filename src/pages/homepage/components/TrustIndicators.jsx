@@ -76,7 +76,7 @@ const TrustIndicators = () => {
           </div>
           
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold text-foreground mb-4">
-            Why Choose Sardar Travels?
+            Why Choose Advait Tour and Travels?
           </h2>
           
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">

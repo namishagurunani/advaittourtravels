@@ -64,7 +64,7 @@ const CarSelection = () => {
       luggage: 5,
       price: 5300,
       features: ['AC', 'Music System', 'GPS', 'Premium Interior'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1272b017a-1768086569650.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_10c28221a-1768075340455.png",
       imageAlt: 'Kia Carens premium MPV with modern styling and comfortable interiors'
     },
     {
@@ -86,7 +86,7 @@ const CarSelection = () => {
       luggage: 6,
       price: 6300,
       features: ['AC', 'Music System', 'GPS', 'Extra Seating'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1661ae2ce-1765191981302.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png",
       imageAlt: 'Toyota Innova Crysta 7 seater variant with driver seat for group travel'
     },
     {
@@ -189,7 +189,7 @@ const CarSelection = () => {
       luggage: 5,
       price: 7500,
       features: ['AC', 'Music System', 'GPS', 'Premium Interior'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1272b017a-1768086569650.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_10c28221a-1768075340455.png",
       imageAlt: 'Kia Carens premium MPV with modern styling and comfortable interiors'
     },
     {
@@ -246,7 +246,7 @@ const CarSelection = () => {
       luggage: 5,
       price: 5500,
       features: ['AC', 'Music System', 'GPS', 'Premium Interior'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1272b017a-1768086569650.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_10c28221a-1768075340455.png",
       imageAlt: 'Kia Carens premium MPV with modern styling and comfortable interiors'
     },
     {
@@ -316,7 +316,7 @@ const CarSelection = () => {
       luggage: 10,
       price: 12000,
       features: ['AC', 'Music System', 'GPS', 'Luxury Interior', 'Premium Comfort'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1661ae2ce-1765191981302.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png",
       imageAlt: 'Force Urbania 13 seater luxury vehicle with premium interiors'
     },
     {
@@ -350,8 +350,8 @@ const CarSelection = () => {
   const handleSelectCar = (vehicle) => {
     navigate('/car-details', {
       state: {
-        route: route,
-        vehicle: vehicle
+        route,
+        vehicle
       }
     });
   };

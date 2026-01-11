@@ -3,15 +3,13 @@ import { Phone } from 'lucide-react';
 
 const FloatingContactButtons = () => {
   const handleWhatsAppClick = () => {
-    // Replace with your WhatsApp number (format: country code + number without + or spaces)
-    const phoneNumber = '919876543210'; // Example: 91 for India + 10 digit number
+    const phoneNumber = '917998666660';
     const message = encodeURIComponent('Hi, I would like to inquire about your taxi services.');
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
   };
 
   const handleCallClick = () => {
-    // Replace with your phone number
-    window.location.href = 'tel:+919876543210';
+    window.location.href = 'tel:+917998666660';
   };
 
   return (

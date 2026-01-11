@@ -34,31 +34,31 @@ const ServiceSelection = () => {
       "@type": "OfferCatalog",
       "name": "Transportation Services",
       "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "One Way Taxi",
-            "description": "Point to point travel service"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Round Trip Taxi",
-            "description": "Complete round trip service"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Local Tours",
-            "description": "City exploration and local sightseeing"
-          }
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "One Way Taxi",
+          "description": "Point to point travel service"
         }
-      ]
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Round Trip Taxi",
+          "description": "Complete round trip service"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Local Tours",
+          "description": "City exploration and local sightseeing"
+        }
+      }]
+
     }
   };
 
@@ -407,7 +407,7 @@ const ServiceSelection = () => {
       avatar: "https://img.rocket.new/generatedImages/rocket_gen_img_111e29bbe-1763294966477.png",
       avatarAlt: "Professional headshot of Indian woman with long black hair wearing traditional red kurta smiling warmly",
       rating: 5,
-      comment: "Used their service for airport transfer. The driver tracked my flight and was waiting when I arrived. Very smooth experience with Sardar Travels.",
+      comment: "Used their service for airport transfer. The driver tracked my flight and was waiting when I arrived. Very smooth experience with Advait Tour and Travels.",
       route: "Chandigarh → Delhi Airport",
       date: "Jan 2026"
     },
@@ -584,10 +584,10 @@ const ServiceSelection = () => {
         ogTitle="Our Services - Advait Travels | Taxi, Tempo Traveller & Force Urbania Booking"
         ogDescription="Explore comprehensive travel services from Advait Travels: One Way trips, Round trips, Local tours, Tempo Traveller, and luxury Force Urbania. Premium taxi services across North India."
         ogUrl="https://www.sardartravels.com/services"
-        canonicalUrl="https://www.sardartravels.com/services"
-      />
+        canonicalUrl="https://www.sardartravels.com/services" />
+
       <Helmet>
-        <title>Our Services - Sardar Travels | Premium Taxi & Travel Solutions</title>
+        <title>Our Services - Advait Tour and Travels | Premium Taxi & Travel Solutions</title>
         <meta name="description" content="Explore our comprehensive range of travel services including One Way trips, Local tours, Round trips, Tempo Traveller, and luxury Force Urbania. Trusted travel companion across North India." />
       </Helmet>
       <div className="min-h-screen bg-background">

@@ -84,7 +84,7 @@ const ForceUrbaniaDetails = () => {
   },
   {
     question: 'How can I book the Force Urbania services with a driver?',
-    answer: 'Booking is simple! Select your preferred Force Urbania from the options above, click "Select Car", fill in your travel details including pickup location and date, and complete the payment. All bookings automatically include an experienced driver. You can also call us at +91-7998666660 for assistance.'
+    answer: 'Booking is simple! Select your preferred Force Urbania from the options above, click "Select Car", fill in your travel details including pickup location and date, and complete the payment. All bookings automatically include an experienced driver. You can also call us at +91-79986-66660 for assistance.'
   },
   {
     question: 'Is driver facility included in Force Urbania rental service?',
@@ -108,7 +108,7 @@ const ForceUrbaniaDetails = () => {
   },
   {
     question: 'Are there discounts for long term rentals?',
-    answer: 'Yes, we offer attractive discounts for long-term rentals and multi-day bookings. Corporate clients, tour operators, and extended family trips qualify for special rates. Contact our team at +91-7998666660 for customized long-term rental quotes and exclusive discounts.'
+    answer: 'Yes, we offer attractive discounts for long-term rentals and multi-day bookings. Corporate clients, tour operators, and extended family trips qualify for special rates. Contact our team at +91-79986-66660 for customized long-term rental quotes and exclusive discounts.'
   },
   {
     question: 'what is the cost of Force Urbania rent from Chandigarh to Manali?',
@@ -486,7 +486,7 @@ const ForceUrbaniaDetails = () => {
               className="inline-flex items-center gap-2 bg-white text-orange-600 font-bold text-xl px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors duration-200 shadow-lg">
 
               <Icon name="Phone" size={24} />
-              +91-7998666660
+              +91-79986-66660
             </a>
           </div>
         </div>

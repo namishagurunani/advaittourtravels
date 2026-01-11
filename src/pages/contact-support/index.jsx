@@ -38,7 +38,7 @@ const ContactSupport = () => {
       icon: 'MessageCircle',
       title: 'WhatsApp Support',
       description: 'Get instant responses on WhatsApp. Chat with our support team for quick assistance.',
-      action: () => window.open('https://wa.me/917998666660?text=Hello%20Sardar%20Travels,%20I%20need%20assistance%20with', '_blank'),
+      action: () => window.open('https://wa.me/917998666660?text=Hello%20Advait%20Tour%20and%20Travels,%20I%20need%20assistance%20with', '_blank'),
       actionLabel: 'Chat on WhatsApp',
       iconColor: '#25D366'
     },
@@ -46,15 +46,15 @@ const ContactSupport = () => {
       icon: 'Phone',
       title: 'Call Us',
       description: 'Speak directly with our customer service representatives. Available 24/7 for your convenience.',
-      action: () => window.open('tel:7998666660', '_self'),
-      actionLabel: 'Call 7998666660',
+      action: () => window.open('tel:79986-66660', '_self'),
+      actionLabel: 'Call 79986-66660',
       iconColor: 'var(--color-primary)'
     },
     {
       icon: 'Mail',
       title: 'Email Support',
       description: 'Send us detailed inquiries via email. We respond within 24 hours on business days.',
-      action: () => window.open('mailto:support@sardartravels.com', '_self'),
+      action: () => window.open('mailto:Advaittourtravel666@gmail.com', '_self'),
       actionLabel: 'Send Email',
       iconColor: 'var(--color-secondary)'
     }
@@ -62,8 +62,8 @@ const ContactSupport = () => {
 
   const faqData = [
     {
-      question: 'How do I book a taxi with Sardar Travels?',
-      answer: 'You can book through our website by selecting your service type, entering pickup and drop locations, choosing date and time, and completing the payment. Alternatively, contact us via WhatsApp at 7998666660 or call us directly for instant booking assistance.'
+      question: 'How do I book a taxi with Advait Tour and Travels?',
+      answer: 'You can book through our website by selecting your service type, entering pickup and drop locations, choosing date and time, and completing the payment. Alternatively, contact us via WhatsApp at 79986-66660 or call us directly for instant booking assistance.'
     },
     {
       question: 'What is your cancellation policy?',
@@ -75,7 +75,7 @@ const ContactSupport = () => {
     },
     {
       question: 'Do you provide services for corporate clients?',
-      answer: 'Absolutely! We offer dedicated corporate travel solutions including bulk booking discounts, monthly billing, priority support, and customized travel packages. Contact our corporate desk at corporate@sardartravels.com for detailed information.'
+      answer: 'Absolutely! We offer dedicated corporate travel solutions including bulk booking discounts, monthly billing, priority support, and customized travel packages. Contact our corporate desk at Advaittourtravel666@gmail.com for detailed information.'
     },
     {
       question: 'What payment methods do you accept?',
@@ -99,7 +99,7 @@ const ContactSupport = () => {
     {
       city: 'Amritsar (Headquarters)',
       address: 'Golden Avenue, Near Golden Temple, Amritsar, Punjab 143001',
-      phone: '7998666660',
+      phone: '79986-66660',
       hours: 'Open 24/7',
       isHeadquarters: true
     },
@@ -129,7 +129,7 @@ const ContactSupport = () => {
   );
 
   const handleCallbackRequest = () => {
-    alert('Callback request feature coming soon! Please call us directly at 7998666660 for immediate assistance.');
+    alert('Callback request feature coming soon! Please call us directly at 79986-66660 for immediate assistance.');
   };
 
   return (
@@ -140,8 +140,8 @@ const ContactSupport = () => {
         keywords="contact Advait Travels, taxi booking support, Chandigarh taxi contact, customer service, 24/7 support, WhatsApp taxi booking, emergency taxi contact"
         ogTitle="Contact Advait Travels - 24/7 Customer Support | Chandigarh Taxi Service"
         ogDescription="Contact Advait Travels for taxi booking support in Chandigarh. Call +91-79986-66660, WhatsApp support, or email us. 24/7 customer service for all your travel needs."
-        ogUrl={typeof window !== 'undefined' ? window.location.href : 'https://sardartravels.com/contact-support'}
-        canonicalUrl={typeof window !== 'undefined' ? window.location.href : 'https://sardartravels.com/contact-support'}
+        ogUrl={typeof window !== 'undefined' ? window.location?.href : 'https://advaittravels.com/contact-support'}
+        canonicalUrl={typeof window !== 'undefined' ? window.location?.href : 'https://advaittravels.com/contact-support'}
         structuredData={structuredData}
       />
       <div className="min-h-screen bg-background">
@@ -321,7 +321,7 @@ const ContactSupport = () => {
                     width="100%"
                     height="100%"
                     loading="lazy"
-                    title="Sardar Travels Headquarters Location"
+                    title="Advait Tour and Travels Headquarters Location"
                     referrerPolicy="no-referrer-when-downgrade"
                     src="https://www.google.com/maps?q=31.6340,74.8723&z=14&output=embed"
                     className="border-0"

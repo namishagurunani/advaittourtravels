@@ -5,10 +5,12 @@ import Footer from '../../components/ui/Footer';
 import { MapPin, Clock, IndianRupee, Star, Phone, Calendar, Users, Shield, Award, CheckCircle } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import Icon from '../../components/AppIcon';
+import { useNavigate } from 'react-router-dom';
 
 
 const DelhiToLudhiana = () => {
   const [selectedVehicle, setSelectedVehicle] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -20,7 +22,7 @@ const DelhiToLudhiana = () => {
     distance: "310 km",
     duration: "5-6 hours",
     rating: 4.9,
-    startingPrice: 6500,
+    startingPrice: 4500,
     reviews: 1250
   };
 
@@ -28,11 +30,11 @@ const DelhiToLudhiana = () => {
     "@context": "https://schema.org",
     "@type": "TravelAction",
     "name": "Delhi to Ludhiana Taxi Service | Book Cab Online",
-    "description": "Book Delhi to Ludhiana taxi with Advait Travels. 310 km journey in 5-6 hours. Starting at ₹6500. 24/7 service, professional drivers, clean vehicles. Best taxi service from Delhi to Ludhiana.",
+    "description": "Book Delhi to Ludhiana taxi with Advait Travels. 310 km journey in 5-6 hours. Starting at ₹4500. 24/7 service, professional drivers, clean vehicles. Best taxi service from Delhi to Ludhiana.",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Advait Travels",
-      "telephone": "+91-79986-66660",
+      "telephone": "+91-7998666660",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "h No -39, new shivpuri",
@@ -68,7 +70,7 @@ const DelhiToLudhiana = () => {
     },
     "offers": {
       "@type": "Offer",
-      "price": "6500",
+      "price": "4500",
       "priceCurrency": "INR"
     }
   };
@@ -80,8 +82,8 @@ const DelhiToLudhiana = () => {
     type: "Swift Dzire, Etios, Xcent",
     capacity: 4,
     luggage: 2,
-    price: 6500,
-    originalPrice: 7500,
+    price: 4500,
+    originalPrice: 5500,
     popular: true,
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_173d38237-1767762796217.png",
     imageAlt: "Sedan taxi for Delhi to Ludhiana route - comfortable 4 seater car",
@@ -94,7 +96,7 @@ const DelhiToLudhiana = () => {
     capacity: 6,
     luggage: 4,
     price: 9500,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_168c294cb-1768102315443.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_10c013def-1768153112071.png",
     imageAlt: "SUV taxi for Delhi to Ludhiana - spacious 6 seater vehicle for family travel",
     features: ["AC", "Music System", "GPS Tracking", "Extra Luggage Space"]
   },
@@ -143,18 +145,26 @@ const DelhiToLudhiana = () => {
 
   const handleBookNow = (vehicle) => {
     setSelectedVehicle(vehicle);
-    window.location.href = `/booking-confirmation?from=Delhi&to=Ludhiana&vehicle=${vehicle?.name}`;
+    navigate('/car-details', {
+      state: {
+        route: {
+          from: 'Delhi',
+          to: 'Ludhiana'
+        },
+        vehicle: vehicle
+      }
+    });
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
       <SEO
-        title="Delhi to Ludhiana Taxi | Book Cab Online ₹6500 | Advait Travels"
-        description="Book Delhi to Ludhiana taxi with Advait Travels. 310 km in 5-6 hours. Starting ₹6500. 24/7 service, professional drivers, clean vehicles. Best taxi service from Delhi to Ludhiana. Call +91-79986-66660"
-        keywords="delhi to ludhiana taxi, delhi to ludhiana cab, taxi from delhi to ludhiana, cab booking delhi to ludhiana, delhi ludhiana taxi fare, delhi to ludhiana taxi service, delhi to ludhiana car rental, delhi to ludhiana outstation taxi, delhi to ludhiana one way taxi, delhi to ludhiana cab booking online"
+        title="Delhi to Ludhiana Taxi | Book Cab Online ₹4500 | Advait Travels"
+        description="Book Delhi to Ludhiana taxi with Advait Travels. 310 km in 5-6 hours. Starting ₹4500. 24/7 service, professional drivers, clean vehicles. Best taxi service from Delhi to Ludhiana. Call +91-7998666660"
+        keywords="delhi to ludhiana taxi, delhi to ludhiana cab, taxi from delhi to ludhiana, cab booking delhi to ludhiana, delhi ludhiana taxi fare, delhi to ludhiana taxi service, delhi to ludhiana car rental, delhi to ludhiana outstation taxi, delhi to ludhiana one way taxi, delhi to ludhiana cab booking online, ludhiana to delhi taxi, ludhiana to delhi cab, taxi from ludhiana to delhi, cab booking ludhiana to delhi, ludhiana delhi taxi fare, ludhiana to delhi taxi service, ludhiana to delhi car rental, ludhiana to delhi outstation taxi, ludhiana to delhi one way taxi"
         canonicalUrl="https://advaitravels.com/delhi-to-ludhiana"
-        ogTitle="Delhi to Ludhiana Taxi | Book Cab Online ₹6500"
-        ogDescription="Book Delhi to Ludhiana taxi. 310 km in 5-6 hours. Starting ₹6500. 24/7 service, professional drivers. Call +91-79986-66660"
+        ogTitle="Delhi to Ludhiana Taxi | Book Cab Online ₹4500"
+        ogDescription="Book Delhi to Ludhiana taxi. 310 km in 5-6 hours. Starting ₹4500. 24/7 service, professional drivers. Call +91-7998666660"
         ogUrl="https://advaitravels.com/delhi-to-ludhiana"
         structuredData={structuredData} />
 
@@ -190,7 +200,7 @@ const DelhiToLudhiana = () => {
                 className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 text-lg">
 
                 <Phone className="w-5 h-5 mr-2" />
-                Call Now: +91-79986-66660
+                Call Now: +91-7998666660
               </Button>
               <Button
                 onClick={() => document.getElementById('vehicles')?.scrollIntoView({ behavior: 'smooth' })}
@@ -370,7 +380,7 @@ const DelhiToLudhiana = () => {
               className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 text-lg">
 
               <Phone className="w-5 h-5 mr-2" />
-              Call: +91-79986-66660
+              Call: +91-7998666660
             </Button>
             <Button
               onClick={() => window.location.href = 'https://wa.me/917998666660'}

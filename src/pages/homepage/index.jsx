@@ -9,6 +9,7 @@ import TempoTravellerRoutes from './components/TempoTravellerRoutes';
 import ForceUrbaniaRoutes from './components/ForceUrbaniaRoutes';
 import LuxuryCabs from './components/LuxuryCabs';
 import TaxiServices from './components/TaxiServices';
+import CustomerReviews from './components/CustomerReviews';
 
 const Homepage = () => {
   useEffect(() => {
@@ -121,6 +122,7 @@ const Homepage = () => {
           <TempoTravellerRoutes />
           <ForceUrbaniaRoutes />
           <LuxuryCabs />
+          <CustomerReviews />
           <TaxiServices />
         </main>
 

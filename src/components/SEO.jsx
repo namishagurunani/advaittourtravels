@@ -2,9 +2,9 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const SEO = ({
-  title = 'Advait Travels - Premium Taxi Booking & Travel Services in Chandigarh',
-  description = 'Book premium taxi services in Chandigarh with Advait Travels. 24/7 airport taxi, Force Urbania, Tempo Traveller, local cabs, and outstation packages. Trusted, safe, and affordable cab booking.',
-  keywords = 'taxi service Chandigarh, cab booking Chandigarh, airport taxi Chandigarh, Force Urbania booking, Tempo Traveller Chandigarh, Chandigarh to Manali taxi, Chandigarh to Delhi cab, outstation taxi, wedding car rental, corporate cab service',
+  title = 'Advait Travels - Premium Taxi Booking & Travel Services | Ludhiana to Delhi, Chandigarh to Haridwar',
+  description = 'Book premium taxi services with Advait Travels. Ludhiana to Delhi taxi, Chandigarh to Haridwar one way cab, book taxi city to city. 24/7 airport taxi, Force Urbania, Tempo Traveller, local cabs, and outstation packages. Trusted, safe, and affordable cab booking.',
+  keywords = 'advait travels, ludhiana to delhi taxi, chandigarh to haridwar one way, book taxi city to city, taxi service Chandigarh, cab booking Chandigarh, airport taxi Chandigarh, Force Urbania booking, Tempo Traveller Chandigarh, Chandigarh to Manali taxi, Chandigarh to Delhi cab, outstation taxi, wedding car rental, corporate cab service, ludhiana taxi service, delhi to chandigarh cab, intercity taxi booking',
   ogTitle,
   ogDescription,
   ogImage = '/assets/images/image-1768073645428.png',
