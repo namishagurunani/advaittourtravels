@@ -58,23 +58,29 @@ const CallMeBackPopup = ({ isOpen, onClose }) => {
 
     setIsSubmitting(true);
 
-    // Simulate API call
+    // Prepare WhatsApp message
+    const message = `Hello! I would like to request a callback.\n\nName: ${formData?.name}\nPhone: ${formData?.countryCode} ${formData?.phone}\nMessage: ${formData?.message}`;
+    
+    // WhatsApp number (replace with your actual WhatsApp number)
+    const whatsappNumber = '917998666660'; // Replace with your WhatsApp number
+    
+    // Create WhatsApp URL
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    
+    // Redirect to WhatsApp
+    window.open(whatsappUrl, '_blank');
+    
+    // Reset form and close popup
     setTimeout(() => {
       setIsSubmitting(false);
-      setSubmitSuccess(true);
-      
-      // Reset form after 2 seconds and close popup
-      setTimeout(() => {
-        setFormData({
-          name: '',
-          countryCode: '+91',
-          phone: '',
-          message: ''
-        });
-        setSubmitSuccess(false);
-        onClose();
-      }, 2000);
-    }, 1000);
+      setFormData({
+        name: '',
+        countryCode: '+91',
+        phone: '',
+        message: ''
+      });
+      onClose();
+    }, 500);
   };
 
   const handleChange = (field, value) => {

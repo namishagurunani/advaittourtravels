@@ -15,56 +15,56 @@ const LocalCabCity = () => {
     window.scrollTo(0, 0);
   }, [cityName]);
 
-  const formattedCityName = cityName?.split('-')?.map(word => word?.charAt(0)?.toUpperCase() + word?.slice(1))?.join(' ');
+  const formattedCityName = cityName?.split('-')?.map((word) => word?.charAt(0)?.toUpperCase() + word?.slice(1))?.join(' ');
 
   const durations = [
-    { id: '4hrs-40km', label: '4 hrs | 40KM' },
-    { id: '8hrs-80km', label: '8 hrs | 80KM' },
-    { id: '12hrs-120km', label: '12 hrs | 120KM' }
-  ];
+  { id: '4hrs-40km', label: '4 hrs | 40KM' },
+  { id: '8hrs-80km', label: '8 hrs | 80KM' },
+  { id: '12hrs-120km', label: '12 hrs | 120KM' }];
+
 
   const vehicles = [
-    {
-      type: 'Maruti Dzire',
-      luggage: 3,
-      seats: 4,
-      price: 3000,
-      image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e',
-      alt: 'White Maruti Dzire sedan car with sleek design parked on city street'
-    },
-    {
-      type: 'Brezza',
-      luggage: 4,
-      seats: 4,
-      price: 3500,
-      image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b',
-      alt: 'Maruti Brezza compact SUV in urban setting with modern design'
-    },
-    {
-      type: 'Maruti Ertiga',
-      luggage: 4,
-      seats: 6,
-      price: 3800,
-      image: 'https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png',
-      alt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors'
-    },
-    {
-      type: 'Innova Crysta',
-      luggage: 6,
-      seats: 6,
-      price: 4500,
-      image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png',
-      alt: 'Toyota Innova Crysta luxury MPV in silver color with premium features'
-    },
-    {
-      type: 'Innova Hycross',
-      luggage: 5,
-      seats: 6,
-      price: 5500,
-      image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png',
-      alt: 'Toyota Innova Hycross latest model with hybrid technology and premium comfort'
-    }
-  ];
+  {
+    type: 'Maruti Dzire',
+    luggage: 3,
+    seats: 4,
+    price: 2000,
+    image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e',
+    alt: 'White Maruti Dzire sedan car with sleek design parked on city street'
+  },
+  {
+    type: 'Brezza',
+    luggage: 4,
+    seats: 4,
+    price: 2400,
+    image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b',
+    alt: 'Maruti Brezza compact SUV in urban setting with modern design'
+  },
+  {
+    type: 'Maruti Ertiga',
+    luggage: 4,
+    seats: 6,
+    price: 2600,
+    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png',
+    alt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors'
+  },
+  {
+    type: 'Innova Crysta',
+    luggage: 6,
+    seats: 6,
+    price: 3000,
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png",
+    alt: 'Toyota Innova Crysta luxury MPV in silver color with premium features'
+  },
+  {
+    type: 'Innova Hycross',
+    luggage: 5,
+    seats: 6,
+    price: 3700,
+    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png',
+    alt: 'Toyota Innova Hycross latest model with hybrid technology and premium comfort'
+  }];
+
 
   const handleSelectCar = (vehicle) => {
     navigate('/car-details', {
@@ -93,8 +93,8 @@ const LocalCabCity = () => {
           "@type": "TaxiService",
           "name": "Advait Tour and Travels",
           "description": `Local cab service in ${formattedCityName}`
-        }}
-      />
+        }} />
+
       <div className="min-h-screen bg-background">
         <Header />
         
@@ -108,18 +108,18 @@ const LocalCabCity = () => {
               
               {/* Duration Tabs */}
               <div className="flex flex-wrap justify-center gap-4">
-                {durations?.map((duration) => (
-                  <button
-                    key={duration?.id}
-                    onClick={() => setSelectedDuration(duration?.id)}
-                    className={`px-6 py-3 rounded-lg font-bold transition-all duration-300 ${
-                      selectedDuration === duration?.id
-                        ? 'bg-yellow-400 text-gray-900' :'bg-white/20 text-white hover:bg-white/30'
-                    }`}
-                  >
+                {durations?.map((duration) =>
+                <button
+                  key={duration?.id}
+                  onClick={() => setSelectedDuration(duration?.id)}
+                  className={`px-6 py-3 rounded-lg font-bold transition-all duration-300 ${
+                  selectedDuration === duration?.id ?
+                  'bg-yellow-400 text-gray-900' : 'bg-white/20 text-white hover:bg-white/30'}`
+                  }>
+
                     {duration?.label}
                   </button>
-                ))}
+                )}
               </div>
             </div>
           </div>
@@ -127,19 +127,19 @@ const LocalCabCity = () => {
           {/* Vehicle Cards */}
           <div className="container mx-auto px-4 mb-16">
             <div className="grid grid-cols-1 gap-6 max-w-6xl mx-auto">
-              {vehicles?.map((vehicle, index) => (
-                <div
-                  key={index}
-                  className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200"
-                >
+              {vehicles?.map((vehicle, index) =>
+              <div
+                key={index}
+                className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200">
+
                   <div className="flex flex-col md:flex-row items-center gap-6 p-6">
                     {/* Vehicle Image */}
                     <div className="w-full md:w-64 h-48 flex-shrink-0">
                       <AppImage
-                        src={vehicle?.image}
-                        alt={vehicle?.alt}
-                        className="w-full h-full object-contain"
-                      />
+                      src={vehicle?.image}
+                      alt={vehicle?.alt}
+                      className="w-full h-full object-contain" />
+
                     </div>
 
                     {/* Vehicle Details */}
@@ -180,16 +180,16 @@ const LocalCabCity = () => {
                           <p className="text-sm text-gray-500">Inc. of Taxes*</p>
                         </div>
                         <button
-                          onClick={() => handleSelectCar(vehicle)}
-                          className="px-8 py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold rounded-lg transition-all duration-200 whitespace-nowrap"
-                        >
+                        onClick={() => handleSelectCar(vehicle)}
+                        className="px-8 py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold rounded-lg transition-all duration-200 whitespace-nowrap">
+
                           Select Car
                         </button>
                       </div>
                     </div>
                   </div>
                 </div>
-              ))}
+              )}
             </div>
           </div>
 
@@ -313,8 +313,8 @@ const LocalCabCity = () => {
               </p>
               <a
                 href="tel:+917998666660"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-white text-blue-600 font-bold text-2xl rounded-full hover:bg-gray-100 transition-colors duration-300"
-              >
+                className="inline-flex items-center gap-3 px-8 py-4 bg-white text-blue-600 font-bold text-2xl rounded-full hover:bg-gray-100 transition-colors duration-300">
+
                 <Phone className="w-6 h-6" />
                 +91-79986-66660
               </a>
@@ -324,8 +324,8 @@ const LocalCabCity = () => {
 
         <Footer />
       </div>
-    </>
-  );
+    </>);
+
 };
 
 export default LocalCabCity;

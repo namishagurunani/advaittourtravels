@@ -78,6 +78,18 @@ const FAQ = () => {
         ogTitle="FAQ - Frequently Asked Questions | Advait Tour and Travels"
         ogDescription="Find answers to frequently asked questions about our taxi services, booking process, and more."
         ogUrl={`${window.location?.origin}/faq`}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": faqData.map(faq => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": faq.answer
+            }
+          }))
+        }}
       />
       <div className="min-h-screen bg-background">
         <Header />

@@ -32,6 +32,7 @@ import LocalCabMain from './pages/local-cab-main';
 import LocalCabCity from './pages/local-cab-city';
 import SelfDriveMain from './pages/self-drive-main';
 import SelfDriveCity from './pages/self-drive-city';
+import SelfDriveEnquiry from './pages/self-drive-enquiry';
 import WeddingCar from './pages/wedding-car';
 import YatraMain from './pages/yatra-main';
 import YatraCity from './pages/yatra-city';
@@ -43,6 +44,9 @@ import AboutUs from './pages/about-us';
 import ContactUs from './pages/contact-us';
 import Blogs from './pages/blogs';
 import Reviews from './pages/reviews';
+import OurCabs from './pages/our-cabs';
+import VehicleDetails from './pages/vehicle-details';
+import RouteDetailsDynamic from './pages/route-details-dynamic';
 
 const Routes = () => {
   return (
@@ -57,6 +61,7 @@ const Routes = () => {
         <Route path="/contact-support" element={<ContactSupport />} />
         <Route path="/user-dashboard" element={<UserDashboard />} />
         <Route path="/route-details" element={<RouteDetails />} />
+        <Route path="/route/:routeSlug" element={<RouteDetailsDynamic />} />
         <Route path="/delhi-to-ludhiana" element={<DelhiToLudhiana />} />
         <Route path="/homepage" element={<Homepage />} />
         <Route path="/service-selection" element={<ServiceSelection />} />
@@ -81,6 +86,7 @@ const Routes = () => {
         <Route path="/local-cab/:cityName" element={<LocalCabCity />} />
         <Route path="/self-drive" element={<SelfDriveMain />} />
         <Route path="/self-drive/:cityName" element={<SelfDriveCity />} />
+        <Route path="/self-drive-enquiry" element={<SelfDriveEnquiry />} />
         <Route path="/wedding-car" element={<WeddingCar />} />
         <Route path="/yatra" element={<YatraMain />} />
         <Route path="/yatra/:cityName" element={<YatraCity />} />
@@ -92,6 +98,8 @@ const Routes = () => {
         <Route path="/contact-us" element={<ContactUs />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/reviews" element={<Reviews />} />
+        <Route path="/our-cabs" element={<OurCabs />} />
+        <Route path="/vehicle-details" element={<VehicleDetails />} />
         <Route path="*" element={<NotFound />} />
       </RouterRoutes>
       </ErrorBoundary>

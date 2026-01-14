@@ -78,39 +78,83 @@ const DelhiToLudhiana = () => {
   const vehicles = [
   {
     id: 1,
-    name: "Sedan",
-    type: "Swift Dzire, Etios, Xcent",
+    name: "Maruti Dzire",
+    type: "Sedan",
     capacity: 4,
-    luggage: 2,
+    luggage: 3,
     price: 4500,
-    originalPrice: 5500,
     popular: true,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_173d38237-1767762796217.png",
-    imageAlt: "Sedan taxi for Delhi to Ludhiana route - comfortable 4 seater car",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1be7fa069-1768328894291.png",
+    imageAlt: "Maruti Dzire taxi for Delhi to Ludhiana route - comfortable 4 seater car",
     features: ["AC", "Music System", "GPS Tracking", "Professional Driver"]
   },
   {
     id: 2,
-    name: "SUV",
-    type: "Innova, Ertiga, Innova Crysta",
-    capacity: 6,
+    name: "Brezza",
+    type: "SUV",
+    capacity: 4,
     luggage: 4,
-    price: 9500,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_10c013def-1768153112071.png",
-    imageAlt: "SUV taxi for Delhi to Ludhiana - spacious 6 seater vehicle for family travel",
-    features: ["AC", "Music System", "GPS Tracking", "Extra Luggage Space"]
+    price: 5400,
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1be7fa069-1768328894291.png",
+    imageAlt: "Brezza SUV for Delhi to Ludhiana - spacious 4 seater vehicle",
+    features: ["AC", "Music System", "GPS Tracking", "Professional Driver"]
   },
   {
     id: 3,
-    name: "Tempo Traveller",
-    type: "12-17 Seater",
-    capacity: 12,
-    luggage: 8,
-    price: 15500,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png",
-    imageAlt: "Tempo Traveller for Delhi to Ludhiana - group travel minibus with 12-17 seats",
-    features: ["AC", "Push Back Seats", "Music System", "Large Luggage Space"]
+    name: "Maruti Ertiga",
+    type: "MUV",
+    capacity: 6,
+    luggage: 4,
+    price: 5900,
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ee6c2ff0-1768328894687.png",
+    imageAlt: "Maruti Ertiga for Delhi to Ludhiana - 6 seater family vehicle",
+    features: ["AC", "Music System", "GPS Tracking", "Professional Driver"]
+  },
+  {
+    id: 4,
+    name: "Kia Carens",
+    type: "MUV",
+    capacity: 6,
+    luggage: 5,
+    price: 6800,
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ee6c2ff0-1768328894687.png",
+    imageAlt: "Kia Carens for Delhi to Ludhiana - premium 6 seater",
+    features: ["AC", "Music System", "GPS Tracking", "Professional Driver"]
+  },
+  {
+    id: 5,
+    name: "Innova Crysta",
+    type: "MUV",
+    capacity: 6,
+    luggage: 6,
+    price: 7700,
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ee6c2ff0-1768328894687.png",
+    imageAlt: "Innova Crysta for Delhi to Ludhiana - premium 6 seater vehicle",
+    features: ["AC", "Music System", "GPS Tracking", "Professional Driver"]
+  },
+  {
+    id: 6,
+    name: "Innova Crysta 7+1",
+    type: "MUV",
+    capacity: 7,
+    luggage: 6,
+    price: 8100,
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ac5f6034-1767621357232.png",
+    imageAlt: "Innova Crysta 7+1 for Delhi to Ludhiana - 7 seater with driver",
+    features: ["AC", "Music System", "GPS Tracking", "Professional Driver"]
+  },
+  {
+    id: 7,
+    name: "Innova Hycross",
+    type: "Premium MUV",
+    capacity: 6,
+    luggage: 5,
+    price: 9500,
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ee6c2ff0-1768328894687.png",
+    imageAlt: "Innova Hycross for Delhi to Ludhiana - premium 6 seater luxury vehicle",
+    features: ["AC", "Music System", "GPS Tracking", "Professional Driver"]
   }];
+
 
 
   const whyChooseUs = [

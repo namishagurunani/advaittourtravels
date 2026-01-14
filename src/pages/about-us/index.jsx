@@ -29,6 +29,12 @@ const AboutUs = () => {
         ogTitle="About Us - Advait Tour and Travels"
         ogDescription="Learn about Advait Tour and Travels, one of the leading tour and travel companies in Chandigarh since 2009."
         ogUrl={`${window.location?.origin}/about-us`}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "name": "About Advait Tour and Travels",
+          "description": "Learn about Advait Tour and Travels, one of the leading tour and travel companies in Chandigarh since 2009."
+        }}
       />
       <div className="min-h-screen bg-background">
         <Header />

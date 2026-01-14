@@ -10,6 +10,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Manali',
     price: '₹ 32400/-',
+    slug: 'chandigarh-manali-urbania',
     image: 'https://images.unsplash.com/photo-1669342623205-470f4ae62681',
     alt: 'Scenic Manali valley with snow-capped mountains and lush green landscapes'
   },
@@ -18,6 +19,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Shimla',
     price: '₹ 13000/-',
+    slug: 'chandigarh-shimla-urbania',
     image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1a81da4db-1766896152231.png',
     alt: 'Beautiful Shimla hill station with colonial architecture and pine trees'
   },
@@ -26,6 +28,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Amritsar',
     price: '₹ 18700/-',
+    slug: 'chandigarh-amritsar-urbania',
     image: 'https://images.unsplash.com/photo-1689141083335-fc7aa682b166',
     alt: 'Golden Temple Amritsar illuminated at night with reflection in sacred pool'
   },
@@ -34,6 +37,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Dalhousie',
     price: '₹ 43200/-',
+    slug: 'chandigarh-dalhousie-urbania',
     image: 'https://img.rocket.new/generatedImages/rocket_gen_img_189f78386-1767172457483.png',
     alt: 'Dalhousie hill station with colonial charm and panoramic mountain views'
   },
@@ -42,6 +46,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Mussoorie',
     price: '₹ 28800/-',
+    slug: 'chandigarh-mussoorie-urbania',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_193fd62b8-1768082667331.png",
     alt: 'Mussoorie Queen of Hills with scenic mountain views and lush greenery'
   },
@@ -50,6 +55,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Himachal Pradesh',
     price: '₹ 21600/-',
+    slug: 'chandigarh-himachal-urbania',
     image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b86084a9-1766126936378.png',
     alt: 'Himachal Pradesh scenic mountain landscapes with valleys and peaks'
   },
@@ -58,6 +64,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Vaishno Devi',
     price: '₹ 36000/-',
+    slug: 'chandigarh-vaishnodevi-urbania',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b9e54d8b-1768083988138.png",
     alt: 'Vaishno Devi temple shrine in mountains with pilgrimage path'
   },
@@ -66,6 +73,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Haridwar',
     price: '₹ 18000/-',
+    slug: 'chandigarh-haridwar-urbania',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1461fdc21-1764653949972.png",
     alt: 'Haridwar Ganga Aarti ceremony with devotees and holy river Ganges'
   },
@@ -74,6 +82,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Char Dham',
     price: '₹ 90000/-',
+    slug: 'chandigarh-chardham-urbania',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1c40fb940-1765108447477.png",
     alt: 'Char Dham pilgrimage sites in Uttarakhand with temple architecture and mountains'
   },
@@ -82,6 +91,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Jaipur',
     price: '₹ 43200/-',
+    slug: 'chandigarh-jaipur-urbania',
     image: 'https://images.unsplash.com/photo-1706715507275-9a53ca05b7b9',
     alt: 'Jaipur Pink City with Hawa Mahal palace and traditional Rajasthani architecture'
   },
@@ -90,6 +100,7 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Agra',
     price: '₹ 43200/-',
+    slug: 'chandigarh-agra-urbania',
     image: "https://images.unsplash.com/photo-1724497397722-92b4bdfd067c",
     alt: 'Taj Mahal in Agra with white marble monument and reflection pool'
   },
@@ -98,20 +109,14 @@ const ForceUrbaniaRoutes = () => {
     from: 'Chandigarh',
     to: 'Dehradun',
     price: '₹ 16600/-',
+    slug: 'chandigarh-dehradun-urbania',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b204476e-1768083987688.png",
     alt: 'Dehradun valley city with Doon valley views and surrounding hills'
   }];
 
 
   const handleBookUrbania = (route) => {
-    navigate('/force-urbania-details', {
-      state: {
-        route: {
-          from: route?.from,
-          to: route?.to
-        }
-      }
-    });
+    navigate(`/route/${route?.slug}`);
   };
 
   return (

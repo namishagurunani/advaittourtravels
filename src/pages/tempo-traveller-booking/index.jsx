@@ -111,7 +111,7 @@ const TempoTravellerBooking = () => {
       // Prepare email template parameters
       const templateParams = {
         to_name: 'Advait Travels',
-        to_email: 'harnamnagpal7@gmail.com',
+        to_email: 'advaittourtravel666@gmail.com',
         business_phone: '7998666660',
         customer_name: formData?.name,
         customer_phone: formData?.phone,
@@ -417,7 +417,7 @@ const TempoTravellerBooking = () => {
                         <div className="space-y-2">
                           <div className="flex items-center gap-2">
                             <Icon name="Mail" size={16} className="text-green-600" />
-                            <span className="text-sm text-foreground">harnamnagpal7@gmail.com ✓</span>
+                            <span className="text-sm text-foreground">advaittourtravel666@gmail.com ✓</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <Icon name="Phone" size={16} className="text-green-600" />
@@ -442,7 +442,7 @@ const TempoTravellerBooking = () => {
                         <div className="space-y-2">
                           <div className="flex items-center gap-2">
                             <Icon name="Mail" size={16} className="text-blue-600" />
-                            <span className="text-sm text-foreground">harnamnagpal7@gmail.com</span>
+                            <span className="text-sm text-foreground">advaittourtravel666@gmail.com</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <Icon name="Phone" size={16} className="text-blue-600" />

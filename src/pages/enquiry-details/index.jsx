@@ -23,7 +23,7 @@ const EnquiryDetails = () => {
   const handleSendToWhatsApp = () => {
     let whatsappMessage = `*Enquiry Details*\n\n`;
     whatsappMessage += `*Route:* ${enquiry?.from} to ${enquiry?.to}\n`;
-    whatsappMessage += `*Vehicle:* ${enquiry?.vehicle?.name}\n`;
+    whatsappMessage += `*Vehicle:* ${enquiry?.vehicle?.name || enquiry?.vehicle?.type || 'Not specified'}\n`;
     whatsappMessage += `*Price:* ₹${enquiry?.price?.toLocaleString('en-IN')} Inc. of Taxes\n`;
     
     if (enquiry?.email) {
@@ -92,7 +92,7 @@ const EnquiryDetails = () => {
                     <div className="flex-1">
                       <p className="text-sm text-muted-foreground mb-1">Selected Vehicle</p>
                       <p className="text-lg font-semibold text-foreground">
-                        {enquiry?.vehicle?.name}
+                        {enquiry?.vehicle?.name || enquiry?.vehicle?.type || 'Not specified'}
                       </p>
                     </div>
                   </div>

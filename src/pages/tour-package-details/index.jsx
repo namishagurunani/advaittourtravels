@@ -67,7 +67,7 @@ const TourPackageDetails = () => {
     luggage: 6,
     seats: 6,
     price: 15300,
-    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_128b5b542-1768145556724.png",
     alt: 'Toyota Innova Crysta luxury MPV in silver color with premium features'
   },
   {

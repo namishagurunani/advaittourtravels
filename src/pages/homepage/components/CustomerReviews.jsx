@@ -6,8 +6,9 @@ const CustomerReviews = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [itemsPerView, setItemsPerView] = useState(2);
+  const [reviews, setReviews] = useState([]);
 
-  const reviews = [
+  const defaultReviews = [
   {
     name: 'Deepak Arora',
     avatar: "https://images.unsplash.com/photo-1708334304775-3e68301e3526",
@@ -50,6 +51,33 @@ const CustomerReviews = () => {
     rating: 5,
     review: 'Fantastic service! Used their tempo traveller for a group trip to Dharamshala. Spacious, comfortable, and the driver knew all the best routes. Great value for money. Advait Travels has become our go-to choice for all trips.'
   }];
+
+  // Load reviews from localStorage on mount
+  useEffect(() => {
+    const savedReviews = localStorage.getItem('advaitTravelsReviews');
+    if (savedReviews) {
+      try {
+        const parsedReviews = JSON.parse(savedReviews);
+        // Get user-submitted reviews (those with image property containing ui-avatars)
+        const userReviews = parsedReviews?.filter((review) => review?.image?.includes('ui-avatars.com'));
+        // Convert user reviews to homepage format
+        const formattedUserReviews = userReviews?.map((review) => ({
+          name: review?.name,
+          avatar: review?.image,
+          alt: `${review?.name} profile picture`,
+          rating: review?.rating,
+          review: review?.review
+        }));
+        // Merge user reviews with default reviews (user reviews first)
+        setReviews([...formattedUserReviews, ...defaultReviews]);
+      } catch (error) {
+        console.error('Error loading reviews:', error);
+        setReviews(defaultReviews);
+      }
+    } else {
+      setReviews(defaultReviews);
+    }
+  }, []);
 
   // Handle responsive items per view
   useEffect(() => {

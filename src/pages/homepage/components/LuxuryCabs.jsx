@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import AppImage from '../../../components/AppImage';
 
 const LuxuryCabs = () => {
+  const navigate = useNavigate();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [itemsPerView, setItemsPerView] = useState(4);
@@ -14,7 +16,7 @@ const LuxuryCabs = () => {
     unit: 'km',
     seaters: 6,
     bags: 5,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_10b3582ff-1764720422661.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_128b5b542-1768145556724.png",
     alt: 'White Toyota Innova Hycross luxury SUV with modern design'
   },
   {
@@ -102,6 +104,20 @@ const LuxuryCabs = () => {
     setCurrentIndex((prev) => prev >= maxIndex ? 0 : prev + 1);
   };
 
+  const handleVehicleClick = (cab) => {
+    navigate('/vehicle-details', {
+      state: {
+        vehicle: {
+          name: cab?.name === 'Ertiga' ? 'Maruti Ertiga' : cab?.name === 'Swift Dzire' ? 'Maruti Dzire' : cab?.name,
+          bags: cab?.bags,
+          seats: cab?.seaters,
+          image: cab?.image,
+          imageAlt: cab?.alt
+        }
+      }
+    });
+  };
+
   return (
     <section className="py-16 bg-gradient-to-b from-blue-50 to-white">
       <div className="container mx-auto px-4">
@@ -148,7 +164,9 @@ const LuxuryCabs = () => {
                 className="flex-shrink-0 px-3"
                 style={{ width: `${100 / itemsPerView}%` }}>
 
-                  <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden">
+                  <div
+                  onClick={() => handleVehicleClick(cab)}
+                  className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden cursor-pointer">
                     {/* Image */}
                     <div className="relative h-48 bg-gradient-to-br from-blue-100 to-blue-50">
                       <AppImage

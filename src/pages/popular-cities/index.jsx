@@ -16,7 +16,7 @@ const PopularCities = () => {
   const cities = [
   {
     name: 'Chandigarh',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_18497d434-1766311204682.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1dab7fc8f-1768337149171.png",
     alt: 'Rock Garden sculpture in Chandigarh - famous tourist attraction with colorful mosaic art'
   },
   {
@@ -41,17 +41,17 @@ const PopularCities = () => {
   },
   {
     name: 'Haridwar',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1f872346c-1768153112144.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1be9d0262-1768145557671.png",
     alt: 'Har Ki Pauri ghat in Haridwar with evening aarti ceremony'
   },
   {
     name: 'Patiala',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1a909a45f-1768153113608.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_14f5d8b44-1768145561104.png",
     alt: 'Qila Mubarak fort in Patiala with traditional Punjabi architecture'
   },
   {
     name: 'Mohali',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1c6efb8d5-1768153111662.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_15117a63c-1768145557796.png",
     alt: 'Modern cityscape of Mohali with cricket stadium'
   },
   {

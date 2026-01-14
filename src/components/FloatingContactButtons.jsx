@@ -14,10 +14,10 @@ const FloatingContactButtons = () => {
 
   return (
     <>
-      {/* WhatsApp Button - Left Side */}
+      {/* WhatsApp Button - Left Side - Mobile Only */}
       <button
         onClick={handleWhatsAppClick}
-        className="fixed left-4 bottom-20 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
+        className="fixed left-4 bottom-4 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 lg:hidden"
         aria-label="Contact us on WhatsApp"
       >
         <svg
@@ -30,10 +30,10 @@ const FloatingContactButtons = () => {
         </svg>
       </button>
 
-      {/* Call Button - Right Side */}
+      {/* Call Button - Right Side - Mobile Only */}
       <button
         onClick={handleCallClick}
-        className="fixed right-4 bottom-20 z-50 w-14 h-14 bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
+        className="fixed right-4 bottom-4 z-50 w-14 h-14 bg-blue-600 hover:bg-blue-700 rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 lg:hidden"
         aria-label="Call us"
       >
         <Phone className="w-7 h-7 text-white" />

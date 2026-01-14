@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import SEO from '../../components/SEO';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
@@ -12,14 +12,31 @@ import TaxiServices from './components/TaxiServices';
 import CustomerReviews from './components/CustomerReviews';
 
 const Homepage = () => {
+  const [showIntroVideo, setShowIntroVideo] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    
+    // Check if intro video has been shown in this session
+    const hasSeenIntro = sessionStorage.getItem('hasSeenIntro');
+    
+    if (!hasSeenIntro) {
+      setShowIntroVideo(true);
+      
+      // Hide video after 3 seconds
+      const timer = setTimeout(() => {
+        setShowIntroVideo(false);
+        sessionStorage.setItem('hasSeenIntro', 'true');
+      }, 3000);
+      
+      return () => clearTimeout(timer);
+    }
   }, []);
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": "Advait Travels",
+    "name": "Advait Tour and Travels",
     "image": `${window.location?.origin}/assets/images/image-1768073645428.png`,
     "@id": window.location?.origin,
     "url": window.location?.origin,
@@ -27,7 +44,7 @@ const Homepage = () => {
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "h No -39, new shivpuri",
+      "streetAddress": "New Shivpuri",
       "addressLocality": "Ludhiana",
       "addressRegion": "Punjab",
       "postalCode": "141008",
@@ -35,8 +52,8 @@ const Homepage = () => {
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 30.7333,
-      "longitude": 76.7794
+      "latitude": 30.9010,
+      "longitude": 75.8573
     },
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
@@ -68,8 +85,24 @@ const Homepage = () => {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Airport Taxi Service",
-            "description": "24/7 airport taxi hire service in Chandigarh"
+            "name": "Ludhiana to Delhi Taxi Service",
+            "description": "24/7 Ludhiana to Delhi taxi hire service with professional drivers"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Delhi to Ludhiana Cab Service",
+            "description": "Reliable Delhi to Ludhiana cab booking service"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Chandigarh to Haridwar One Way",
+            "description": "One way taxi service from Chandigarh to Haridwar"
           }
         },
         {
@@ -87,14 +120,6 @@ const Homepage = () => {
             "name": "Tempo Traveller",
             "description": "Comfortable tempo traveller for outstation trips"
           }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Outstation Taxi",
-            "description": "Reliable outstation cab booking services"
-          }
         }
       ]
     }
@@ -103,15 +128,31 @@ const Homepage = () => {
   return (
     <>
       <SEO
-        title="Advait Travels - Best Taxi Service in Chandigarh | 24/7 Cab Booking"
-        description="Book premium taxi services in Chandigarh with Advait Travels. 24/7 airport taxi, Force Urbania, Tempo Traveller, local cabs, and outstation packages to Manali, Delhi, Shimla, Amritsar. Trusted, safe, and affordable cab booking."
-        keywords="taxi service Chandigarh, cab booking Chandigarh, airport taxi Chandigarh, online cab booking, Force Urbania booking, Tempo Traveller Chandigarh, Chandigarh to Manali taxi, Chandigarh to Delhi cab, Chandigarh to Shimla taxi, outstation taxi, wedding car rental, corporate cab service, 24/7 taxi service"
-        ogTitle="Advait Travels - Best Taxi Service in Chandigarh | Book Now"
-        ogDescription="Trusted taxi service provider in Chandigarh. Book airport taxi, Force Urbania, Tempo Traveller, and outstation cabs. Available 24/7 with experienced drivers."
+        title="Advait Tour and Travels - Best Taxi Service in Ludhiana | Ludhiana to Delhi Taxi | 24/7 Cab Booking | Call +91-79986-66660"
+        description="Book premium taxi services in Ludhiana with Advait Tour and Travels. Ludhiana to Delhi taxi, Delhi to Ludhiana cab, Chandigarh to Haridwar one way, book taxi city to city. Best cab service in Ludhiana. 24/7 airport taxi, Force Urbania, Tempo Traveller. Call +91-79986-66660"
+        keywords="advait tour and travels, ludhiana to delhi taxi, delhi to ludhiana cab, chandigarh to haridwar one way, book taxi city to city, best cab service in ludhiana, taxi service Ludhiana, cab booking Ludhiana, airport taxi Ludhiana, Force Urbania booking, Tempo Traveller Ludhiana, outstation taxi, 7998666660, 79986-66660"
+        ogTitle="Advait Tour and Travels - Best Taxi Service in Ludhiana | Book Now"
+        ogDescription="Trusted taxi service provider in Ludhiana. Book Ludhiana to Delhi taxi, Delhi to Ludhiana cab, Chandigarh to Haridwar one way. Available 24/7 with experienced drivers. Call +91-79986-66660"
         ogUrl={window.location?.origin}
         canonicalUrl={window.location?.origin}
         structuredData={structuredData}
       />
+      
+      {/* Intro Video Overlay */}
+      {showIntroVideo && (
+        <div className="fixed inset-0 z-[100] bg-black flex items-center justify-center">
+          <video
+            autoPlay
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src="/assets/videos/intro.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      )}
+      
       <div className="min-h-screen bg-background">
         <Header />
         

@@ -152,15 +152,15 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative bg-gradient-to-br from-blue-500 via-blue-400 to-cyan-300 min-h-[450px] flex items-center pt-20 lg:pt-24 pb-12">
+    <section className="relative bg-gradient-to-br from-blue-500 via-blue-400 to-cyan-300 min-h-[450px] flex items-center pt-24 md:pt-20 lg:pt-24 pb-12">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Tab Navigation */}
-        <div className="flex flex-wrap justify-center gap-3 mb-8">
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6 sm:mb-8">
           {serviceTypes?.map((service) => (
             <button
               key={service?.id}
               onClick={() => setActiveTab(service?.id)}
-              className={`px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-300 ${
+              className={`px-3 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-300 ${
                 activeTab === service?.id
                   ? 'bg-white text-gray-800 shadow-lg'
                   : 'bg-white/20 text-white hover:bg-white/30'
@@ -176,7 +176,7 @@ const HeroSection = () => {
           <div className="flex flex-col lg:flex-row items-stretch gap-0">
             {activeTab === 'local' ? (
               /* LOCAL Tab - Choose City Field */
-              (<div className="flex-1 p-4 border-b lg:border-b-0 lg:border-r border-gray-200 relative" ref={cityDropdownRef}>
+              (<div className="flex-1 p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-gray-200 relative" ref={cityDropdownRef}>
                 <label className="text-xs text-gray-500 uppercase mb-1 block">Choose City</label>
                 <div className="flex items-center gap-2">
                   <input
@@ -189,7 +189,7 @@ const HeroSection = () => {
                       setShowCityDropdown(true);
                     }}
                     onFocus={() => setShowCityDropdown(true)}
-                    className="text-2xl font-bold text-gray-900 w-full outline-none placeholder:text-gray-400"
+                    className="text-lg sm:text-2xl font-bold text-gray-900 w-full outline-none placeholder:text-gray-400"
                   />
                 </div>
                 {showCityDropdown && (
@@ -214,7 +214,7 @@ const HeroSection = () => {
               /* Other Tabs - FROM/TO Fields */
               (<>
                 {/* FROM Field */}
-                <div className="flex-1 p-4 border-b lg:border-b-0 lg:border-r border-gray-200 relative" ref={fromDropdownRef}>
+                <div className="flex-1 p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-gray-200 relative" ref={fromDropdownRef}>
                   <label className="text-xs text-gray-500 uppercase mb-1 block">Pickup City</label>
                   <div className="flex items-center gap-2">
                     <input
@@ -227,7 +227,7 @@ const HeroSection = () => {
                         setShowFromDropdown(true);
                       }}
                       onFocus={() => setShowFromDropdown(true)}
-                      className="text-2xl font-bold text-gray-900 w-full outline-none placeholder:text-gray-400"
+                      className="text-lg sm:text-2xl font-bold text-gray-900 w-full outline-none placeholder:text-gray-400"
                     />
                   </div>
                   {showFromDropdown && (
@@ -255,7 +255,7 @@ const HeroSection = () => {
                   </div>
                 </div>
                 {/* TO Field */}
-                <div className="flex-1 p-4 border-b lg:border-b-0 lg:border-r border-gray-200 relative" ref={toDropdownRef}>
+                <div className="flex-1 p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-gray-200 relative" ref={toDropdownRef}>
                   <label className="text-xs text-gray-500 uppercase mb-1 block">Drop-off-City</label>
                   <div className="flex items-center gap-2">
                     <input
@@ -268,7 +268,7 @@ const HeroSection = () => {
                         setShowToDropdown(true);
                       }}
                       onFocus={() => setShowToDropdown(true)}
-                      className="text-2xl font-bold text-gray-900 w-full outline-none placeholder:text-gray-400"
+                      className="text-lg sm:text-2xl font-bold text-gray-900 w-full outline-none placeholder:text-gray-400"
                     />
                   </div>
                   {showToDropdown && (
@@ -293,7 +293,7 @@ const HeroSection = () => {
             )}
 
             {/* Date Field */}
-            <div className="flex-1 p-4 border-b lg:border-b-0 lg:border-r border-gray-200">
+            <div className="flex-1 p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-gray-200">
               <label className="text-xs text-gray-500 uppercase mb-1 block">{activeTab === 'local' ? 'Pickup' : 'Pickup'}</label>
               <input
                 value={formData?.date}
@@ -319,7 +319,7 @@ const HeroSection = () => {
 
             {/* Return Date Field - Only for Round Trip */}
             {activeTab === 'roundtrip' && (
-              <div className="flex-1 p-4 border-b lg:border-b-0 lg:border-r border-gray-200">
+              <div className="flex-1 p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-gray-200">
                 <label className="text-xs text-gray-500 uppercase mb-1 block">Return</label>
                 <input
                   value={formData?.returnDate}
@@ -345,7 +345,7 @@ const HeroSection = () => {
             />
 
             {/* Time Field */}
-            <div className="flex-1 p-4 border-b lg:border-b-0 lg:border-r border-gray-200">
+            <div className="flex-1 p-3 sm:p-4 border-b lg:border-b-0 lg:border-r border-gray-200">
               <label className="text-xs text-gray-500 uppercase mb-1 block">Time</label>
               <div 
                 className="flex items-center gap-2 cursor-pointer"

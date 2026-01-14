@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
-import Icon from '../../components/AppIcon';
+
 import Image from '../../components/AppImage';
 import Button from '../../components/ui/Button';
-import Input from '../../components/ui/Input';
+
 
 const CarDetails = () => {
   const navigate = useNavigate();
@@ -115,13 +115,11 @@ const CarDetails = () => {
   const specs = carSpecifications?.[vehicle?.name] || carSpecifications?.['Maruti Dzire'];
 
   const handleBookNow = () => {
-    navigate('/enquiry-details', {
+    navigate('/self-drive-enquiry', {
       state: {
         from: route?.from,
         to: route?.to,
         vehicle: vehicle,
-        email: email,
-        message: message,
         price: vehicle?.price
       }
     });
@@ -137,182 +135,111 @@ const CarDetails = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white flex flex-col">
       <Header />
-      <main className="flex-1">
-        <div className="bg-gradient-journey text-white py-12 md:py-16">
+      <main className="flex-1 pt-20 md:pt-24">
+        <div className="bg-gradient-journey text-gray-900 py-4 md:py-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold mb-4">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold">
               {route?.from} to {route?.to} {vehicle?.name} Cab Fare ₹{vehicle?.price?.toLocaleString('en-IN')}
             </h1>
           </div>
         </div>
 
-        <section className="py-12 md:py-16 lg:py-20">
+        <section className="py-4 md:py-6 lg:py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-2 space-y-8">
-                <div className="bg-card rounded-xl border border-border p-6 md:p-8">
-                  <div className="text-center mb-6">
-                    <h2 className="text-2xl font-heading font-bold text-foreground mb-2">
-                      Advait Tour & Travels
-                    </h2>
-                  </div>
-                  
-                  <div className="aspect-video overflow-hidden rounded-lg mb-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+              {/* Left Side - Car Image and Specifications */}
+              <div className="lg:col-span-2">
+                <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6 md:p-8">
+                  {/* Car Image */}
+                  <div className="bg-white rounded-lg mb-6 flex items-center justify-center p-4">
                     <Image
                       src={vehicle?.image}
                       alt={vehicle?.imageAlt}
-                      className="w-full h-full object-cover"
+                      className="w-full max-w-2xl h-auto object-contain"
                     />
                   </div>
                   
-                  <h3 className="text-2xl font-heading font-bold text-foreground mb-6">
+                  {/* Car Name */}
+                  <h2 className="text-2xl md:text-3xl font-heading font-bold text-gray-900 mb-6">
                     {vehicle?.name}
-                  </h3>
+                  </h2>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                      <Icon name="Users" size={20} className="text-primary mt-1" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Seating Capacity</p>
-                        <p className="text-base font-semibold text-foreground">{specs?.seatingCapacity}</p>
-                      </div>
+                  {/* Specifications Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Seating Capacity :</p>
+                      <p className="text-sm font-semibold text-gray-900">{specs?.seatingCapacity}</p>
                     </div>
                     
-                    <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                      <Icon name="Wind" size={20} className="text-primary mt-1" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">AC</p>
-                        <p className="text-base font-semibold text-foreground">{specs?.ac}</p>
-                      </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">AC :</p>
+                      <p className="text-sm font-semibold text-gray-900">{specs?.ac}</p>
                     </div>
                     
-                    <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                      <Icon name="Wind" size={20} className="text-primary mt-1" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Rear AC Vents</p>
-                        <p className="text-base font-semibold text-foreground">{specs?.rearAcVents}</p>
-                      </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Rear Ac Vents :</p>
+                      <p className="text-sm font-semibold text-gray-900">{specs?.rearAcVents}</p>
                     </div>
                     
-                    <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                      <Icon name="Fuel" size={20} className="text-primary mt-1" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Fuel Type</p>
-                        <p className="text-base font-semibold text-foreground">{specs?.fuelType}</p>
-                      </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Fuel Type :</p>
+                      <p className="text-sm font-semibold text-gray-900">{specs?.fuelType}</p>
                     </div>
                     
-                    <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                      <Icon name="Briefcase" size={20} className="text-primary mt-1" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Luggage Carrier</p>
-                        <p className="text-base font-semibold text-foreground">{specs?.luggageCarrier}</p>
-                      </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Luggage Carrier :</p>
+                      <p className="text-sm font-semibold text-gray-900">{specs?.luggageCarrier}</p>
                     </div>
                     
-                    <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                      <Icon name="Smartphone" size={20} className="text-primary mt-1" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Phone Charger</p>
-                        <p className="text-base font-semibold text-foreground">{specs?.phoneCharger}</p>
-                      </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Phone Charger :</p>
+                      <p className="text-sm font-semibold text-gray-900">{specs?.phoneCharger}</p>
                     </div>
                     
-                    <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                      <Icon name="Music" size={20} className="text-primary mt-1" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Music System</p>
-                        <p className="text-base font-semibold text-foreground">{specs?.musicSystem}</p>
-                      </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Music System :</p>
+                      <p className="text-sm font-semibold text-gray-900">{specs?.musicSystem}</p>
                     </div>
                     
-                    <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                      <Icon name="Cigarette" size={20} className="text-error mt-1" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Smoking Allowed</p>
-                        <p className="text-base font-semibold text-foreground">{specs?.smokingAllowed}</p>
-                      </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Smoking Allowed :</p>
+                      <p className="text-sm font-semibold text-gray-900">{specs?.smokingAllowed}</p>
                     </div>
                     
-                    <div className="flex items-start gap-3 p-4 bg-muted rounded-lg">
-                      <Icon name="Dog" size={20} className="text-primary mt-1" />
-                      <div>
-                        <p className="text-sm text-muted-foreground">Pet Allowed</p>
-                        <p className="text-base font-semibold text-foreground">{specs?.petAllowed}</p>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="mt-6 p-4 bg-warning/10 border border-warning/20 rounded-lg">
-                    <div className="flex items-start gap-3">
-                      <Icon name="AlertCircle" size={20} className="text-warning mt-1" />
-                      <div>
-                        <p className="text-sm font-semibold text-foreground mb-1">Airport Parking Charges</p>
-                        <p className="text-sm text-muted-foreground">{specs?.airportParking}</p>
-                      </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <p className="text-xs text-gray-600 mb-1">Pet Allowed :</p>
+                      <p className="text-sm font-semibold text-gray-900">{specs?.petAllowed}</p>
                     </div>
                   </div>
                 </div>
               </div>
               
+              {/* Right Side - Booking Details Card */}
               <div className="lg:col-span-1">
-                <div className="bg-card rounded-xl border border-border p-6 sticky top-24 space-y-6">
-                  <h3 className="text-xl font-heading font-bold text-foreground">
+                <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6 sticky top-24">
+                  <h3 className="text-xl md:text-2xl font-heading font-bold text-gray-900 mb-6">
                     Booking Details
                   </h3>
                   
-                  <div className="space-y-4">
-                    <div>
-                      <label className="text-sm text-muted-foreground mb-2 block">From:</label>
-                      <Input
-                        type="text"
-                        value={route?.from}
-                        readOnly
-                        className="bg-muted"
-                      />
+                  <div className="space-y-4 mb-6">
+                    <div className="pb-4 border-b border-gray-200">
+                      <p className="text-sm text-gray-600 mb-2">From:</p>
+                      <p className="text-base font-semibold text-gray-900">{route?.from}</p>
                     </div>
                     
-                    <div>
-                      <label className="text-sm text-muted-foreground mb-2 block">To:</label>
-                      <Input
-                        type="text"
-                        value={route?.to}
-                        readOnly
-                        className="bg-muted"
-                      />
+                    <div className="pb-4 border-b border-gray-200">
+                      <p className="text-sm text-gray-600 mb-2">To:</p>
+                      <p className="text-base font-semibold text-gray-900">{route?.to}</p>
                     </div>
                     
-                    <div>
-                      <label className="text-sm text-muted-foreground mb-2 block">Email (Optional):</label>
-                      <Input
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e?.target?.value)}
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="text-sm text-muted-foreground mb-2 block">Message:</label>
-                      <textarea
-                        placeholder="Enter your message or special requirements"
-                        value={message}
-                        onChange={(e) => setMessage(e?.target?.value)}
-                        rows={4}
-                        className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary resize-none"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="text-sm text-muted-foreground mb-2 block">Price:</label>
-                      <div className="p-3 bg-primary/10 rounded-lg">
-                        <p className="text-2xl font-bold text-primary">
-                          ₹{vehicle?.price?.toLocaleString('en-IN')}
-                        </p>
-                        <p className="text-xs text-muted-foreground mt-1">Inc. of Taxes*</p>
-                      </div>
+                    <div className="pb-4">
+                      <p className="text-sm text-gray-600 mb-2">Price:</p>
+                      <p className="text-2xl font-bold text-gray-900">
+                        ₹{vehicle?.price?.toLocaleString('en-IN')}
+                      </p>
+                      <p className="text-xs text-gray-500 mt-1">Inc. of Taxes*</p>
                     </div>
                   </div>
                   
@@ -321,30 +248,10 @@ const CarDetails = () => {
                     size="lg"
                     fullWidth
                     onClick={handleBookNow}
-                    className="bg-action hover:bg-action/90"
+                    className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold text-base py-3 rounded-lg shadow-md transition-all duration-200"
                   >
-                    Send Enquiry
+                    Book Now
                   </Button>
-                  
-                  <div className="pt-6 border-t border-border text-center space-y-3">
-                    <p className="text-sm font-semibold text-foreground">
-                      We're here for you 24/7!
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      Give us a call anytime
-                    </p>
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      fullWidth
-                      iconName="Phone"
-                      iconPosition="left"
-                      onClick={handleWhatsAppCall}
-                      className="whatsapp-pulse"
-                    >
-                      +91-79986-66660
-                    </Button>
-                  </div>
                 </div>
               </div>
             </div>

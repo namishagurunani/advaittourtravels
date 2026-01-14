@@ -20,7 +20,7 @@ const SelfDriveCity = () => {
   const vehicles = [
   {
     name: 'Maruti Dzire',
-    price: 5000,
+    price: 2500,
     baggage: 3,
     seater: 4,
     image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e',
@@ -40,10 +40,10 @@ const SelfDriveCity = () => {
   },
   {
     name: 'Innova Crysta',
-    price: 10000,
+    price: 5500,
     baggage: 6,
     seater: 6,
-    image: "https://images.unsplash.com/photo-1651742425034-8bf38f70f746",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png",
     alt: 'Toyota Innova Crysta luxury MPV in silver color with premium features',
     details: {
       seatingCapacity: '6+1',
@@ -60,7 +60,7 @@ const SelfDriveCity = () => {
   },
   {
     name: 'Maruti Ertiga',
-    price: 5000,
+    price: 2800,
     baggage: 4,
     seater: 6,
     image: 'https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png',
@@ -80,10 +80,10 @@ const SelfDriveCity = () => {
   },
   {
     name: 'Fortuner',
-    price: 9000,
+    price: 7000,
     baggage: 5,
     seater: 6,
-    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png',
+    image: "https://images.unsplash.com/photo-1651742425034-8bf38f70f746",
     alt: 'Toyota Fortuner luxury SUV with powerful performance and premium interiors',
     details: {
       seatingCapacity: '6+1',
@@ -100,7 +100,7 @@ const SelfDriveCity = () => {
   },
   {
     name: 'Innova Hycross',
-    price: 9000,
+    price: 6500,
     baggage: 5,
     seater: 6,
     image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png',
@@ -120,7 +120,7 @@ const SelfDriveCity = () => {
   },
   {
     name: 'Brezza',
-    price: 5500,
+    price: 3000,
     baggage: 4,
     seater: 4,
     image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b',
@@ -140,7 +140,7 @@ const SelfDriveCity = () => {
   },
   {
     name: 'Urbania',
-    price: 15000,
+    price: 12000,
     baggage: 9,
     seater: 12,
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1e968eef3-1767645976455.png",
@@ -205,7 +205,7 @@ const SelfDriveCity = () => {
   };
 
   const handleEnquiry = (vehicle) => {
-    navigate('/contact-support', {
+    navigate('/self-drive-enquiry', {
       state: {
         vehicle,
         city: formattedCityName,

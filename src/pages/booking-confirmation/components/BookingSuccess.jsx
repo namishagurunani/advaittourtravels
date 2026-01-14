@@ -44,7 +44,7 @@ const BookingSuccess = ({ bookingDetails }) => {
             Booking Confirmed!
           </h2>
           <p className="text-sm md:text-base text-muted-foreground">
-            Your journey is all set. We've sent confirmation details to your email and mobile.
+            Your journey is all set. We've sent confirmation details to your email and mobile. For any queries, contact us at advaittourtravel666@gmail.com or call +91-79986-66660.
           </p>
         </div>
 
@@ -180,7 +180,7 @@ const BookingSuccess = ({ bookingDetails }) => {
               <li>• Driver details will be shared 2 hours before pickup time</li>
               <li>• Please be ready 10 minutes before scheduled pickup</li>
               <li>• Free cancellation available up to 24 hours before journey</li>
-              <li>• For any changes, contact support at 79986-66660</li>
+              <li>• For any changes, contact support at +91-79986-66660 or email advaittourtravel666@gmail.com</li>
             </ul>
           </div>
         </div>

@@ -44,6 +44,12 @@ const ContactUs = () => {
         ogTitle="Contact Us - Advait Tour and Travels"
         ogDescription="Get in touch with Advait Tour and Travels for all your taxi booking needs. Available 24/7."
         ogUrl={`${window.location?.origin}/contact-us`}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "name": "Contact Us - Advait Tour and Travels",
+          "description": "Contact Advait Tour and Travels for taxi booking inquiries"
+        }}
       />
       <div className="min-h-screen bg-background">
         <Header />

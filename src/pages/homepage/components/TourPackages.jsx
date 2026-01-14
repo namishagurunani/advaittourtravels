@@ -9,6 +9,7 @@ const TourPackages = () => {
     id: 1,
     destination: 'Chandigarh To Dalhousie',
     price: '₹ 9000/-',
+    slug: 'chandigarh-dalhousie',
     image: "https://images.unsplash.com/photo-1684703155964-295375d953a4",
     alt: 'Scenic view of Dalhousie hill station with snow-capped mountains and pine forests'
   },
@@ -16,6 +17,7 @@ const TourPackages = () => {
     id: 2,
     destination: 'Chandigarh To Dharamshala',
     price: '₹ 7000/-',
+    slug: 'chandigarh-dharamshala',
     image: "https://images.unsplash.com/photo-1724650116699-fefc18baf2e9",
     alt: 'Beautiful Dharamshala landscape with Tibetan monasteries and Himalayan backdrop'
   },
@@ -23,6 +25,7 @@ const TourPackages = () => {
     id: 3,
     destination: 'Chandigarh To Mussoorie',
     price: '₹ 7000/-',
+    slug: 'chandigarh-mussoorie',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_193fd62b8-1768082667331.png",
     alt: 'Mussoorie Queen of Hills with misty mountains and colonial architecture'
   },
@@ -30,6 +33,7 @@ const TourPackages = () => {
     id: 4,
     destination: 'Chandigarh To Nainital',
     price: '₹ 13200/-',
+    slug: 'chandigarh-nainital',
     image: "https://images.unsplash.com/photo-1725030121608-cad875019e01",
     alt: 'Nainital lake surrounded by hills with boats and scenic mountain views'
   },
@@ -37,6 +41,7 @@ const TourPackages = () => {
     id: 5,
     destination: 'Chandigarh To Himachal Pradesh',
     price: '₹ 7000/-',
+    slug: 'chandigarh-himachal',
     image: "https://images.unsplash.com/photo-1442949471470-e4fc71555d6b",
     alt: 'Himachal Pradesh mountain valleys with green meadows and snow peaks'
   },
@@ -44,6 +49,7 @@ const TourPackages = () => {
     id: 6,
     destination: 'Chandigarh To Amritsar',
     price: '₹ 7000/-',
+    slug: 'chandigarh-amritsar',
     image: 'https://images.unsplash.com/photo-1689141083335-fc7aa682b166',
     alt: 'Golden Temple Amritsar illuminated at night with reflection in sacred pool'
   },
@@ -51,6 +57,7 @@ const TourPackages = () => {
     id: 7,
     destination: 'Chandigarh To Delhi',
     price: '₹ 6000/-',
+    slug: 'chandigarh-delhi',
     image: 'https://images.unsplash.com/photo-1647243293830-23881332919e',
     alt: 'Delhi India Gate monument with surrounding gardens and pathways'
   },
@@ -58,6 +65,7 @@ const TourPackages = () => {
     id: 8,
     destination: 'Chandigarh To Agra',
     price: '₹ 12000/-',
+    slug: 'chandigarh-agra',
     image: "https://images.unsplash.com/photo-1724497397722-92b4bdfd067c",
     alt: 'Taj Mahal Agra white marble monument with reflection pool and gardens'
   },
@@ -65,6 +73,7 @@ const TourPackages = () => {
     id: 9,
     destination: 'Chandigarh To Char Dham',
     price: '₹ 25000/-',
+    slug: 'chandigarh-chardham',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1c40fb940-1765108447477.png",
     alt: 'Char Dham pilgrimage sites with temple architecture in Himalayan mountains'
   },
@@ -72,6 +81,7 @@ const TourPackages = () => {
     id: 10,
     destination: 'Chandigarh To Haridwar',
     price: '₹ 6000/-',
+    slug: 'chandigarh-haridwar',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1461fdc21-1764653949972.png",
     alt: 'Haridwar Ganga Aarti with devotees and holy river Ganges'
   },
@@ -79,6 +89,7 @@ const TourPackages = () => {
     id: 11,
     destination: 'Chandigarh To Jaipur',
     price: '₹ 12000/-',
+    slug: 'chandigarh-jaipur',
     image: "https://images.unsplash.com/photo-1706715507275-9a53ca05b7b9",
     alt: 'Jaipur Pink City with Hawa Mahal palace and traditional Rajasthani architecture'
   },
@@ -86,21 +97,14 @@ const TourPackages = () => {
     id: 12,
     destination: 'Chandigarh To Vaishno Devi',
     price: '₹ 10000/-',
+    slug: 'chandigarh-vaishnodevi',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b9e54d8b-1768083988138.png",
     alt: 'Vaishno Devi temple mountain path with pilgrims and scenic Himalayan views'
   }];
 
 
   const handleBookTour = (tour) => {
-    const [from, to] = tour?.destination?.split(' To ');
-    navigate('/tour-package-details', {
-      state: {
-        route: {
-          from: from,
-          to: to
-        }
-      }
-    });
+    navigate(`/route/${tour?.slug}`);
   };
 
   return (

@@ -53,7 +53,7 @@ const CarSelection = () => {
       luggage: 4,
       price: 4600,
       features: ['AC', 'Music System', 'GPS', 'Spacious'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png",
       imageAlt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors'
     },
     {
@@ -75,7 +75,7 @@ const CarSelection = () => {
       luggage: 6,
       price: 6000,
       features: ['AC', 'Music System', 'GPS', 'Luxury Seats'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_128b5b542-1768145556724.png",
       imageAlt: 'Toyota Innova Crysta luxury MPV in silver color with premium features'
     },
     {
@@ -143,7 +143,7 @@ const CarSelection = () => {
       luggage: 6,
       price: 3000,
       features: ['AC', 'Music System', 'GPS', 'Luxury Seats'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_128b5b542-1768145556724.png",
       imageAlt: 'Toyota Innova Crysta luxury MPV in silver color with premium features'
     }],
 
@@ -235,7 +235,7 @@ const CarSelection = () => {
       luggage: 4,
       price: 4800,
       features: ['AC', 'Music System', 'GPS', 'Spacious'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png",
       imageAlt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors'
     },
     {

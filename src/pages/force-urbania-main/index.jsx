@@ -15,10 +15,10 @@ const ForceUrbaniaMain = () => {
 
   const cities = [
   { name: 'Amritsar', image: 'https://images.unsplash.com/photo-1689141083335-fc7aa682b166', alt: 'Golden Temple in Amritsar illuminated at night with reflection in holy pool' },
-  { name: 'Chandigarh', image: 'https://img.rocket.new/generatedImages/rocket_gen_img_18497d434-1766311204682.png', alt: 'Rock Garden sculpture in Chandigarh - famous tourist attraction' },
+  { name: 'Chandigarh', image: "https://img.rocket.new/generatedImages/rocket_gen_img_1dab7fc8f-1768337149171.png", alt: 'Rock Garden sculpture in Chandigarh - famous tourist attraction' },
   { name: 'Delhi', image: "https://images.unsplash.com/photo-1703083664356-a15a04d42e4c", alt: 'India Gate monument in Delhi at sunset with reflection' },
-  { name: 'Mohali', image: "https://img.rocket.new/generatedImages/rocket_gen_img_1c6efb8d5-1768153111662.png", alt: 'Modern cityscape of Mohali with cricket stadium' },
-  { name: 'Patiala', image: "https://img.rocket.new/generatedImages/rocket_gen_img_1a909a45f-1768153113608.png", alt: 'Qila Mubarak fort in Patiala with traditional Punjabi architecture' }];
+  { name: 'Mohali', image: "https://img.rocket.new/generatedImages/rocket_gen_img_15117a63c-1768145557796.png", alt: 'Modern cityscape of Mohali with cricket stadium' },
+  { name: 'Patiala', image: "https://img.rocket.new/generatedImages/rocket_gen_img_14f5d8b44-1768145561104.png", alt: 'Qila Mubarak fort in Patiala with traditional Punjabi architecture' }];
 
 
   const handleViewRoutes = (cityName) => {

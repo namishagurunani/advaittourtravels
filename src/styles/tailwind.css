@@ -123,6 +123,15 @@
   .font-accent {
     font-family: 'Playfair Display', serif;
   }
+
+  /* Global padding for fixed header */
+  body {
+    @apply pt-16;
+  }
+  
+  main {
+    @apply pt-4;
+  }
 }
 
 @layer components {
@@ -229,5 +238,104 @@
   /* Focus Visible */
   .focus-ring {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+
+  /* Animated color shift for Call button (Blue shades) */
+  @keyframes colorShiftBlue {
+    0% {
+      background-color: #3b82f6;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+    }
+    25% {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.8);
+    }
+    50% {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 0 25px rgba(29, 78, 216, 1);
+    }
+    75% {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.8);
+    }
+    100% {
+      background-color: #3b82f6;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+    }
+  }
+
+  /* Animated color shift for WhatsApp button (Green shades) */
+  @keyframes colorShiftGreen {
+    0% {
+      background-color: #10b981;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+    }
+    25% {
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(5, 150, 105, 0.8);
+    }
+    50% {
+      background-color: #047857;
+      color: #ffffff;
+      box-shadow: 0 0 25px rgba(4, 120, 87, 1);
+    }
+    75% {
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(5, 150, 105, 0.8);
+    }
+    100% {
+      background-color: #10b981;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+    }
+  }
+
+  /* Animated color shift for Book Now button (Yellow shades) */
+  @keyframes colorShiftYellow {
+    0% {
+      background-color: #fbbf24;
+      color: #1f2937;
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+    }
+    25% {
+      background-color: #f59e0b;
+      color: #1f2937;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.8);
+    }
+    50% {
+      background-color: #d97706;
+      color: #ffffff;
+      box-shadow: 0 0 25px rgba(217, 119, 6, 1);
+    }
+    75% {
+      background-color: #f59e0b;
+      color: #1f2937;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.8);
+    }
+    100% {
+      background-color: #fbbf24;
+      color: #1f2937;
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+    }
+  }
+
+  .animate-color-shift-blue {
+    animation: colorShiftBlue 3s ease-in-out infinite;
+  }
+
+  .animate-color-shift-green {
+    animation: colorShiftGreen 3s ease-in-out infinite;
+  }
+
+  .animate-color-shift-yellow {
+    animation: colorShiftYellow 3s ease-in-out infinite;
   }
 }

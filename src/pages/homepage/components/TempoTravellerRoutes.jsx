@@ -10,6 +10,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Amritsar',
     price: '₹ 14000/-',
+    slug: 'chandigarh-amritsar-tempo',
     image: 'https://images.unsplash.com/photo-1689141083335-fc7aa682b166',
     alt: 'Golden Temple Amritsar illuminated at night with reflection in sacred pool'
   },
@@ -18,6 +19,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Dalhousie',
     price: '₹ 33600/-',
+    slug: 'chandigarh-dalhousie-tempo',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_189f78386-1767172457483.png",
     alt: 'Dalhousie hill station with colonial charm and panoramic mountain views'
   },
@@ -26,6 +28,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Delhi',
     price: '₹ 14000/-',
+    slug: 'chandigarh-delhi-tempo',
     image: 'https://images.unsplash.com/photo-1647243293830-23881332919e',
     alt: 'Delhi India Gate monument with surrounding gardens and pathways'
   },
@@ -34,6 +37,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Dharamshala',
     price: '₹ 21000/-',
+    slug: 'chandigarh-dharamshala-tempo',
     image: "https://images.unsplash.com/photo-1689343075610-aa77066f3df5",
     alt: 'Dharamshala mountain town with Tibetan monasteries and Himalayan backdrop'
   },
@@ -42,6 +46,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Mussoorie',
     price: '₹ 22400/-',
+    slug: 'chandigarh-mussoorie-tempo',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_193fd62b8-1768082667331.png",
     alt: 'Mussoorie Queen of Hills with scenic mountain views and lush greenery'
   },
@@ -50,6 +55,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Shimla',
     price: '₹ 16800/-',
+    slug: 'chandigarh-shimla-tempo',
     image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1a81da4db-1766896152231.png',
     alt: 'Beautiful Shimla hill station with colonial architecture and pine trees'
   },
@@ -58,6 +64,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Vaishno Devi',
     price: '₹ 30800/-',
+    slug: 'chandigarh-vaishnodevi-tempo',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b9e54d8b-1768083988138.png",
     alt: 'Vaishno Devi temple shrine in mountains with pilgrimage path'
   },
@@ -66,6 +73,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Manali',
     price: '₹ 21000/-',
+    slug: 'chandigarh-manali-tempo',
     image: "https://images.unsplash.com/photo-1669342623205-470f4ae62681",
     alt: 'Scenic Manali valley with snow-capped mountains and lush green landscapes'
   },
@@ -74,6 +82,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Himachal Pradesh',
     price: '₹ 19600/-',
+    slug: 'chandigarh-himachal-tempo',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b86084a9-1766126936378.png",
     alt: 'Himachal Pradesh scenic mountain landscapes with valleys and peaks'
   },
@@ -82,6 +91,7 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Jaipur',
     price: '₹ 33600/-',
+    slug: 'chandigarh-jaipur-tempo',
     image: "https://images.unsplash.com/photo-1706715507275-9a53ca05b7b9",
     alt: 'Jaipur Pink City with Hawa Mahal palace and traditional Rajasthani architecture'
   },
@@ -90,20 +100,14 @@ const TempoTravellerRoutes = () => {
     from: 'Chandigarh',
     to: 'Dehradun',
     price: '₹ 19600/-',
+    slug: 'chandigarh-dehradun-tempo',
     image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b204476e-1768083987688.png",
     alt: 'Dehradun valley city with Doon valley views and surrounding hills'
   }];
 
 
   const handleBookTempo = (route) => {
-    navigate('/tempo-traveller-details', {
-      state: {
-        route: {
-          from: route?.from,
-          to: route?.to
-        }
-      }
-    });
+    navigate(`/route/${route?.slug}`);
   };
 
   return (

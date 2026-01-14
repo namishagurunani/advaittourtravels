@@ -42,7 +42,7 @@ const Footer = () => {
               About Us
             </h3>
             <p className="text-sm text-gray-300 leading-relaxed">
-              <span className="font-semibold text-white">Advait Tour and Travels</span> is one of the leading tour and travel companies in Chandigarh. With an aim of fulfilling the transportation needs of the customers, we have been providing our clients the best cab booking services
+              <span className="font-semibold text-white">Advait Tour and Travels</span> is one of the leading tour and travel companies in Ludhiana. With an aim of fulfilling the transportation needs of the customers, we have been providing our clients the best cab booking services
             </p>
           </div>
 
