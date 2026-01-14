@@ -29,18 +29,18 @@ const YatraBooking = () => {
 
 
   const vehicles = [
-  { type: 'Maruti Dzire', luggage: 3, seats: 4, price: 12000, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1f77d6e8f-1765716729759.png", alt: 'White Maruti Dzire sedan car with sleek design parked on city street' },
-  { type: 'Toyota Etios', luggage: 3, seats: 4, price: 13200, image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e', alt: 'Toyota Etios sedan car for comfortable travel' },
-  { type: 'Brezza', luggage: 4, seats: 4, price: 14400, image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b', alt: 'Maruti Brezza compact SUV in urban setting with modern design' },
-  { type: 'Maruti Ertiga', luggage: 4, seats: 6, price: 15600, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png', alt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors' },
-  { type: 'Innova Crysta', luggage: 6, seats: 6, price: 20400, image: "https://images.unsplash.com/photo-1651742425034-8bf38f70f746", alt: 'Toyota Innova Crysta luxury MPV in silver color with premium features' },
-  { type: 'Innova Hycross', luggage: 5, seats: 6, price: 25200, image: "https://img.rocket.new/generatedImages/rocket_gen_img_128b5b542-1768145556724.png", alt: 'Toyota Innova Hycross latest model with hybrid technology and premium comfort' },
-  { type: 'Tempo Traveller', luggage: 8, seats: 12, price: 33600, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'White tempo traveller 12 seater minibus for group travel' },
-  { type: 'Tempo Traveller', luggage: 15, seats: 17, price: 36000, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'White tempo traveller 17 seater for large group travel' },
-  { type: 'Fortuner', luggage: 5, seats: 6, price: 42000, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png', alt: 'Toyota Fortuner luxury SUV with powerful performance and premium interiors' },
-  { type: 'Urbania', luggage: 9, seats: 12, price: 43200, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1e968eef3-1767645976455.png", alt: 'Force Urbania luxury van for group travel with premium interiors' },
-  { type: 'Force Urbania', luggage: 16, seats: 16, price: 45600, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png', alt: 'Force Urbania 16 seater luxury van with premium interiors' },
-  { type: 'Tempo Traveller', luggage: 15, seats: 25, price: 45600, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'Extra large tempo traveller 25 seater for large group travel' }];
+  { type: 'Maruti Dzire', luggage: 3, seats: 4, price: 38000, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1f77d6e8f-1765716729759.png", alt: 'White Maruti Dzire sedan car with sleek design parked on city street' },
+  { type: 'Toyota Etios', luggage: 3, seats: 4, price: 41800, image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e', alt: 'Toyota Etios sedan car for comfortable travel' },
+  { type: 'Brezza', luggage: 4, seats: 4, price: 45600, image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b', alt: 'Maruti Brezza compact SUV in urban setting with modern design' },
+  { type: 'Maruti Ertiga', luggage: 4, seats: 6, price: 49400, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png', alt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors' },
+  { type: 'Innova Crysta', luggage: 6, seats: 6, price: 61600, image: "https://images.unsplash.com/photo-1651742425034-8bf38f70f746", alt: 'Toyota Innova Crysta luxury MPV in silver color with premium features' },
+  { type: 'Innova Hycross', luggage: 5, seats: 6, price: 79800, image: "https://img.rocket.new/generatedImages/rocket_gen_img_128b5b542-1768145556724.png", alt: 'Toyota Innova Hycross latest model with hybrid technology and premium comfort' },
+  { type: 'Tempo Traveller', luggage: 8, seats: 12, price: 106400, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'White tempo traveller 12 seater minibus for group travel' },
+  { type: 'Tempo Traveller', luggage: 15, seats: 17, price: 114000, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'White tempo traveller 17 seater for large group travel' },
+  { type: 'Fortuner', luggage: 5, seats: 6, price: 133000, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png', alt: 'Toyota Fortuner luxury SUV with powerful performance and premium interiors' },
+  { type: 'Urbania', luggage: 9, seats: 12, price: 136800, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1e968eef3-1767645976455.png", alt: 'Force Urbania luxury van for group travel with premium interiors' },
+  { type: 'Force Urbania', luggage: 16, seats: 16, price: 144400, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png', alt: 'Force Urbania 16 seater luxury van with premium interiors' },
+  { type: 'Tempo Traveller', luggage: 15, seats: 25, price: 144400, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'Extra large tempo traveller 25 seater for large group travel' }];
 
 
   const tempoTravellerRoute = {
