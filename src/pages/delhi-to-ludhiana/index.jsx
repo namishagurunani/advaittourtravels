@@ -30,10 +30,10 @@ const DelhiToLudhiana = () => {
     "@context": "https://schema.org",
     "@type": "TravelAction",
     "name": "Delhi to Ludhiana Taxi Service | Book Cab Online",
-    "description": "Book Delhi to Ludhiana taxi with Advait Travels. 310 km journey in 5-6 hours. Starting at ₹4500. 24/7 service, professional drivers, clean vehicles. Best taxi service from Delhi to Ludhiana.",
+    "description": "Book Delhi to Ludhiana taxi with Advait Tour and Travels. 310 km journey in 5-6 hours. Starting at ₹4500. 24/7 service, professional drivers, clean vehicles. Best taxi service from Delhi to Ludhiana.",
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Advait Travels",
+      "name": "Advait Tour and Travels",
       "telephone": "+91-7998666660",
       "address": {
         "@type": "PostalAddress",
@@ -203,8 +203,8 @@ const DelhiToLudhiana = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <SEO
-        title="Delhi to Ludhiana Taxi | Book Cab Online ₹4500 | Advait Travels"
-        description="Book Delhi to Ludhiana taxi with Advait Travels. 310 km in 5-6 hours. Starting ₹4500. 24/7 service, professional drivers, clean vehicles. Best taxi service from Delhi to Ludhiana. Call +91-7998666660"
+        title="Delhi to Ludhiana Taxi | Book Cab Online ₹4500 | Advait Tour and Travels"
+        description="Book Delhi to Ludhiana taxi with Advait Tour and Travels. 310 km in 5-6 hours. Starting ₹4500. 24/7 service, professional drivers, clean vehicles. Best taxi service from Delhi to Ludhiana. Call +91-7998666660"
         keywords="delhi to ludhiana taxi, delhi to ludhiana cab, taxi from delhi to ludhiana, cab booking delhi to ludhiana, delhi ludhiana taxi fare, delhi to ludhiana taxi service, delhi to ludhiana car rental, delhi to ludhiana outstation taxi, delhi to ludhiana one way taxi, delhi to ludhiana cab booking online, ludhiana to delhi taxi, ludhiana to delhi cab, taxi from ludhiana to delhi, cab booking ludhiana to delhi, ludhiana delhi taxi fare, ludhiana to delhi taxi service, ludhiana to delhi car rental, ludhiana to delhi outstation taxi, ludhiana to delhi one way taxi"
         canonicalUrl="https://advaitravels.com/delhi-to-ludhiana"
         ogTitle="Delhi to Ludhiana Taxi | Book Cab Online ₹4500"
@@ -262,7 +262,7 @@ const DelhiToLudhiana = () => {
       <div className="py-12 bg-white">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-10">
-            Why Choose Advait Travels for Delhi to Ludhiana Taxi?
+            Why Choose Advait Tour and Travels for Delhi to Ludhiana Taxi?
           </h2>
           <div className="grid md:grid-cols-4 gap-6">
             {whyChooseUs?.map((item, index) => {
@@ -355,7 +355,7 @@ const DelhiToLudhiana = () => {
                 The <strong>Delhi to Ludhiana taxi route</strong> is one of the most popular travel corridors connecting the national capital with Punjab's industrial hub. This 310 km journey via NH44 takes approximately 5-6 hours, offering a comfortable and convenient travel option for both business and leisure travelers.
               </p>
               <p className="text-gray-700 mb-4">
-                When you <strong>book a cab from Delhi to Ludhiana</strong> with Advait Travels, you get professional drivers who are well-versed with the route, ensuring a safe and timely journey. Our <strong>Delhi to Ludhiana taxi service</strong> operates 24/7, allowing you to travel at your convenience.
+                When you <strong>book a cab from Delhi to Ludhiana</strong> with Advait Tour and Travels, you get professional drivers who are well-versed with the route, ensuring a safe and timely journey. Our <strong>Delhi to Ludhiana taxi service</strong> operates 24/7, allowing you to travel at your convenience.
               </p>
               <h3 className="text-2xl font-bold mt-8 mb-4">
                 Delhi to Ludhiana Taxi Fare Details

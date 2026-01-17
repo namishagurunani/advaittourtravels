@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
@@ -8,12 +8,14 @@ import Button from '../../components/ui/Button';
 import Icon from '../../components/AppIcon';
 import TimePicker from '../../components/ui/TimePicker';
 import DatePicker from '../../components/ui/DatePicker';
+import { tempoTravellerRoutes } from '../../data/tempoTravellerRoutes';
 
 const TempoTravellerBooking = () => {
-  const location = useLocation();
+  const { route: routeParam } = useParams();
   const navigate = useNavigate();
-  const { route, vehicle, duration } = location?.state || {};
-
+  
+  const [routeData, setRouteData] = useState(null);
+  const [selectedVehicle, setSelectedVehicle] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -36,13 +38,21 @@ const TempoTravellerBooking = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
-
-  useEffect(() => {
-    if (!route || !vehicle) {
-      navigate('/homepage');
+    
+    if (routeParam && tempoTravellerRoutes?.[routeParam]) {
+      setRouteData(tempoTravellerRoutes?.[routeParam]);
+    } else {
+      navigate('/');
     }
-  }, [route, vehicle, navigate]);
+  }, [routeParam, navigate]);
+
+  const handleVehicleSelect = (vehicle) => {
+    setSelectedVehicle(vehicle);
+    // Scroll to booking form
+    setTimeout(() => {
+      document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  };
 
   const handleChange = (e) => {
     const { name, value } = e?.target;
@@ -97,7 +107,6 @@ const TempoTravellerBooking = () => {
       const templateId = import.meta.env?.VITE_EMAILJS_TEMPLATE_ID;
       const publicKey = import.meta.env?.VITE_EMAILJS_PUBLIC_KEY;
 
-      // Check if EmailJS is configured
       if (!serviceId || !templateId || !publicKey || 
           serviceId?.includes('your-') || templateId?.includes('your-') || publicKey?.includes('your-')) {
         console.warn('EmailJS not configured. Skipping email notification.');
@@ -108,9 +117,8 @@ const TempoTravellerBooking = () => {
         return false;
       }
 
-      // Prepare email template parameters
       const templateParams = {
-        to_name: 'Advait Travels',
+        to_name: 'Advait Tour and Travels',
         to_email: 'advaittourtravel666@gmail.com',
         business_phone: '7998666660',
         customer_name: formData?.name,
@@ -119,18 +127,17 @@ const TempoTravellerBooking = () => {
         pickup_date: formData?.date,
         pickup_time: formData?.time,
         pickup_address: formData?.pickupAddress,
-        route_from: route?.from || 'Chandigarh',
-        route_to: route?.to || 'Amritsar',
-        vehicle_name: vehicle?.name,
-        vehicle_seats: vehicle?.seats,
-        vehicle_luggage: vehicle?.luggage,
-        vehicle_price: vehicle?.price?.toLocaleString(),
-        tour_duration: duration || '1 Days',
+        route_from: routeData?.from || '',
+        route_to: routeData?.to || '',
+        vehicle_name: selectedVehicle?.name,
+        vehicle_seats: selectedVehicle?.seats,
+        vehicle_luggage: selectedVehicle?.luggage,
+        vehicle_price: selectedVehicle?.price?.toLocaleString(),
+        tour_duration: '1 Days',
         special_message: formData?.message || 'No special requirements',
         booking_reference: Math.random()?.toString(36)?.substr(2, 9)?.toUpperCase()
       };
 
-      // Send email using EmailJS
       await emailjs?.send(
         serviceId,
         templateId,
@@ -164,10 +171,8 @@ const TempoTravellerBooking = () => {
 
     setIsSubmitting(true);
     
-    // Send notification email
     await sendNotificationEmail();
     
-    // Show confirmation popup after a brief delay
     setTimeout(() => {
       setIsSubmitting(false);
       setShowConfirmationPopup(true);
@@ -176,180 +181,245 @@ const TempoTravellerBooking = () => {
 
   const handleClosePopup = () => {
     setShowConfirmationPopup(false);
-    navigate('/homepage');
+    navigate('/');
   };
 
   const handleCall = () => {
     window.location.href = 'tel:+917998666660';
   };
 
-  if (!route || !vehicle) {
+  if (!routeData) {
     return null;
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 flex flex-col">
       <Header />
       <main className="flex-1 py-8 md:py-12 lg:py-16">
-        <div className="container mx-auto px-4 max-w-4xl">
-          {/* Booking Details Card */}
-          <div className="bg-white rounded-2xl shadow-lg border border-border p-6 md:p-8 lg:p-10 mb-8">
-            <h1 className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold text-primary text-center mb-8">
-              Tempo Traveller Booking Details
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="bg-white rounded-2xl shadow-xl border-2 border-blue-100 p-6 md:p-8 mb-8">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-green-600 text-center mb-4">
+              {routeData?.from} to {routeData?.to}
             </h1>
-            
-            {/* Booking Summary */}
-            <div className="space-y-4 mb-8 pb-8 border-b border-border">
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground font-medium">From:</span>
-                <span className="text-foreground font-semibold text-lg">{route?.from || 'Chandigarh'}</span>
-              </div>
-              
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground font-medium">To:</span>
-                <span className="text-foreground font-semibold text-lg">{route?.to || 'Amritsar'}</span>
-              </div>
-              
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground font-medium">Vehicle:</span>
-                <span className="text-foreground font-semibold text-lg">
-                  {vehicle?.name} - {vehicle?.luggage} 🧳 {vehicle?.seats}
-                </span>
-              </div>
-              
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground font-medium">Price:</span>
-                <span className="text-primary font-bold text-xl">₹{vehicle?.price?.toLocaleString()} Inc. of Taxes*</span>
-              </div>
-              
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground font-medium">Tour Duration:</span>
-                <span className="text-foreground font-semibold text-lg">{duration || '1 Days'}</span>
-              </div>
-            </div>
-            
-            {/* Contact & Pickup Details Form */}
-            <div>
-              <h2 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-6">
-                Contact & Pickup Details
-              </h2>
-              
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <Input
-                  label="Name"
-                  type="text"
-                  name="name"
-                  placeholder="Enter your full name"
-                  value={formData?.name}
-                  onChange={handleChange}
-                  error={errors?.name}
-                  required
-                />
-                
-                <Input
-                  label="Phone"
-                  type="tel"
-                  name="phone"
-                  placeholder="10-digit mobile number"
-                  value={formData?.phone}
-                  onChange={handleChange}
-                  error={errors?.phone}
-                  required
-                />
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <Input
-                    label="Date"
-                    name="date"
-                    placeholder="Select date"
-                    value={formData?.date}
-                    onChange={handleChange}
-                    error={errors?.date}
-                    readOnly
-                    onClick={() => setShowDatePicker(true)}
-                    className="cursor-pointer"
-                  />
+            <p className="text-center text-gray-600 text-lg">
+              Select your preferred Tempo Traveller or Force Urbania
+            </p>
+          </div>
 
-                  <DatePicker
-                    isOpen={showDatePicker}
-                    onClose={() => setShowDatePicker(false)}
-                    onSelect={(date) => {
-                      handleChange({ target: { name: 'date', value: date } });
-                      setShowDatePicker(false);
-                    }}
-                    initialDate={formData?.date}
-                    minDate={new Date()?.toISOString()?.split('T')?.[0]}
-                  />
-                  
-                  <div>
-                    <Input
-                      label="Time"
-                      type="text"
-                      name="time"
-                      placeholder="Select time"
-                      value={formData?.time}
-                      onClick={() => setShowTimePicker(true)}
-                      onChange={() => {}}
-                      error={errors?.time}
-                      required
-                      readOnly
-                      className="cursor-pointer"
+          <div className="mb-8">
+            <h2 className="text-xl md:text-2xl font-heading font-bold text-gray-800 mb-6">
+              Available Vehicles
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {routeData?.vehicles?.map((vehicle) => (
+                <div
+                  key={vehicle?.id}
+                  onClick={() => handleVehicleSelect(vehicle)}
+                  className={`bg-white rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 transform hover:-translate-y-1 ${
+                    selectedVehicle?.id === vehicle?.id
+                      ? 'border-green-500 scale-105 shadow-2xl' : 'border-gray-200 hover:border-green-300'
+                  }`}
+                >
+                  <div className="relative h-48 overflow-hidden rounded-t-xl">
+                    <img
+                      src={vehicle?.image}
+                      alt={vehicle?.imageAlt || `${vehicle?.name} - ${vehicle?.seats} seater`}
+                      className="w-full h-full object-cover"
                     />
+                    {selectedVehicle?.id === vehicle?.id && (
+                      <div className="absolute top-2 right-2 bg-green-500 text-white rounded-full p-2 shadow-lg">
+                        <Icon name="Check" size={20} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-4">
+                    <h3 className="text-lg font-bold text-gray-800 mb-2">
+                      {vehicle?.name}
+                    </h3>
+                    <div className="space-y-2 mb-4">
+                      <div className="flex items-center gap-2 text-sm text-gray-600">
+                        <Icon name="Users" size={16} />
+                        <span>{vehicle?.seats} Seats</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-gray-600">
+                        <Icon name="Briefcase" size={16} />
+                        <span>{vehicle?.luggage} Luggage</span>
+                      </div>
+                    </div>
+                    <div className="text-center pt-4 border-t border-gray-200">
+                      <p className="text-2xl font-bold text-primary mb-2">
+                        ₹{vehicle?.price?.toLocaleString()}/-
+                      </p>
+                      <p className="text-xs text-gray-500">Inc. of Taxes*</p>
+                    </div>
+                    <Button
+                      variant={selectedVehicle?.id === vehicle?.id ? 'default' : 'outline'}
+                      size="sm"
+                      fullWidth
+                      className="mt-4"
+                    >
+                      {selectedVehicle?.id === vehicle?.id ? 'Selected' : 'Select Car'}
+                    </Button>
                   </div>
                 </div>
-                
-                <Input
-                  label="Pick up Address"
-                  type="text"
-                  name="pickupAddress"
-                  placeholder="Enter pickup location"
-                  value={formData?.pickupAddress}
-                  onChange={handleChange}
-                  error={errors?.pickupAddress}
-                  required
-                />
-                
-                <Input
-                  label="Email (Optional)"
-                  type="email"
-                  name="email"
-                  placeholder="your.email@example.com"
-                  value={formData?.email}
-                  onChange={handleChange}
-                  error={errors?.email}
-                />
-                
-                <div className="space-y-2">
-                  <label className="block text-sm font-medium text-foreground">
-                    Message
-                  </label>
-                  <textarea
-                    name="message"
-                    rows="4"
-                    placeholder="Any special requirements or instructions..."
-                    value={formData?.message}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200 resize-none"
-                  />
-                </div>
-                
-                <div className="pt-4">
-                  <Button
-                    type="submit"
-                    variant="default"
-                    size="lg"
-                    loading={isSubmitting}
-                    iconName="Calendar"
-                    iconPosition="left"
-                    fullWidth
-                    className="bg-action hover:bg-action/90"
-                  >
-                    {isSubmitting ? 'Processing...' : 'Confirm Booking'}
-                  </Button>
-                </div>
-              </form>
+              ))}
             </div>
           </div>
+
+          {selectedVehicle && (
+            <div id="booking-form" className="bg-white rounded-2xl shadow-lg border border-border p-6 md:p-8 lg:p-10 mb-8">
+              <h2 className="text-2xl md:text-3xl font-heading font-bold text-primary text-center mb-8">
+                Booking Details
+              </h2>
+              
+              {/* Booking Summary */}
+              <div className="space-y-4 mb-8 pb-8 border-b border-border">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 font-medium">From:</span>
+                  <span className="text-gray-800 font-semibold text-lg">{routeData?.from}</span>
+                </div>
+                
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 font-medium">To:</span>
+                  <span className="text-gray-800 font-semibold text-lg">{routeData?.to}</span>
+                </div>
+                
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 font-medium">Vehicle:</span>
+                  <span className="text-gray-800 font-semibold text-lg">
+                    {selectedVehicle?.name} - {selectedVehicle?.luggage} 🧳 {selectedVehicle?.seats} 👥
+                  </span>
+                </div>
+                
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 font-medium">Price:</span>
+                  <span className="text-primary font-bold text-xl">₹{selectedVehicle?.price?.toLocaleString()} Inc. of Taxes*</span>
+                </div>
+              </div>
+              
+              {/* Contact & Pickup Details Form */}
+              <div>
+                <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-6">
+                  Contact & Pickup Details
+                </h3>
+                
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <Input
+                    label="Name"
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    value={formData?.name}
+                    onChange={handleChange}
+                    error={errors?.name}
+                    required
+                  />
+                  
+                  <Input
+                    label="Phone"
+                    type="tel"
+                    name="phone"
+                    placeholder="10-digit mobile number"
+                    value={formData?.phone}
+                    onChange={handleChange}
+                    error={errors?.phone}
+                    required
+                  />
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                      label="Date"
+                      name="date"
+                      placeholder="Select date"
+                      value={formData?.date}
+                      onChange={handleChange}
+                      error={errors?.date}
+                      readOnly
+                      onClick={() => setShowDatePicker(true)}
+                      className="cursor-pointer"
+                    />
+
+                    <DatePicker
+                      isOpen={showDatePicker}
+                      onClose={() => setShowDatePicker(false)}
+                      onSelect={(date) => {
+                        handleChange({ target: { name: 'date', value: date } });
+                        setShowDatePicker(false);
+                      }}
+                      initialDate={formData?.date}
+                      minDate={new Date()?.toISOString()?.split('T')?.[0]}
+                    />
+                    
+                    <div>
+                      <Input
+                        label="Time"
+                        type="text"
+                        name="time"
+                        placeholder="Select time"
+                        value={formData?.time}
+                        onClick={() => setShowTimePicker(true)}
+                        onChange={() => {}}
+                        error={errors?.time}
+                        required
+                        readOnly
+                        className="cursor-pointer"
+                      />
+                    </div>
+                  </div>
+                  
+                  <Input
+                    label="Pick up Address"
+                    type="text"
+                    name="pickupAddress"
+                    placeholder="Enter pickup location"
+                    value={formData?.pickupAddress}
+                    onChange={handleChange}
+                    error={errors?.pickupAddress}
+                    required
+                  />
+                  
+                  <Input
+                    label="Email (Optional)"
+                    type="email"
+                    name="email"
+                    placeholder="your.email@example.com"
+                    value={formData?.email}
+                    onChange={handleChange}
+                    error={errors?.email}
+                  />
+                  
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-foreground">
+                      Message
+                    </label>
+                    <textarea
+                      name="message"
+                      rows="4"
+                      placeholder="Any special requirements or instructions..."
+                      value={formData?.message}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200 resize-none"
+                    />
+                  </div>
+                  
+                  <div className="pt-4">
+                    <Button
+                      type="submit"
+                      variant="default"
+                      size="lg"
+                      loading={isSubmitting}
+                      iconName="Calendar"
+                      iconPosition="left"
+                      fullWidth
+                      className="bg-action hover:bg-action/90"
+                    >
+                      {isSubmitting ? 'Processing...' : 'Confirm Booking'}
+                    </Button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
           
           {/* 24/7 Support Section */}
           <div className="bg-gradient-to-r from-primary to-secondary rounded-2xl shadow-lg p-6 md:p-8 text-center text-white">
@@ -376,18 +446,17 @@ const TempoTravellerBooking = () => {
         </div>
       </main>
       <Footer />
+      
       {/* Booking Confirmation Popup */}
       {showConfirmationPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
           <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 md:p-8 animate-in fade-in zoom-in duration-300">
-            {/* Success Icon */}
             <div className="flex justify-center mb-6">
               <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
                 <Icon name="CheckCircle" size={48} className="text-green-600" />
               </div>
             </div>
             
-            {/* Confirmation Message */}
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-center text-foreground mb-4">
               Booking Confirmed!
             </h2>
@@ -396,7 +465,6 @@ const TempoTravellerBooking = () => {
               Your tempo traveller booking has been successfully confirmed.
             </p>
             
-            {/* Notification Details */}
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
               <div className="flex items-start gap-3">
                 <Icon name="Bell" size={20} className="text-blue-600 mt-0.5 flex-shrink-0" />
@@ -411,7 +479,6 @@ const TempoTravellerBooking = () => {
                         ✓ Booking confirmation sent successfully!
                       </p>
                       
-                      {/* Business Owner Notification */}
                       <div className="mb-3 pb-3 border-b border-blue-200">
                         <p className="text-xs font-semibold text-blue-700 mb-2">Business Owner:</p>
                         <div className="space-y-2">
@@ -436,7 +503,6 @@ const TempoTravellerBooking = () => {
                         {notificationStatus?.message || 'Booking recorded. Please contact support to confirm.'}
                       </p>
                       
-                      {/* Business Owner Contact */}
                       <div className="mb-3 pb-3 border-b border-blue-200">
                         <p className="text-xs font-semibold text-blue-700 mb-2">Contact Business Owner:</p>
                         <div className="space-y-2">
@@ -456,7 +522,6 @@ const TempoTravellerBooking = () => {
               </div>
             </div>
             
-            {/* Booking Reference */}
             <div className="bg-gray-50 rounded-lg p-4 mb-6">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-muted-foreground">Booking Reference:</span>
@@ -464,7 +529,6 @@ const TempoTravellerBooking = () => {
               </div>
             </div>
             
-            {/* Action Buttons */}
             <div className="space-y-3">
               <Button
                 variant="default"
@@ -489,6 +553,7 @@ const TempoTravellerBooking = () => {
           </div>
         </div>
       )}
+      
       <TimePicker
         isOpen={showTimePicker}
         onClose={() => setShowTimePicker(false)}

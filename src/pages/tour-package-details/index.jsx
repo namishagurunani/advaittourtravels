@@ -31,7 +31,7 @@ const TourPackageDetails = () => {
     luggage: 3,
     seats: 4,
     price: 9000,
-    image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
     alt: 'White Maruti Dzire sedan car with sleek design parked on city street'
   },
   {
@@ -40,7 +40,7 @@ const TourPackageDetails = () => {
     luggage: 3,
     seats: 4,
     price: 9900,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1a63064ec-1765611596240.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1fa4f3bb6-1768370735711.png",
     alt: 'Toyota Etios sedan car in white color with modern design'
   },
   {
@@ -49,7 +49,7 @@ const TourPackageDetails = () => {
     luggage: 4,
     seats: 4,
     price: 10800,
-    image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_16b493177-1768380107788.png",
     alt: 'Maruti Brezza compact SUV in urban setting with modern design'
   },
   {
@@ -164,7 +164,7 @@ const TourPackageDetails = () => {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center">
               {route?.from} to {route?.to} Taxi Tour packages
             </h1>
-            <p className="text-center text-white/90 mt-4 text-lg">Advait Travels</p>
+            <p className="text-center text-white/90 mt-4 text-lg">Advait Tour and Travels</p>
           </div>
         </div>
 
@@ -292,10 +292,10 @@ const TourPackageDetails = () => {
             <div className="bg-white rounded-xl shadow-md p-6 md:p-8 space-y-6">
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Experience the Scenic {route?.from} to {route?.to} Journey with Advait Travels
+                  Experience the Scenic {route?.from} to {route?.to} Journey with Advait Tour and Travels
                 </h3>
                 <p className="text-gray-700 leading-relaxed">
-                  Introducing Advait Travels, your reliable travel companion for amazing trips between {route?.from} and {route?.to}. {route?.to}, a popular vacation spot in Himachal Pradesh, is tucked away in the lovely hills and is well-known for its amazing scenery, exciting activities, and calm atmosphere. We at Advait Travels want to make your journey from {route?.from} to {route?.to} an amazing experience since we recognise the fascination of this breathtaking location.
+                  Introducing Advait Tour and Travels, your reliable travel companion for amazing trips between {route?.from} and {route?.to}. {route?.to}, a popular vacation spot in Himachal Pradesh, is tucked away in the lovely hills and is well-known for its amazing scenery, exciting activities, and calm atmosphere. We at Advait Tour and Travels want to make your journey from {route?.from} to {route?.to} an amazing experience since we recognise the fascination of this breathtaking location.
                 </p>
               </div>
 
@@ -307,13 +307,13 @@ const TourPackageDetails = () => {
 
               <div>
                 <p className="text-gray-700 leading-relaxed">
-                  Your comfort, security, and happiness are our top priorities at Advait Travels. A pleasant and easy ride is guaranteed by our fleet of well-maintained cars and our kind and competent drivers. We are the go-to option for tourists looking for a hassle-free trip because of our flexible schedule, which also enables you to travel whenever it suits you.
+                  Your comfort, security, and happiness are our top priorities at Advait Tour and Travels. A pleasant and easy ride is guaranteed by our fleet of well-maintained cars and our kind and competent drivers. We are the go-to option for tourists looking for a hassle-free trip because of our flexible schedule, which also enables you to travel whenever it suits you.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Highlight of Advait Travels Services
+                  Highlight of Advait Tour and Travels Services
                 </h3>
                 
                 <div className="space-y-6">
@@ -353,7 +353,7 @@ const TourPackageDetails = () => {
                       4. Transparent Pricing
                     </h4>
                     <p className="text-gray-700 leading-relaxed">
-                      At Advait Travels, we value openness and truthfulness in our pricing. The cost of our {route?.from} to {route?.to} trip package is stated up front; there are no additional costs or surprises. For each of our services, we offer thorough pricing breakdowns so you can be sure you're getting what you paid for. You can travel with confidence when you work with us since there are no hidden fees and you're receiving excellent value for your money.
+                      At Advait Tour and Travels, we value openness and truthfulness in our pricing. The cost of our {route?.from} to {route?.to} trip package is stated up front; there are no additional costs or surprises. For each of our services, we offer thorough pricing breakdowns so you can be sure you're getting what you paid for. You can travel with confidence when you work with us since there are no hidden fees and you're receiving excellent value for your money.
                     </p>
                   </div>
                 </div>
@@ -364,7 +364,7 @@ const TourPackageDetails = () => {
                   Explore {route?.from} with Our Taxi Tour Package from {route?.to}
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  You may easily visit the bustling city of {route?.from} with our hassle-free cab trip package from {route?.to} to {route?.from}, provided by Advait Travels. Our {route?.from} taxi tour package from {route?.to} is made to ensure that your trip is memorable and pleasurable. What to anticipate from our bundle is as follows:
+                  You may easily visit the bustling city of {route?.from} with our hassle-free cab trip package from {route?.to} to {route?.from}, provided by Advait Tour and Travels. Our {route?.from} taxi tour package from {route?.to} is made to ensure that your trip is memorable and pleasurable. What to anticipate from our bundle is as follows:
                 </p>
 
                 <div className="space-y-4">
@@ -412,7 +412,7 @@ const TourPackageDetails = () => {
 
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Why Choose Advait Travels for Tour Packages
+                  Why Choose Advait Tour and Travels for Tour Packages
                 </h3>
                 
                 <div className="space-y-4">
@@ -422,7 +422,7 @@ const TourPackageDetails = () => {
                       1. Exceptional Customer Satisfaction
                     </h4>
                     <p className="text-gray-700 leading-relaxed">
-                      Customer satisfaction is our first goal at Advait Travels. To make sure that every part of your vacation surpasses your expectations, we go above and beyond. Our passionate staff is committed to giving you the best possible service and assistance from the time you reserve your tour package until the end of your trip.
+                      Customer satisfaction is our first goal at Advait Tour and Travels. To make sure that every part of your vacation surpasses your expectations, we go above and beyond. Our passionate staff is committed to giving you the best possible service and assistance from the time you reserve your tour package until the end of your trip.
                     </p>
                   </div>
 
@@ -432,7 +432,7 @@ const TourPackageDetails = () => {
                       2. Reasonable priced rates with no additional fees
                     </h4>
                     <p className="text-gray-700 leading-relaxed">
-                      We think that everyone ought to be able to enjoy the benefits of travel without having to break the wallet. Because of this, we provide trip packages at cost-effective prices that don't include any unexpected costs or extras. You may take pleasure in a stress-free holiday with Advait Travels without having to worry about unforeseen expenses.
+                      We think that everyone ought to be able to enjoy the benefits of travel without having to break the wallet. Because of this, we provide trip packages at cost-effective prices that don't include any unexpected costs or extras. You may take pleasure in a stress-free holiday with Advait Tour and Travels without having to worry about unforeseen expenses.
                     </p>
                   </div>
 
@@ -442,7 +442,7 @@ const TourPackageDetails = () => {
                       3. Wide Range of Destinations and Packages
                     </h4>
                     <p className="text-gray-700 leading-relaxed">
-                      Advait Travels provides a range of {route?.from} to {route?.to} packages to fit your interests, including leisurely beach vacations, thrilling mountain hikes, and cultural immersions in vibrant cities. We provide a large selection of locations and adaptable packages to meet the requirements and interests of each and every traveller.
+                      Advait Tour and Travels provides a range of {route?.from} to {route?.to} packages to fit your interests, including leisurely beach vacations, thrilling mountain hikes, and cultural immersions in vibrant cities. We provide a large selection of locations and adaptable packages to meet the requirements and interests of each and every traveller.
                     </p>
                   </div>
 
@@ -462,7 +462,7 @@ const TourPackageDetails = () => {
                       5. Easy Booking Procedure
                     </h4>
                     <p className="text-gray-700 leading-relaxed">
-                      With Advait Travels, booking a travel package is simple, quick, and hassle-free. With just a few clicks, you can easily reserve your space and finalise your travel arrangements thanks to our user-friendly website and effective booking system.
+                      With Advait Tour and Travels, booking a travel package is simple, quick, and hassle-free. With just a few clicks, you can easily reserve your space and finalise your travel arrangements thanks to our user-friendly website and effective booking system.
                     </p>
                   </div>
                 </div>
@@ -473,7 +473,7 @@ const TourPackageDetails = () => {
                   Call Now to Reserve Your {route?.from} to {route?.to} Tour Package
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  All set to go from {route?.from} to {route?.to}? With Advait Travels, reserve your {route?.from} to {route?.to} tour package by road right away. To secure your place, just get in touch with us. Be ready for an amazing trip across breathtaking scenery.
+                  All set to go from {route?.from} to {route?.to}? With Advait Tour and Travels, reserve your {route?.from} to {route?.to} tour package by road right away. To secure your place, just get in touch with us. Be ready for an amazing trip across breathtaking scenery.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <button

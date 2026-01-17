@@ -5,6 +5,7 @@ import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
 import AppImage from '../../components/AppImage';
 import { Phone, Users, Luggage } from 'lucide-react';
+import { localCabPricing } from '../../data/cityPricingData';
 
 const LocalCabCity = () => {
   const { cityName } = useParams();
@@ -23,47 +24,8 @@ const LocalCabCity = () => {
   { id: '12hrs-120km', label: '12 hrs | 120KM' }];
 
 
-  const vehicles = [
-  {
-    type: 'Maruti Dzire',
-    luggage: 3,
-    seats: 4,
-    price: 2000,
-    image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e',
-    alt: 'White Maruti Dzire sedan car with sleek design parked on city street'
-  },
-  {
-    type: 'Brezza',
-    luggage: 4,
-    seats: 4,
-    price: 2400,
-    image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b',
-    alt: 'Maruti Brezza compact SUV in urban setting with modern design'
-  },
-  {
-    type: 'Maruti Ertiga',
-    luggage: 4,
-    seats: 6,
-    price: 2600,
-    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png',
-    alt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors'
-  },
-  {
-    type: 'Innova Crysta',
-    luggage: 6,
-    seats: 6,
-    price: 3000,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png",
-    alt: 'Toyota Innova Crysta luxury MPV in silver color with premium features'
-  },
-  {
-    type: 'Innova Hycross',
-    luggage: 5,
-    seats: 6,
-    price: 3700,
-    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png',
-    alt: 'Toyota Innova Hycross latest model with hybrid technology and premium comfort'
-  }];
+  // Get city-specific pricing from centralized data
+  const vehicles = localCabPricing?.[cityName?.toLowerCase()] || [];
 
 
   const handleSelectCar = (vehicle) => {

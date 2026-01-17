@@ -2,8 +2,29 @@
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://advaitravels.com/sitemap.xml
+# Disallow admin and private areas
+Disallow: /user-dashboard
+Disallow: /booking-confirmation
 
-# Crawl-delay
+# Sitemap location
+Sitemap: https://advaittourandtravels.com/sitemap.xml
+
+# Crawl delay (optional, adjust as needed)
 Crawl-delay: 1
+
+# Specific rules for different bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /

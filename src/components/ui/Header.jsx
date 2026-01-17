@@ -32,7 +32,7 @@ const Header = () => {
 
   // All navigation items for mobile menu
   const navigationItems = [
-    { label: 'Home', path: '/homepage' },
+    { label: 'Home', path: '/' },
     { label: 'Popular Cities', path: '/popular-cities' },
     { label: 'Tour Packages', path: '/tour-packages' },
     { label: 'Tempo Traveller', path: '/tempo-traveller' },
@@ -92,6 +92,10 @@ const Header = () => {
     window.location.href = 'tel:+917998666660';
   };
 
+  const handleCallClick = () => {
+    window.location.href = 'tel:+917998666660';
+  };
+
   const handleCallMeBack = () => {
     setIsCallMeBackOpen(true);
   };
@@ -102,35 +106,35 @@ const Header = () => {
         className="fixed top-0 left-0 right-0 bg-white shadow-md z-50"
       >
         <div className="w-full px-0">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-14 sm:h-16">
             {/* Desktop Layout: Hamburger + Logo (Left), Navigation (Center), Actions (Right) */}
             <div className="hidden lg:flex items-center justify-between w-full">
               {/* Left Section: Hamburger + Logo */}
-              <div className="flex items-center gap-4 flex-shrink-0">
+              <div className="flex items-center gap-2 xl:gap-4 flex-shrink-0">
                 {/* Yellow Hamburger Menu */}
                 <button
                   onClick={handleMobileMenuToggle}
-                  className="p-4 bg-yellow-400 hover:bg-yellow-500 transition-colors duration-200 h-16 flex items-center justify-center"
+                  className="p-3 xl:p-4 bg-yellow-400 hover:bg-yellow-500 transition-colors duration-200 h-14 xl:h-16 flex items-center justify-center"
                   aria-label="Toggle menu"
-                  style={{ width: '52px' }}
+                  style={{ width: '48px' }}
                 >
-                  <Icon name={isMobileMenuOpen ? 'X' : 'Menu'} size={24} className="text-gray-900" />
+                  <Icon name={isMobileMenuOpen ? 'X' : 'Menu'} size={22} className="text-gray-900" />
                 </button>
                 
                 {/* Logo */}
-                <Link to="/" className="flex items-center gap-3 group ml-2">
+                <Link to="/" className="flex items-center gap-2 xl:gap-3 group ml-1 xl:ml-2">
                   <div className="relative">
                     <img 
                       src="/assets/images/WhatsApp_Image_2026-01-08_at_12.01.09_AM_1_-1768328157523.jpeg" 
                       alt="Advait Tour and Travels Logo" 
-                      className="w-12 h-12 rounded-full object-cover relative z-10"
+                      className="w-10 h-10 xl:w-12 xl:h-12 rounded-full object-cover relative z-10"
                     />
                   </div>
                   <div className="flex flex-col leading-tight">
-                    <span className="text-xl font-bold text-blue-600">
+                    <span className="text-lg xl:text-xl font-bold text-blue-600">
                       Advait Tour
                     </span>
-                    <span className="text-sm font-semibold text-gray-700">
+                    <span className="text-xs xl:text-sm font-semibold text-gray-700">
                       and Travels
                     </span>
                   </div>
@@ -138,12 +142,12 @@ const Header = () => {
               </div>
 
               {/* Center Section: Navigation Items */}
-              <nav className="flex items-center gap-8 flex-1 justify-center">
+              <nav className="flex items-center gap-4 xl:gap-8 flex-1 justify-center">
                 {mainNavItems?.map((item) => (
                   <Link
                     key={item?.path}
                     to={item?.path}
-                    className={`text-sm font-semibold transition-colors duration-200 whitespace-nowrap uppercase ${
+                    className={`text-xs xl:text-sm font-semibold transition-colors duration-200 whitespace-nowrap uppercase ${
                       isActivePath(item?.path)
                         ? 'text-blue-600' : 'text-gray-800 hover:text-blue-600'
                     }`}
@@ -156,7 +160,7 @@ const Header = () => {
                 <div className="relative">
                   <button
                     onClick={() => setIsServicesDropdownOpen(!isServicesDropdownOpen)}
-                    className="flex items-center gap-1 text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-200 whitespace-nowrap uppercase"
+                    className="flex items-center gap-1 text-xs xl:text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-200 whitespace-nowrap uppercase"
                   >
                     <span>OUR SERVICES</span>
                     <Icon name={isServicesDropdownOpen ? "ChevronUp" : "ChevronDown"} size={16} className="transition-transform duration-300" />
@@ -183,7 +187,7 @@ const Header = () => {
                 {/* Call Me Back Link */}
                 <button
                   onClick={handleCallMeBack}
-                  className="text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-200 whitespace-nowrap uppercase"
+                  className="text-xs xl:text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-200 whitespace-nowrap uppercase"
                 >
                   CALL ME BACK
                 </button>
@@ -193,24 +197,24 @@ const Header = () => {
               <div className="flex items-center gap-0 flex-shrink-0">
                 {/* Call Button */}
                 <button
-                  onClick={handlePhoneClick}
-                  className="flex items-center gap-2 px-5 py-3 text-white font-semibold transition-all duration-300 h-16 hover:shadow-xl hover:scale-105"
-                  style={{ 
-                    borderTopLeftRadius: '0', 
+                  onClick={handleCallClick}
+                  className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-5 py-2 xl:py-3 text-white font-semibold transition-all duration-300 h-14 xl:h-16 hover:shadow-xl hover:scale-105"
+                  style={{
+                    borderTopLeftRadius: '0',
                     borderBottomLeftRadius: '0',
                     background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%)',
                     backgroundSize: '200% 200%',
                     animation: 'gradientPulseCall 4s ease-in-out infinite'
                   }}
                 >
-                  <Icon name="Phone" size={18} className="text-white" />
-                  <span className="text-sm">+91-76966-66640</span>
+                  <Icon name="Phone" size={16} className="text-white" />
+                  <span className="text-xs xl:text-sm">+91-79986-666660</span>
                 </button>
                 
                 {/* WhatsApp Button */}
                 <button
                   onClick={handleWhatsAppClick}
-                  className="flex items-center gap-2 px-5 py-3 text-white font-semibold transition-all duration-300 h-16 hover:shadow-xl hover:scale-105"
+                  className="flex items-center gap-1.5 xl:gap-2 px-3 xl:px-5 py-2 xl:py-3 text-white font-semibold transition-all duration-300 h-14 xl:h-16 hover:shadow-xl hover:scale-105"
                   style={{ 
                     borderTopLeftRadius: '0', 
                     borderBottomLeftRadius: '0',
@@ -219,29 +223,29 @@ const Header = () => {
                     animation: 'gradientPulseWhatsApp 4s ease-in-out infinite'
                   }}
                 >
-                  <Icon name="MessageCircle" size={18} className="text-white" />
-                  <span className="text-sm">WHATSAPP</span>
+                  <Icon name="MessageCircle" size={16} className="text-white" />
+                  <span className="text-xs xl:text-sm">WHATSAPP</span>
                 </button>
               </div>
             </div>
 
             {/* Mobile Layout: Hamburger Left, Logo Center-Left, Book Now Right */}
-            <div className="lg:hidden flex items-center justify-between w-full px-0 pr-3">
+            <div className="lg:hidden flex items-center justify-between w-full px-0 pr-2 sm:pr-3">
               {/* Left Side: Hamburger + Logo */}
               <div className="flex items-center gap-0">
                 <button
                   onClick={handleMobileMenuToggle}
-                  className="p-4 bg-yellow-400 hover:bg-yellow-500 transition-colors duration-200 h-16 flex items-center justify-center"
+                  className="p-3 sm:p-4 bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 transition-colors duration-200 h-14 sm:h-16 flex items-center justify-center touch-manipulation"
                   aria-label="Toggle menu"
-                  style={{ width: '52px' }}
+                  style={{ width: '48px' }}
                 >
                   <Icon name={isMobileMenuOpen ? 'X' : 'Menu'} size={20} className="text-gray-900" />
                 </button>
-                <Link to="/" className="flex items-center gap-2 flex-shrink-0 ml-2">
+                <Link to="/" className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 ml-1.5 sm:ml-2">
                   <img 
                     src="/assets/images/WhatsApp_Image_2026-01-08_at_12.01.09_AM_1_-1768328157523.jpeg" 
                     alt="Advait Tour and Travels Logo" 
-                    className="w-9 h-9 rounded-full object-cover"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover"
                   />
                   <div className="flex flex-col leading-tight">
                     <span className="text-sm font-bold text-blue-600">
@@ -315,14 +319,7 @@ const Header = () => {
                 ))}
               </nav>
 
-              <div className="space-y-3 pt-6 border-t border-gray-200">
-                <button
-                  onClick={handlePhoneClick}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-all duration-200"
-                >
-                  <Icon name="Phone" size={20} />
-                  <span>+91-79986-66660</span>
-                </button>
+              <div className="pt-6 border-t border-gray-200">
                 <Button
                   variant="default"
                   size="lg"
@@ -334,13 +331,6 @@ const Header = () => {
                 >
                   Call Me Back
                 </Button>
-                <button
-                  onClick={handleWhatsAppClick}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-green-500 text-white rounded-lg font-bold hover:bg-green-600 transition-all duration-200"
-                >
-                  <Icon name="MessageCircle" size={20} />
-                  <span>WhatsApp</span>
-                </button>
               </div>
             </div>
           </div>

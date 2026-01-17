@@ -31,7 +31,7 @@ const CarSelection = () => {
       luggage: 3,
       price: 3500,
       features: ['AC', 'Music System', 'GPS'],
-      image: "https://images.unsplash.com/photo-1732812606620-76b62e4f263e",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'White Maruti Dzire sedan car with sleek design parked on city street'
     },
     {
@@ -42,7 +42,7 @@ const CarSelection = () => {
       luggage: 4,
       price: 4200,
       features: ['AC', 'Music System', 'GPS'],
-      image: "https://images.unsplash.com/photo-1642345810417-eecf7dda339b",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_16b493177-1768380107788.png",
       imageAlt: 'Maruti Brezza compact SUV in urban setting with modern design'
     },
     {
@@ -86,7 +86,7 @@ const CarSelection = () => {
       luggage: 6,
       price: 6300,
       features: ['AC', 'Music System', 'GPS', 'Extra Seating'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_17142d727-1768366661943.png",
       imageAlt: 'Toyota Innova Crysta 7 seater variant with driver seat for group travel'
     },
     {
@@ -110,7 +110,7 @@ const CarSelection = () => {
       luggage: 3,
       price: 1800,
       features: ['AC', 'Music System', 'GPS'],
-      image: "https://images.unsplash.com/photo-1732812606620-76b62e4f263e",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'White Maruti Dzire sedan car with sleek design parked on city street'
     },
     {
@@ -121,7 +121,7 @@ const CarSelection = () => {
       luggage: 4,
       price: 2200,
       features: ['AC', 'Music System', 'GPS'],
-      image: "https://images.unsplash.com/photo-1642345810417-eecf7dda339b",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_16b493177-1768380107788.png",
       imageAlt: 'Maruti Brezza compact SUV in urban setting with modern design'
     },
     {
@@ -156,7 +156,7 @@ const CarSelection = () => {
       luggage: 3,
       price: 5000,
       features: ['AC', 'Music System', 'GPS'],
-      image: "https://images.unsplash.com/photo-1732812606620-76b62e4f263e",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'White Maruti Dzire sedan car with sleek design parked on city street'
     },
     {
@@ -167,7 +167,7 @@ const CarSelection = () => {
       luggage: 4,
       price: 6000,
       features: ['AC', 'Music System', 'GPS'],
-      image: "https://images.unsplash.com/photo-1642345810417-eecf7dda339b",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_16b493177-1768380107788.png",
       imageAlt: 'Maruti Brezza compact SUV in urban setting with modern design'
     },
     {
@@ -178,7 +178,7 @@ const CarSelection = () => {
       luggage: 4,
       price: 6500,
       features: ['AC', 'Music System', 'GPS', 'Spacious'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d5c50116-1768362509960.png",
       imageAlt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors'
     },
     {
@@ -213,7 +213,7 @@ const CarSelection = () => {
       luggage: 3,
       price: 3500,
       features: ['AC', 'Music System', 'GPS'],
-      image: "https://images.unsplash.com/photo-1732812606620-76b62e4f263e",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'White Maruti Dzire sedan car with sleek design parked on city street'
     },
     {
@@ -224,7 +224,7 @@ const CarSelection = () => {
       luggage: 4,
       price: 4200,
       features: ['AC', 'Music System', 'GPS'],
-      image: "https://images.unsplash.com/photo-1642345810417-eecf7dda339b",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_16b493177-1768380107788.png",
       imageAlt: 'Maruti Brezza compact SUV in urban setting with modern design'
     },
     {
@@ -327,7 +327,7 @@ const CarSelection = () => {
       luggage: 12,
       price: 13500,
       features: ['AC', 'Music System', 'GPS', 'Luxury Interior', 'Extra Space'],
-      image: "https://img.rocket.new/generatedImages/rocket_gen_img_124b1a312-1766828316931.png",
+      image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png",
       imageAlt: 'Force Urbania 16 seater luxury vehicle for large groups'
     }]
 
@@ -371,7 +371,7 @@ const CarSelection = () => {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center">
               {route?.from} to {route?.to} {getServiceTypeLabel()} Taxi Services
             </h1>
-            <p className="text-center text-white/90 mt-4 text-lg">Advait Travels</p>
+            <p className="text-center text-white/90 mt-4 text-lg">Advait Tour and Travels</p>
           </div>
         </div>
 

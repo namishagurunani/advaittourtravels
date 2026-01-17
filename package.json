@@ -29,6 +29,7 @@
   "dependencies": {
     "@dhiwise/component-tagger": "^1.0.14",
     "@emailjs/browser": "^4.4.1",
+    "@iconify/react": "^6.0.2",
     "@radix-ui/react-slot": "^1.2.3",
     "@reduxjs/toolkit": "^2.6.1",
     "@tailwindcss/forms": "^0.5.7",
@@ -88,8 +89,11 @@
     "@vitejs/plugin-react": "4.3.4",
     "autoprefixer": "10.4.2",
     "postcss": "8.4.8",
+    "rollup-plugin-visualizer": "^6.0.5",
     "tailwindcss": "3.4.6",
     "vite": "5.0.0",
+    "vite-plugin-compression": "^0.5.1",
+    "vite-plugin-imagemin": "^0.6.1",
     "vite-tsconfig-paths": "3.6.0"
   }
 }

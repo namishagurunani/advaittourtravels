@@ -34,7 +34,7 @@ const RouteDetails = () => {
     "description": `Book taxi from ${routeData?.from} to ${routeData?.to}. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}`,
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Advait Travels",
+      "name": "Advait Tour and Travels",
       "telephone": "+91-79986-66660"
     },
     "fromLocation": {
@@ -314,11 +314,11 @@ const RouteDetails = () => {
   return (
     <>
       <SEO
-        title={`${routeData?.from} to ${routeData?.to} Taxi Service | Book Cab Online - Advait Travels`}
-        description={`Book taxi from ${routeData?.from} to ${routeData?.to} with Advait Travels. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}. Safe, comfortable, and affordable cab booking.`}
+        title={`${routeData?.from} to ${routeData?.to} Taxi Service | Book Cab Online - Advait Tour and Travels`}
+        description={`Book taxi from ${routeData?.from} to ${routeData?.to} with Advait Tour and Travels. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}. Safe, comfortable, and affordable cab booking.`}
         keywords={`${routeData?.from} to ${routeData?.to} taxi, ${routeData?.from} ${routeData?.to} cab booking, taxi fare ${routeData?.from} ${routeData?.to}, outstation taxi, intercity cab service`}
-        ogTitle={`${routeData?.from} to ${routeData?.to} Taxi Service | Book Cab Online - Advait Travels`}
-        ogDescription={`Book taxi from ${routeData?.from} to ${routeData?.to} with Advait Travels. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}. Safe, comfortable, and affordable cab booking.`}
+        ogTitle={`${routeData?.from} to ${routeData?.to} Taxi Service | Book Cab Online - Advait Tour and Travels`}
+        ogDescription={`Book taxi from ${routeData?.from} to ${routeData?.to} with Advait Tour and Travels. Distance: ${routeData?.distance}, Duration: ${routeData?.duration}. Starting at ₹${routeData?.startingPrice}. Safe, comfortable, and affordable cab booking.`}
         ogUrl={typeof window !== 'undefined' ? window.location?.href : ''}
         canonicalUrl={typeof window !== 'undefined' ? window.location?.href : ''}
         structuredData={structuredData} />

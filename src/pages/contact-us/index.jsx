@@ -39,7 +39,7 @@ const ContactUs = () => {
       <SEO
         title="Contact Us - Advait Tour and Travels | Get in Touch"
         description="Contact Advait Tour and Travels for taxi booking inquiries. Call +91-79986-66660, email Advaittourtravel666@gmail.com, or visit us in New Shivpuri, Ludhiana."
-        keywords="contact advait travels, taxi booking contact, chandigarh taxi contact, ludhiana taxi service, advait travels phone number"
+        keywords="contact advait tour and travels, taxi booking contact, chandigarh taxi contact, ludhiana taxi service, advait tour and travels phone number"
         canonicalUrl={`${window.location?.origin}/contact-us`}
         ogTitle="Contact Us - Advait Tour and Travels"
         ogDescription="Get in touch with Advait Tour and Travels for all your taxi booking needs. Available 24/7."

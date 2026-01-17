@@ -1,8 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import Icon from '../../../components/AppIcon';
-import Image from '../../../components/AppImage';
-import Button from '../../../components/ui/Button';
+
+
+
 
 const ServicesOverview = () => {
   const navigate = useNavigate();
@@ -70,129 +70,53 @@ const ServicesOverview = () => {
   };
 
   return (
-    <section className="py-12 md:py-16 lg:py-20 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 md:mb-12 lg:mb-16">
-          <div className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full mb-4">
-            <Icon name="Car" size={20} className="text-primary" />
-            <span className="text-sm font-medium text-primary">Premium Fleet</span>
-          </div>
-          
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold text-foreground mb-4">
-            Our Travel Services
+    <section className="py-16 bg-gradient-to-br from-blue-50 via-white to-purple-50">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12 animate-fade-in-down">
+          <h2 className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 mb-4">
+            Our Premium Services
           </h2>
-          
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Choose from our wide range of transportation solutions designed for every travel need
+          <p className="text-gray-600 text-lg">
+            Choose from our wide range of taxi and travel services
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-          {services?.map((service) =>
-          <div
-            key={service?.id}
-            className="bg-card rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 card-hover group">
-
-              <div className="grid md:grid-cols-2 gap-0">
-                <div className="relative h-64 md:h-full overflow-hidden">
-                  <Image
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {services?.map((service, index) => (
+            <div
+              key={index}
+              onClick={() => {
+                navigate(service?.path);
+                window.scrollTo(0, 0);
+              }}
+              className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer hover-lift border-2 border-transparent hover:border-blue-400 animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="relative h-48 overflow-hidden image-zoom">
+                <img
                   src={service?.image}
-                  alt={service?.imageAlt}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-
-                  {service?.popular &&
-                <div className="absolute top-4 left-4 bg-accent text-accent-foreground px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
-                      <Icon name="TrendingUp" size={14} />
-                      Popular
-                    </div>
-                }
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                </div>
-
-                <div className="p-6 md:p-8 flex flex-col">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <Icon name={service?.icon} size={24} className="text-primary" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg md:text-xl font-heading font-bold text-foreground">
-                          {service?.title}
-                        </h3>
-                        <p className="text-sm text-muted-foreground">
-                          Starting {service?.startingPrice}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-sm md:text-base text-muted-foreground mb-4 md:mb-6 leading-relaxed line-clamp-2">
-                    {service?.description}
-                  </p>
-
-                  <div className="grid grid-cols-2 gap-2 mb-6 flex-grow">
-                    {service?.features?.map((feature, index) =>
-                  <div
-                    key={index}
-                    className="flex items-center gap-2 text-xs md:text-sm text-muted-foreground">
-
-                        <Icon name="Check" size={16} className="text-primary flex-shrink-0" />
-                        <span className="truncate">{feature}</span>
-                      </div>
-                  )}
-                  </div>
-
-                  <Button
-                  variant="default"
-                  size="default"
-                  iconName="ArrowRight"
-                  iconPosition="right"
-                  onClick={() => handleServiceClick(service?.id)}
-                  fullWidth
-                  className="bg-action hover:bg-action/90">
-
-                    View Details
-                  </Button>
+                  alt={service?.alt}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+                <div className="absolute bottom-3 left-3 right-3">
+                  <h3 className="text-white font-bold text-lg transition-transform duration-300 group-hover:translate-x-2">
+                    {service?.name}
+                  </h3>
                 </div>
               </div>
+              <div className="p-4">
+                <p className="text-gray-600 text-sm mb-3 line-clamp-2">{service?.description}</p>
+                <button className="w-full py-2.5 bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-bold rounded-lg transition-all duration-300 btn-hover transform hover:scale-105">
+                  Explore Service
+                </button>
+              </div>
             </div>
-          )}
-        </div>
-
-        <div className="mt-12 md:mt-16 bg-gradient-journey rounded-2xl p-8 md:p-12 text-center">
-          <div className="max-w-3xl mx-auto">
-            <h3 className="text-2xl md:text-3xl font-heading font-bold text-white mb-4">
-              Need a Custom Package?
-            </h3>
-            <p className="text-base md:text-lg text-white/90 mb-6 md:mb-8">
-              Contact our travel experts for personalized itineraries and special group rates
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                variant="default"
-                size="lg"
-                iconName="Phone"
-                iconPosition="left"
-                onClick={() => window.open('tel:7998666660', '_self')}
-                className="bg-white text-primary hover:bg-white/90">
-
-                Call 7998666660
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                iconName="MessageCircle"
-                iconPosition="left"
-                onClick={() => window.open('https://wa.me/917998666660', '_blank')}
-                className="border-white text-white hover:bg-white/10 whatsapp-pulse">
-
-                WhatsApp Us
-              </Button>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
-    </section>);
+    </section>
+  );
 
 };
 

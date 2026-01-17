@@ -4,7 +4,7 @@ import SEO from '../../components/SEO';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
 import AppImage from '../../components/AppImage';
-import { Phone, Users, Luggage } from 'lucide-react';
+import { Users, Luggage } from 'lucide-react';
 
 const YatraBooking = () => {
   const { cityName, destination } = useParams();
@@ -27,26 +27,34 @@ const YatraBooking = () => {
   { id: '8n-9d', label: '8N 9D' },
   { id: '9n-10d', label: '9N 10D' }];
 
+  // Route-specific pricing
+  const isNandedRoute = cityName?.toLowerCase() === 'chandigarh' && destination?.toLowerCase()?.includes('nanded');
 
-  const vehicles = [
-  { type: 'Maruti Dzire', luggage: 3, seats: 4, price: 38000, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1f77d6e8f-1765716729759.png", alt: 'White Maruti Dzire sedan car with sleek design parked on city street' },
-  { type: 'Toyota Etios', luggage: 3, seats: 4, price: 41800, image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e', alt: 'Toyota Etios sedan car for comfortable travel' },
-  { type: 'Brezza', luggage: 4, seats: 4, price: 45600, image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b', alt: 'Maruti Brezza compact SUV in urban setting with modern design' },
+  const vehicles = isNandedRoute ? [
+  { type: 'Maruti Dzire', luggage: 3, seats: 4, price: 38000, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png", alt: 'White Maruti Dzire sedan car with sleek design parked on city street' },
+  { type: 'Toyota Etios', luggage: 3, seats: 4, price: 41800, image: "https://img.rocket.new/generatedImages/rocket_gen_img_180dd98ea-1768379490874.png", alt: 'Toyota Etios sedan car for comfortable travel' },
+  { type: 'Brezza', luggage: 4, seats: 4, price: 45600, image: "https://img.rocket.new/generatedImages/rocket_gen_img_16b493177-1768380107788.png", alt: 'Maruti Brezza compact SUV in urban setting with modern design' },
   { type: 'Maruti Ertiga', luggage: 4, seats: 6, price: 49400, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png', alt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors' },
   { type: 'Innova Crysta', luggage: 6, seats: 6, price: 61600, image: "https://images.unsplash.com/photo-1651742425034-8bf38f70f746", alt: 'Toyota Innova Crysta luxury MPV in silver color with premium features' },
   { type: 'Innova Hycross', luggage: 5, seats: 6, price: 79800, image: "https://img.rocket.new/generatedImages/rocket_gen_img_128b5b542-1768145556724.png", alt: 'Toyota Innova Hycross latest model with hybrid technology and premium comfort' },
-  { type: 'Tempo Traveller', luggage: 8, seats: 12, price: 106400, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'White tempo traveller 12 seater minibus for group travel' },
-  { type: 'Tempo Traveller', luggage: 15, seats: 17, price: 114000, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'White tempo traveller 17 seater for large group travel' },
+  { type: 'Tempo Traveller', luggage: 8, seats: 12, price: 106400, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png", alt: 'White tempo traveller 12 seater minibus for group travel' },
+  { type: 'Tempo Traveller', luggage: 15, seats: 17, price: 114000, image: "https://img.rocket.new/generatedImages/rocket_gen_img_16f41fd6f-1768440186961.png", alt: 'White tempo traveller 17 seater for large group travel' },
   { type: 'Fortuner', luggage: 5, seats: 6, price: 133000, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png', alt: 'Toyota Fortuner luxury SUV with powerful performance and premium interiors' },
   { type: 'Urbania', luggage: 9, seats: 12, price: 136800, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1e968eef3-1767645976455.png", alt: 'Force Urbania luxury van for group travel with premium interiors' },
   { type: 'Force Urbania', luggage: 16, seats: 16, price: 144400, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png', alt: 'Force Urbania 16 seater luxury van with premium interiors' },
-  { type: 'Tempo Traveller', luggage: 15, seats: 25, price: 144400, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'Extra large tempo traveller 25 seater for large group travel' }];
+  { type: 'Tempo Traveller', luggage: 15, seats: 25, price: 144400, image: "https://img.rocket.new/generatedImages/rocket_gen_img_16f41fd6f-1768440186961.png", alt: 'Extra large tempo traveller 25 seater for large group travel' }] : [
+  { type: 'Maruti Dzire', luggage: 3, seats: 4, price: 22000, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png", alt: 'White Maruti Dzire sedan car with sleek design parked on city street' },
+  { type: 'Maruti Ertiga', luggage: 4, seats: 6, price: 28600, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_10a91d818-1764720425845.png', alt: 'Maruti Ertiga MPV with spacious seating capacity parked outdoors' },
+  { type: 'Kia Carens', luggage: 5, seats: 6, price: 33000, image: "https://img.rocket.new/generatedImages/rocket_gen_img_10c28221a-1768075340455.png", alt: 'Kia Carens premium MPV for comfortable travel' },
+  { type: 'Innova Crysta', luggage: 6, seats: 6, price: 37400, image: "https://img.rocket.new/generatedImages/rocket_gen_img_144c4e8d9-1766473631173.png", alt: 'Toyota Innova Crysta luxury MPV in silver color with premium features' },
+  { type: 'Innova Crysta 7+1', luggage: 6, seats: 7, price: 39600, image: "https://img.rocket.new/generatedImages/rocket_gen_img_17142d727-1768366661943.png", alt: 'Toyota Innova Crysta 7+1 seater for large families' },
+  { type: 'Innova Hycross', luggage: 5, seats: 6, price: 46200, image: "https://img.rocket.new/generatedImages/rocket_gen_img_128b5b542-1768145556724.png", alt: 'Toyota Innova Hycross latest model with hybrid technology and premium comfort' },
+  { type: 'Tempo Traveller', luggage: 8, seats: 12, price: 61600, image: "https://img.rocket.new/generatedImages/rocket_gen_img_114e4d671-1768440186864.png", alt: 'White tempo traveller 12 seater minibus for group travel' },
+  { type: 'Tempo Traveller', luggage: 15, seats: 17, price: 66000, image: "https://img.rocket.new/generatedImages/rocket_gen_img_114e4d671-1768440186864.png", alt: 'White tempo traveller 17 seater for large group travel' },
+  { type: 'Urbania', luggage: 9, seats: 12, price: 79200, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1e968eef3-1767645976455.png", alt: 'Force Urbania luxury van for group travel with premium interiors' },
+  { type: 'Force Urbania', luggage: 16, seats: 16, price: 83600, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png', alt: 'Force Urbania 16 seater luxury van with premium interiors' },
+  { type: 'Tempo Traveller', luggage: 15, seats: 25, price: 83600, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'Extra large tempo traveller 25 seater for large group travel' }];
 
-
-  const tempoTravellerRoute = {
-    destination: 'Hemkund Sahib',
-    fare: 38000
-  };
 
   const handleSelectCar = (vehicle) => {
     navigate('/car-details', {
@@ -61,19 +69,6 @@ const YatraBooking = () => {
           from: cityName,
           to: destination
         }
-      }
-    });
-  };
-
-  const handleBookTaxi = () => {
-    navigate('/booking-confirmation', {
-      state: {
-        vehicle: { type: 'Tempo Traveller', seats: 12 },
-        route: {
-          from: formattedCityName,
-          to: tempoTravellerRoute?.destination
-        },
-        serviceType: 'yatra'
       }
     });
   };
@@ -190,61 +185,24 @@ const YatraBooking = () => {
             </div>
           </div>
 
-          {/* Tempo Traveller Section */}
+          {/* Contact Card Section */}
           <div className="container mx-auto px-4 mb-16">
-            <h2 className="text-3xl font-bold text-gray-800 text-center mb-8">
-              Tempo Traveller From {formattedCityName}
-            </h2>
-            <div className="max-w-md mx-auto bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-3 text-center">
-                {formattedCityName} To {tempoTravellerRoute?.destination}
-              </h3>
-              <p className="text-2xl font-bold text-center text-orange-600 mb-4">
-                ₹ {tempoTravellerRoute?.fare?.toLocaleString('en-IN')}/-
-              </p>
-              <button
-                onClick={handleBookTaxi}
-                className="w-full py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold rounded-lg transition-colors duration-300">
-
-                BOOK TAXI
-              </button>
-            </div>
-          </div>
-
-          {/* Visitor's Guide */}
-          <div className="container mx-auto px-4 mb-16">
-            <div className="max-w-5xl mx-auto bg-white rounded-xl shadow-lg p-8">
-              <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">
-                Visitor's Guide
-              </h2>
-            </div>
-          </div>
-
-          {/* Contact Section */}
-          <div className="bg-gradient-to-r from-blue-500 to-blue-600 py-12">
-            <div className="container mx-auto px-4 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <div className="max-w-4xl mx-auto bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl shadow-xl p-8 text-center">
+              <h2 className="text-3xl font-bold text-white mb-6">
                 We're here for you 24/7!
               </h2>
               <p className="text-xl text-white mb-6">
                 Give us a call anytime
               </p>
-              <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-                <a
-                  href="tel:+917998666660"
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-white text-blue-600 font-bold text-2xl rounded-full hover:bg-gray-100 transition-colors duration-300">
+              <a
+                href="tel:+917998666660"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-white text-blue-600 font-bold text-2xl rounded-full hover:bg-gray-100 transition-colors duration-300 shadow-lg hover:shadow-xl">
 
-                  <Phone className="w-6 h-6" />
-                  +91-79986-66660
-                </a>
-                <a
-                  href="tel:+917998666680"
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-white text-blue-600 font-bold text-2xl rounded-full hover:bg-gray-100 transition-colors duration-300">
-
-                  <Phone className="w-6 h-6" />
-                  +91-79986-66680
-                </a>
-              </div>
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                +91-79986-66660
+              </a>
             </div>
           </div>
         </main>

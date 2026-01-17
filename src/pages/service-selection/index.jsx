@@ -6,11 +6,11 @@ import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
 import Icon from '../../components/AppIcon';
 import ServiceCard from './components/ServiceCard';
-import ServiceFeatures from './components/ServiceFeatures';
-import VehicleGallery from './components/VehicleGallery';
-import TestimonialCard from './components/TestimonialCard';
+
+
+
 import SafetyBadge from './components/SafetyBadge';
-import PopularRouteCard from './components/PopularRouteCard';
+
 import ServiceTabs from './components/ServiceTabs';
 
 const ServiceSelection = () => {
@@ -23,7 +23,7 @@ const ServiceSelection = () => {
     "serviceType": "Taxi and Transportation Services",
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Advait Travels",
+      "name": "Advait Tour and Travels",
       "telephone": "+91-79986-66660"
     },
     "areaServed": {
@@ -110,7 +110,7 @@ const ServiceSelection = () => {
     name: "Tempo Traveller",
     category: "Group Travel",
     icon: "Users",
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_11fa0872b-1768440186823.png",
     imageAlt: "White tempo traveller van with multiple rows of comfortable seating parked on road with group of travelers standing nearby",
     description: "Spacious vehicle for group travel with comfortable seating. Perfect for family reunions, corporate outings, and large group tours.",
     capacity: "12-17 Passengers",
@@ -355,7 +355,7 @@ const ServiceSelection = () => {
 
     "tempo": [
     {
-      url: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png",
+      url: "https://img.rocket.new/generatedImages/rocket_gen_img_16f41fd6f-1768440186961.png",
       alt: "White tempo traveller van exterior with multiple windows and spacious design for group travel"
     },
     {
@@ -577,14 +577,14 @@ const ServiceSelection = () => {
   return (
     <>
       <SEO
-        title="Our Services - Advait Travels | Taxi, Tempo Traveller & Force Urbania Booking"
-        description="Explore comprehensive travel services from Advait Travels: One Way trips, Round trips, Local tours, Tempo Traveller, and luxury Force Urbania. Premium taxi services across North India."
+        title="Our Services - Advait Tour and Travels | Taxi, Tempo Traveller & Force Urbania Booking"
+        description="Explore comprehensive travel services from Advait Tour and Travels: One Way trips, Round trips, Local tours, Tempo Traveller, and luxury Force Urbania. Premium taxi services across North India."
         keywords="taxi services, one way taxi, round trip cab, local tours, tempo traveller booking, Force Urbania rental, outstation taxi, travel services Chandigarh"
         structuredData={structuredData}
-        ogTitle="Our Services - Advait Travels | Taxi, Tempo Traveller & Force Urbania Booking"
-        ogDescription="Explore comprehensive travel services from Advait Travels: One Way trips, Round trips, Local tours, Tempo Traveller, and luxury Force Urbania. Premium taxi services across North India."
-        ogUrl="https://www.sardartravels.com/services"
-        canonicalUrl="https://www.sardartravels.com/services" />
+        ogTitle="Our Services - Advait Tour and Travels | Taxi, Tempo Traveller & Force Urbania Booking"
+        ogDescription="Explore comprehensive travel services from Advait Tour and Travels: One Way trips, Round trips, Local tours, Tempo Traveller, and luxury Force Urbania. Premium taxi services across North India."
+        ogUrl="https://www.advaittourandtravels.com/services"
+        canonicalUrl="https://www.advaittourandtravels.com/services" />
 
       <Helmet>
         <title>Our Services - Advait Tour and Travels | Premium Taxi & Travel Solutions</title>
@@ -619,90 +619,59 @@ const ServiceSelection = () => {
 
           <section className="py-8 md:py-12 lg:py-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12">
-                <div className="lg:col-span-2 space-y-8 md:space-y-12">
-                  <div>
-                    <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4 md:mb-6">
-                      {currentService?.name} Service
-                    </h2>
-                    <ServiceCard
-                      service={currentService}
-                      onBookNow={handleBookNow}
-                      onWhatsAppInquiry={handleWhatsAppInquiry} />
-
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-4 md:mb-6">
-                      Vehicle Gallery
-                    </h3>
-                    <VehicleGallery images={vehicleGalleries?.[activeService]} />
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-4 md:mb-6">
-                      Service Features & Amenities
-                    </h3>
-                    <ServiceFeatures features={serviceFeatures?.[activeService]} />
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-4 md:mb-6">
-                      What Our Customers Say
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                      {testimonials?.[activeService]?.map((testimonial, index) =>
-                      <TestimonialCard key={index} testimonial={testimonial} />
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                {services?.map((service, index) => (
+                  <div
+                    key={service?.id}
+                    className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer hover-lift border-2 border-transparent hover:border-blue-400 animate-fade-in-up"
+                    style={{ animationDelay: `${index * 0.1}s` }}
+                    onClick={() => {
+                      if (service?.id === 'one-way') navigate('/route-selection');
+                      else if (service?.id === 'local') navigate('/local-cab');
+                      else if (service?.id === 'round-trip') navigate('/route-selection');
+                      else if (service?.id === 'tempo') navigate('/tempo-traveller');
+                      else if (service?.id === 'urbania') navigate('/force-urbania');
+                    }}
+                  >
+                    <div className="relative h-64 overflow-hidden image-zoom">
+                      <img
+                        src={service?.image}
+                        alt={service?.imageAlt}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+                      {service?.isPopular && (
+                        <div className="absolute top-4 right-4 bg-yellow-400 text-gray-900 px-3 py-1 rounded-full text-sm font-bold animate-pulse">
+                          Popular
+                        </div>
                       )}
+                      <div className="absolute bottom-4 left-4 right-4">
+                        <p className="text-blue-200 text-sm mb-1 transition-transform duration-300 group-hover:translate-x-2">{service?.category}</p>
+                        <h3 className="text-2xl font-bold text-white mb-1 transition-transform duration-300 group-hover:translate-x-2">
+                          {service?.name}
+                        </h3>
+                      </div>
                     </div>
-                  </div>
-                </div>
-
-                <div className="space-y-6 md:space-y-8">
-                  <div className="bg-card rounded-xl shadow-md p-4 md:p-6 sticky top-24">
-                    <h3 className="text-lg md:text-xl font-heading font-bold text-foreground mb-4">
-                      Quick Booking
-                    </h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                        <Icon name="Phone" size={20} className="text-primary" />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-xs text-muted-foreground">Call Us Now</p>
-                          <p className="text-sm font-semibold text-foreground">7998666660</p>
+                    <div className="p-6">
+                      <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+                        {service?.description}
+                      </p>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="text-sm text-gray-600">
+                          <p className="font-semibold">{service?.capacity}</p>
+                          <p>{service?.luggage}</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-2xl font-bold text-blue-600">₹{service?.startingPrice}</p>
+                          <p className="text-xs text-gray-500">{service?.priceNote}</p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                        <Icon name="MessageCircle" size={20} className="text-success" />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-xs text-muted-foreground">WhatsApp</p>
-                          <p className="text-sm font-semibold text-foreground">Instant Response</p>
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => handleWhatsAppInquiry(currentService)}
-                        className="w-full bg-success hover:bg-success/90 text-white py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2 whatsapp-pulse">
-
-                        <Icon name="MessageCircle" size={20} />
-                        Chat on WhatsApp
+                      <button className="w-full py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold rounded-lg transition-all duration-300 btn-hover transform hover:scale-105">
+                        Book Now
                       </button>
                     </div>
                   </div>
-
-                  <div className="bg-card rounded-xl shadow-md p-4 md:p-6">
-                    <h3 className="text-lg md:text-xl font-heading font-bold text-foreground mb-4">
-                      Popular Routes
-                    </h3>
-                    <div className="space-y-3">
-                      {popularRoutes?.[activeService]?.map((route, index) =>
-                      <PopularRouteCard
-                        key={index}
-                        route={route}
-                        onBookRoute={handleBookRoute} />
-
-                      )}
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </section>

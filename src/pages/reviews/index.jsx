@@ -87,6 +87,23 @@ const Reviews = () => {
     }
   }, []);
 
+  // Listen for storage changes from other tabs/windows
+  useEffect(() => {
+    const handleStorageChange = (e) => {
+      if (e?.key === 'advaitTravelsReviews' && e?.newValue) {
+        try {
+          const updatedReviews = JSON.parse(e?.newValue);
+          setCustomerReviews(updatedReviews);
+        } catch (error) {
+          console.error('Error parsing storage event:', error);
+        }
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -147,7 +164,7 @@ const Reviews = () => {
       <SEO
         title="Customer Reviews - Advait Tour and Travels | Real Experiences"
         description="Read genuine customer reviews and testimonials about Advait Tour and Travels taxi services. See what our satisfied customers have to say about our Ludhiana to Delhi, Chandigarh to Haridwar, and other routes."
-        keywords="advait travels reviews, customer testimonials, taxi service reviews, ludhiana cab reviews, customer feedback, advait tour and travels ratings"
+        keywords="advait tour and travels reviews, customer testimonials, taxi service reviews, ludhiana cab reviews, customer feedback, advait tour and travels ratings"
         canonicalUrl={`${window.location?.origin}/reviews`}
         ogTitle="Customer Reviews - Advait Tour and Travels"
         ogDescription="Read genuine customer reviews and testimonials about our taxi services."

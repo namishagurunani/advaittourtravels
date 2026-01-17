@@ -6,65 +6,399 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Professional Animation Keyframes */
+@layer utilities {
+  /* Fade In Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Scale Animations */
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  /* Slide Animations */
+  @keyframes slideInUp {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInDown {
+    from {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Bounce Animation */
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Shimmer Loading Animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  /* Gradient Animation */
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Rotate Animation */
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Animation Classes */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-down {
+    animation: fadeInDown 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-left {
+    animation: fadeInLeft 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-right {
+    animation: fadeInRight 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-in-up {
+    animation: slideInUp 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-down {
+    animation: slideInDown 0.6s ease-out forwards;
+  }
+
+  .animate-bounce {
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+    background: linear-gradient(
+      to right,
+      #f6f7f8 0%,
+      #edeef1 20%,
+      #f6f7f8 40%,
+      #f6f7f8 100%
+    );
+    background-size: 1000px 100%;
+  }
+
+  .animate-gradient {
+    animation: gradientShift 3s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  .animate-rotate {
+    animation: rotate 2s linear infinite;
+  }
+
+  /* Staggered Animation Delays */
+  .animate-delay-100 {
+    animation-delay: 0.1s;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 0.3s;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 0.4s;
+  }
+
+  .animate-delay-500 {
+    animation-delay: 0.5s;
+  }
+
+  /* Smooth Transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-smooth-slow {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .hover-scale {
+    transition: transform 0.3s ease;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  .hover-glow {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+
+  /* Loading Spinner */
+  .loading-spinner {
+    border: 3px solid rgba(59, 130, 246, 0.1);
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: rotate 1s linear infinite;
+  }
+}
+
+/* Smooth Scroll Behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Card Hover Effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Button Hover Effects */
+.btn-hover {
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-hover::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-hover:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Image Zoom on Hover */
+.image-zoom {
+  overflow: hidden;
+}
+
+.image-zoom img {
+  transition: transform 0.5s ease;
+}
+
+.image-zoom:hover img {
+  transform: scale(1.1);
+}
+
 @layer base {
   :root {
-    /* Primary Colors - Deep Trust Blue */
-    --color-primary: #1E40AF; /* blue-800 */
-    --color-primary-foreground: #FFFFFF; /* white */
+    /* Primary Colors - Professional Deep Teal */
+    --color-primary: #0D9488;
+    --color-primary-foreground: #FFFFFF;
     
-    /* Secondary Colors - Horizon Blue */
-    --color-secondary: #3B82F6; /* blue-500 */
-    --color-secondary-foreground: #FFFFFF; /* white */
+    /* Secondary Colors - Warm Orange */
+    --color-secondary: #F97316;
+    --color-secondary-foreground: #FFFFFF;
     
-    /* Accent Colors - Heritage Gold */
-    --color-accent: #FFD700; /* gold */
-    --color-accent-foreground: #1F2937; /* gray-800 */
+    /* Accent Colors - Sophisticated Gold */
+    --color-accent: #F59E0B;
+    --color-accent-foreground: #1F2937;
     
     /* Background Colors */
-    --color-background: #FEFEFE; /* near-white */
-    --color-foreground: #1F2937; /* gray-800 */
+    --color-background: #FAFAFA;
+    --color-foreground: #111827;
     
     /* Surface Colors */
-    --color-card: #F8FAFC; /* gray-50 */
-    --color-card-foreground: #1F2937; /* gray-800 */
+    --color-card: #FFFFFF;
+    --color-card-foreground: #111827;
     
-    --color-popover: #FFFFFF; /* white */
-    --color-popover-foreground: #1F2937; /* gray-800 */
+    --color-popover: #FFFFFF;
+    --color-popover-foreground: #111827;
     
-    /* Muted Colors */
-    --color-muted: #F3F4F6; /* gray-100 */
-    --color-muted-foreground: #6B7280; /* gray-500 */
+    /* Muted Colors - Sophisticated Grays */
+    --color-muted: #F3F4F6;
+    --color-muted-foreground: #6B7280;
     
     /* Border & Input */
-    --color-border: #E5E7EB; /* gray-200 */
-    --color-input: #E5E7EB; /* gray-200 */
-    --color-ring: #3B82F6; /* blue-500 */
+    --color-border: #E5E7EB;
+    --color-input: #E5E7EB;
+    --color-ring: #14B8A6;
     
     /* Status Colors */
-    --color-success: #10B981; /* green-500 */
-    --color-success-foreground: #FFFFFF; /* white */
+    --color-success: #10B981;
+    --color-success-foreground: #FFFFFF;
     
-    --color-warning: #F59E0B; /* amber-500 */
-    --color-warning-foreground: #FFFFFF; /* white */
+    --color-warning: #F59E0B;
+    --color-warning-foreground: #FFFFFF;
     
-    --color-error: #EF4444; /* red-500 */
-    --color-error-foreground: #FFFFFF; /* white */
+    --color-error: #EF4444;
+    --color-error-foreground: #FFFFFF;
     
-    --color-destructive: #EF4444; /* red-500 */
-    --color-destructive-foreground: #FFFFFF; /* white */
+    --color-destructive: #EF4444;
+    --color-destructive-foreground: #FFFFFF;
     
-    /* Brand Specific Colors */
-    --color-saffron: #FF6600; /* saffron-orange */
-    --color-saffron-foreground: #FFFFFF; /* white */
+    /* Brand Specific Colors - Professional Palette */
+    --color-saffron: #F97316;
+    --color-saffron-foreground: #FFFFFF;
     
-    --color-action: #FF4500; /* action-orange */
-    --color-action-foreground: #FFFFFF; /* white */
+    --color-action: #F97316;
+    --color-action-foreground: #FFFFFF;
     
-    --color-journey-blue: #2A5298; /* deep-journey-blue */
-    --color-journey-blue-foreground: #FFFFFF; /* white */
+    --color-journey-blue: #0D9488;
+    --color-journey-blue-foreground: #FFFFFF;
     
-    --color-horizon-blue: #3D6BB3; /* horizon-blue */
-    --color-horizon-blue-foreground: #FFFFFF; /* white */
+    --color-horizon-blue: #14B8A6;
+    --color-horizon-blue-foreground: #FFFFFF;
+    
+    --color-brand-orange: #F97316;
+    --color-brand-orange-foreground: #FFFFFF;
+    
+    --color-brand-blue: #0D9488;
+    --color-brand-blue-foreground: #FFFFFF;
+    
+    --color-brand-green: #10B981;
+    --color-brand-green-foreground: #FFFFFF;
     
     /* Spacing */
     --spacing-xs: 0.5rem;

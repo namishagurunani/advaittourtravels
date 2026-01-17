@@ -20,7 +20,7 @@ const OurCabs = () => {
     name: 'Innova Crysta 7+1',
     bags: 6,
     seats: 7,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_124b1a312-1766828316931.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_17142d727-1768366661943.png",
     imageAlt: 'Toyota Innova Crysta 7 seater variant with driver seat for group travel'
   },
   {
@@ -41,7 +41,7 @@ const OurCabs = () => {
     name: 'Brezza',
     bags: 4,
     seats: 4,
-    image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_16b493177-1768380107788.png",
     imageAlt: 'Maruti Brezza compact SUV in urban setting with modern design'
   },
   {
@@ -104,7 +104,7 @@ const OurCabs = () => {
     name: 'Maruti Dzire',
     bags: 3,
     seats: 4,
-    image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
     imageAlt: 'White Maruti Dzire sedan car with sleek design'
   }];
 
@@ -122,7 +122,7 @@ const OurCabs = () => {
       <SEO
         title="Our Vehicles - Advait Tour and Travels | Premium Cab Fleet"
         description="Explore our premium fleet of vehicles including Innova Crysta, Kia Carens, Urbania, Brezza, Tempo Traveller, Fortuner, and more. Book the perfect cab for your journey."
-        keywords="our vehicles, cab fleet, innova crysta, kia carens, urbania, tempo traveller, fortuner, brezza, maruti dzire, advait travels fleet"
+        keywords="our vehicles, cab fleet, innova crysta, kia carens, urbania, tempo traveller, fortuner, brezza, maruti dzire, advait tour and travels fleet"
         canonicalUrl={`${window.location?.origin}/our-cabs`}
         ogTitle="Our Vehicles - Advait Tour and Travels"
         ogDescription="Explore our premium fleet of vehicles for all your travel needs."

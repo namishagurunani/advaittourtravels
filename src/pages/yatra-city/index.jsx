@@ -30,7 +30,8 @@ const YatraCity = () => {
   const formattedCityName = cityName?.charAt(0)?.toUpperCase() + cityName?.slice(1)?.toLowerCase();
 
   const handleViewCabs = (destination) => {
-    navigate(`/yatra-booking/${cityName?.toLowerCase()}/${destination?.toLowerCase()?.replace(/\s+/g, '-')}`);
+    const destinationSlug = destination?.toLowerCase()?.replace(/\s+/g, '-');
+    navigate(`/yatra-booking/${cityName?.toLowerCase()}/${destinationSlug}`);
   };
 
   return (
@@ -69,7 +70,9 @@ const YatraCity = () => {
               {routes?.map((route, index) => (
                 <div
                   key={index}
-                  className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6"
+                  className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 hover-lift animate-fade-in-up cursor-pointer"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                  onClick={() => handleViewCabs(route?.destination)}
                 >
                   <h3 className="text-xl font-bold text-gray-800 mb-3 text-center">
                     {formattedCityName} To {route?.destination}
@@ -78,8 +81,7 @@ const YatraCity = () => {
                     Fare Start - ₹{route?.fare?.toLocaleString('en-IN')}
                   </p>
                   <button
-                    onClick={() => handleViewCabs(route?.destination)}
-                    className="w-full py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold rounded-lg transition-colors duration-300"
+                    className="w-full py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold rounded-lg transition-all duration-300 btn-hover transform hover:scale-105"
                   >
                     VIEW CABS
                   </button>

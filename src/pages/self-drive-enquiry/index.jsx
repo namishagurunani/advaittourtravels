@@ -14,7 +14,6 @@ const SelfDriveEnquiry = () => {
     name: '',
     countryCode: '+91',
     whatsappNumber: '',
-    sendToAlternate: false,
     pickupDate: '',
     pickupTime: '',
     pickupAddress: ''
@@ -51,9 +50,10 @@ const SelfDriveEnquiry = () => {
       `Going To: ${to || 'Not specified'}%0A` +
       `Selected Car: ${vehicle?.type || vehicle?.name || 'Not specified'}%0A` +
       `Price: ₹${vehicle?.price?.toLocaleString('en-IN')}/- Inc. of Taxes*%0A%0A` +
-      `*Contact & Pickup Details:*%0A` +
+      `*Contact:*%0A` +
       `Name: ${name}%0A` +
-      `WhatsApp: ${countryCode} ${whatsappNumber}%0A` +
+      `Contact Number: ${countryCode} ${whatsappNumber}%0A%0A` +
+      `*Pickup Details:*%0A` +
       `Pickup Date: ${pickupDate}%0A` +
       `Pickup Time: ${pickupTime}%0A` +
       `Pickup Address: ${pickupAddress || 'Not specified'}%0A%0A` +
@@ -152,7 +152,7 @@ const SelfDriveEnquiry = () => {
                 {/* WhatsApp Number with Country Code */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    WhatsApp Mobile Number
+                    Contact Number
                   </label>
                   <div className="flex gap-2">
                     <select
@@ -174,26 +174,11 @@ const SelfDriveEnquiry = () => {
                       name="whatsappNumber"
                       value={formData?.whatsappNumber}
                       onChange={handleChange}
-                      placeholder="Whatsapp Mobile Number..."
+                      placeholder="Contact Number..."
                       className="flex-1 px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
                       required
                     />
                   </div>
-                </div>
-
-                {/* Checkbox for Alternate Mobile */}
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    name="sendToAlternate"
-                    id="sendToAlternate"
-                    checked={formData?.sendToAlternate}
-                    onChange={handleChange}
-                    className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-                  />
-                  <label htmlFor="sendToAlternate" className="text-sm text-gray-700">
-                    Send trip details to alternate mobile number?
-                  </label>
                 </div>
 
                 {/* Date and Time Selection */}

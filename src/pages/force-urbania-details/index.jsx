@@ -32,7 +32,7 @@ const ForceUrbaniaDetails = () => {
     luggage: 9,
     seats: 12,
     price: 32400,
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_18ecbb159-1768520248568.png",
     alt: 'Force Urbania 12 seater luxury van with premium interiors and spacious cabin'
   },
   {
@@ -151,7 +151,6 @@ const ForceUrbaniaDetails = () => {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center">
               Chandigarh to {route?.to} Force Urbania
             </h1>
-            <p className="text-center text-white/90 mt-4 text-lg">Advait Travels</p>
           </div>
         </div>
 
@@ -280,10 +279,10 @@ const ForceUrbaniaDetails = () => {
             <div className="bg-white rounded-xl shadow-md p-6 md:p-8 space-y-6">
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Welcome to Advait Travels: Your Premier Choice for Force Urbania!
+                  Welcome to Advait Tour and Travels: Your Premier Choice for Force Urbania!
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  Welcome to Advait Travels, where we transform your travel dreams into reality with our exceptional Force Urbania tour. Whether you're planning a family vacation, a corporate retreat, or a leisurely getaway with friends, our fleet of luxurious and comfortable Force Urbania vehicles is at your service. Discover why we are the go-to travel partner for those seeking an unparalleled travel experience from Chandigarh to the breathtaking landscapes of {route?.to}.
+                  Welcome to Advait Tour and Travels, where we transform your travel dreams into reality with our exceptional Force Urbania tour. Whether you're planning a family vacation, a corporate retreat, or a leisurely getaway with friends, our fleet of luxurious and comfortable Force Urbania vehicles is at your service. Discover why we are the go-to travel partner for those seeking an unparalleled travel experience from Chandigarh to the breathtaking landscapes of {route?.to}.
                 </p>
               </div>
 
@@ -301,7 +300,7 @@ const ForceUrbaniaDetails = () => {
                   Affordable Luxury at Your Fingertips
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  At Advait Travels, we believe that luxury travel should be accessible to everyone. That's why we offer affordable urbania rental fares in Chandigarh, allowing you to experience the best without breaking the bank. Whether you're planning a quick weekend escape or an extended vacation, our competitive pricing ensures you get the best value for your money. Plus, with our transparent pricing policy, there are no hidden charges—just pure travel bliss.
+                  At Advait Tour and Travels, we believe that luxury travel should be accessible to everyone. That's why we offer affordable urbania rental fares in Chandigarh, allowing you to experience the best without breaking the bank. Whether you're planning a quick weekend escape or an extended vacation, our competitive pricing ensures you get the best value for your money. Plus, with our transparent pricing policy, there are no hidden charges—just pure travel bliss.
                 </p>
               </div>
 
@@ -357,7 +356,7 @@ const ForceUrbaniaDetails = () => {
                   Transparent and Competitive Pricing
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  Understanding your budget is important to us. That's why we offer clear and straightforward pricing options. If you're looking for the Chandigarh to {route?.to} Urbania price or force urbania prices in Chandigarh, Advait Travels provide detailed quotes to help you make an informed decision. Our goal is to provide affordable rates for luxury force urbania in Chandigarh, ensuring that you enjoy a high-quality travel experience without any financial stress.
+                  Understanding your budget is important to us. That's why we offer clear and straightforward pricing options. If you're looking for the Chandigarh to {route?.to} Urbania price or force urbania prices in Chandigarh, Advait Tour and Travels provide detailed quotes to help you make an informed decision. Our goal is to provide affordable rates for luxury force urbania in Chandigarh, ensuring that you enjoy a high-quality travel experience without any financial stress.
                 </p>
               </div>
 
@@ -366,16 +365,16 @@ const ForceUrbaniaDetails = () => {
                   Easy Booking Process
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  Booking your travel with Advait Travels is a breeze. Simply visit our website or give us a call to book force urbania from Chandigarh. Our friendly and knowledgeable staff are always ready to assist you with your queries and booking needs. We strive to make the process as smooth and hassle-free as possible, so you can focus on planning your adventure.
+                  Booking your travel with Advait Tour and Travels is a breeze. Simply visit our website or give us a call to book force urbania from Chandigarh. Our friendly and knowledgeable staff are always ready to assist you with your queries and booking needs. We strive to make the process as smooth and hassle-free as possible, so you can focus on planning your adventure.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Why Choose Advait Travels?
+                  Why Choose Advait Tour and Travels?
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  When you choose Advait Travels, you're not just booking a vehicle—you're choosing a travel partner committed to making your journey memorable. Here are a few reasons why our customers keep coming back:
+                  When you choose Advait Tour and Travels, you're not just booking a vehicle—you're choosing a travel partner committed to making your journey memorable. Here are a few reasons why our customers keep coming back:
                 </p>
                 <div className="space-y-3">
                   <div>
@@ -425,7 +424,7 @@ const ForceUrbaniaDetails = () => {
                   Customizable Your Tour
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  At Advait Travels, we understand that every traveler has unique preferences and requirements. That's why we offer customizable tours tailored to your specific needs. Whether you need a one-day rental or an extended multi-day tour, we can customize it to fit your schedule and budget. Contact us to discuss your requirements and let us craft the perfect travel experience for you.
+                  At Advait Tour and Travels, we understand that every traveler has unique preferences and requirements. That's why we offer customizable tours tailored to your specific needs. Whether you need a one-day rental or an extended multi-day tour, we can customize it to fit your schedule and budget. Contact us to discuss your requirements and let us craft the perfect travel experience for you.
                 </p>
               </div>
 
@@ -434,16 +433,16 @@ const ForceUrbaniaDetails = () => {
                   Safety First
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  Your safety is our top priority. All our Force Urbania vehicles are equipped with the latest safety features and undergo regular maintenance checks to ensure they are in top condition. Our drivers are trained in safe driving practices and are committed to providing a secure travel experience. Travel with peace of mind knowing that you're in good hands with Advait Travels.
+                  Your safety is our top priority. All our Force Urbania vehicles are equipped with the latest safety features and undergo regular maintenance checks to ensure they are in top condition. Our drivers are trained in safe driving practices and are committed to providing a secure travel experience. Travel with peace of mind knowing that you're in good hands with Advait Tour and Travels.
                 </p>
               </div>
 
               <div>
                 <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Join the Advait Travels Family
+                  Join the Advait Tour and Travels Family
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  When you choose Advait Travels, you become part of our family. We value our customers and strive to build lasting relationships based on trust and satisfaction. From the moment you book with us to the time you complete your journey, we are dedicated to providing you with exceptional service and support.
+                  When you choose Advait Tour and Travels, you become part of our family. We value our customers and strive to build lasting relationships based on trust and satisfaction. From the moment you book with us to the time you complete your journey, we are dedicated to providing you with exceptional service and support.
                 </p>
               </div>
 
@@ -452,7 +451,7 @@ const ForceUrbaniaDetails = () => {
                   Book Your Force Urbania Today!
                 </h3>
                 <p className="text-gray-700 leading-relaxed mb-4">
-                  Ready to embark on your {route?.to} adventure with Advait Travels? Don't wait! Book force urbania from Chandigarh today and experience the perfect blend of luxury, comfort, and affordability. Visit our website, call us, or drop by our office to make your reservation. We look forward to making your journey unforgettable!
+                  Ready to embark on your {route?.to} adventure with Advait Tour and Travels? Don't wait! Book force urbania from Chandigarh today and experience the perfect blend of luxury, comfort, and affordability. Visit our website, call us, or drop by our office to make your reservation. We look forward to making your journey unforgettable!
                 </p>
               </div>
             </div>

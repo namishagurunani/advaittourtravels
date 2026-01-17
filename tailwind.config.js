@@ -8,66 +8,78 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        border: 'var(--color-border)', // gray-200
-        input: 'var(--color-input)', // gray-200
-        ring: 'var(--color-ring)', // blue-500
-        background: 'var(--color-background)', // near-white
-        foreground: 'var(--color-foreground)', // gray-800
+        border: 'var(--color-border)',
+        input: 'var(--color-input)',
+        ring: 'var(--color-ring)',
+        background: 'var(--color-background)',
+        foreground: 'var(--color-foreground)',
         primary: {
-          DEFAULT: 'var(--color-primary)', // blue-800
-          foreground: 'var(--color-primary-foreground)', // white
+          DEFAULT: 'var(--color-primary)',
+          foreground: 'var(--color-primary-foreground)',
         },
         secondary: {
-          DEFAULT: 'var(--color-secondary)', // blue-500
-          foreground: 'var(--color-secondary-foreground)', // white
+          DEFAULT: 'var(--color-secondary)',
+          foreground: 'var(--color-secondary-foreground)',
         },
         accent: {
-          DEFAULT: 'var(--color-accent)', // gold
-          foreground: 'var(--color-accent-foreground)', // gray-800
+          DEFAULT: 'var(--color-accent)',
+          foreground: 'var(--color-accent-foreground)',
         },
         destructive: {
-          DEFAULT: 'var(--color-destructive)', // red-500
-          foreground: 'var(--color-destructive-foreground)', // white
+          DEFAULT: 'var(--color-destructive)',
+          foreground: 'var(--color-destructive-foreground)',
         },
         success: {
-          DEFAULT: 'var(--color-success)', // green-500
-          foreground: 'var(--color-success-foreground)', // white
+          DEFAULT: 'var(--color-success)',
+          foreground: 'var(--color-success-foreground)',
         },
         warning: {
-          DEFAULT: 'var(--color-warning)', // amber-500
-          foreground: 'var(--color-warning-foreground)', // white
+          DEFAULT: 'var(--color-warning)',
+          foreground: 'var(--color-warning-foreground)',
         },
         error: {
-          DEFAULT: 'var(--color-error)', // red-500
-          foreground: 'var(--color-error-foreground)', // white
+          DEFAULT: 'var(--color-error)',
+          foreground: 'var(--color-error-foreground)',
         },
         muted: {
-          DEFAULT: 'var(--color-muted)', // gray-100
-          foreground: 'var(--color-muted-foreground)', // gray-500
+          DEFAULT: 'var(--color-muted)',
+          foreground: 'var(--color-muted-foreground)',
         },
         card: {
-          DEFAULT: 'var(--color-card)', // gray-50
-          foreground: 'var(--color-card-foreground)', // gray-800
+          DEFAULT: 'var(--color-card)',
+          foreground: 'var(--color-card-foreground)',
         },
         popover: {
-          DEFAULT: 'var(--color-popover)', // white
-          foreground: 'var(--color-popover-foreground)', // gray-800
+          DEFAULT: 'var(--color-popover)',
+          foreground: 'var(--color-popover-foreground)',
         },
         saffron: {
-          DEFAULT: 'var(--color-saffron)', // saffron-orange
-          foreground: 'var(--color-saffron-foreground)', // white
+          DEFAULT: 'var(--color-saffron)',
+          foreground: 'var(--color-saffron-foreground)',
         },
         action: {
-          DEFAULT: 'var(--color-action)', // action-orange
-          foreground: 'var(--color-action-foreground)', // white
+          DEFAULT: 'var(--color-action)',
+          foreground: 'var(--color-action-foreground)',
         },
         'journey-blue': {
-          DEFAULT: 'var(--color-journey-blue)', // deep-journey-blue
-          foreground: 'var(--color-journey-blue-foreground)', // white
+          DEFAULT: 'var(--color-journey-blue)',
+          foreground: 'var(--color-journey-blue-foreground)',
         },
         'horizon-blue': {
-          DEFAULT: 'var(--color-horizon-blue)', // horizon-blue
-          foreground: 'var(--color-horizon-blue-foreground)', // white
+          DEFAULT: 'var(--color-horizon-blue)',
+          foreground: 'var(--color-horizon-blue-foreground)',
+        },
+        'brand-orange': {
+          DEFAULT: 'var(--color-brand-orange)',
+          foreground: 'var(--color-brand-orange-foreground)',
+        },
+        'brand-blue': {
+          DEFAULT: 'var(--color-brand-blue)',
+          foreground: 'var(--color-brand-blue-foreground)',
+        },
+        'brand-green': {
+          DEFAULT: 'var(--color-brand-green)',
+          foreground: 'var(--color-brand-green-foreground)',
         },
       },
       fontFamily: {

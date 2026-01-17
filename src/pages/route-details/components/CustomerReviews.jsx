@@ -66,7 +66,7 @@ const CustomerReviews = ({ reviews }) => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
-          Advait Travels Customer Reviews
+          Advait Tour and Travels Customer Reviews
         </h2>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1">
@@ -82,7 +82,7 @@ const CustomerReviews = ({ reviews }) => {
           Real Experiences, Real Satisfaction
         </h3>
         <p className="text-gray-600 text-sm md:text-base max-w-3xl mx-auto">
-          Curious about the Advait Travels experience? Hear it straight from our passengers. Discover genuine reviews that showcase the satisfaction, comfort, and reliability they've found in our service. Each ride is more than a journey; it's a testament to our commitment to excellence. Join the chorus of happy travelers who have chosen Advait Travels for their unforgettable rides.
+          Curious about the Advait Tour and Travels experience? Hear it straight from our passengers. Discover genuine reviews that showcase the satisfaction, comfort, and reliability they've found in our service. Each ride is more than a journey; it's a testament to our commitment to excellence. Join the chorus of happy travelers who have chosen Advait Tour and Travels for their unforgettable rides.
         </p>
       </div>
 

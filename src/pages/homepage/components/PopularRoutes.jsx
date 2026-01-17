@@ -1,165 +1,89 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import oneWayRoutesData from '../../../data/oneWayRoutesData.json';
+import Icon from '../../../components/AppIcon';
+
 
 const PopularRoutes = () => {
   const navigate = useNavigate();
 
-  const routes = [
-  {
-    from: "Delhi",
-    to: "Ludhiana",
-    distance: "310 km",
-    duration: "5-6 hours",
-    price: '₹ 4500/-',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_14b18b859-1768360067219.png",
-    imageAlt: "Ludhiana cityscape with vibrant markets and Punjab architecture",
-    popular: true,
-    slug: "delhi-ludhiana"
-  },
-  {
-    id: 1,
-    from: 'Chandigarh',
-    to: 'Haridwar',
-    price: '₹ 3500/-',
-    image: "https://images.unsplash.com/photo-1703196565814-b066044e23a1",
-    alt: 'Scenic mountain road leading to Haridwar with lush green hills and winding highway',
-    slug: "chandigarh-haridwar"
-  },
-  {
-    id: 2,
-    from: 'Chandigarh',
-    to: 'Shimla',
-    price: '₹ 2500/-',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1a81da4db-1766896152231.png",
-    alt: 'Beautiful Shimla hill station with colonial architecture and pine trees',
-    slug: "chandigarh-shimla"
-  },
-  {
-    id: 3,
-    from: 'Delhi',
-    to: 'Chandigarh',
-    price: '₹ 3200/-',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1e4b44811-1765086929447.png",
-    alt: 'Modern Chandigarh cityscape with wide roads and planned architecture',
-    slug: "delhi-chandigarh"
-  },
-  {
-    id: 4,
-    from: 'Chandigarh',
-    to: 'Amritsar',
-    price: '₹ 3200/-',
-    image: "https://images.unsplash.com/photo-1689141083335-fc7aa682b166",
-    alt: 'Golden Temple Amritsar illuminated at night with reflection in sacred pool',
-    slug: "chandigarh-amritsar"
-  },
-  {
-    id: 5,
-    from: 'Delhi Airport',
-    to: 'Chandigarh',
-    price: '₹ 3200/-',
-    image: "https://images.unsplash.com/photo-1713690677756-6a7584c69359",
-    alt: 'Modern airport terminal with airplanes and departure gates',
-    slug: "delhi-airport-chandigarh"
-  },
-  {
-    id: 6,
-    from: 'Chandigarh',
-    to: 'Delhi Airport',
-    price: '₹ 3200/-',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_17bf2e2e1-1767343191639.png",
-    alt: 'Airport runway with commercial aircraft ready for departure',
-    slug: "chandigarh-delhi-airport"
-  },
-  {
-    id: 7,
-    from: 'Chandigarh',
-    to: 'Delhi',
-    price: '₹ 3200/-',
-    image: "https://images.unsplash.com/photo-1647243293830-23881332919e",
-    alt: 'Delhi India Gate monument with surrounding gardens and pathways',
-    slug: "chandigarh-delhi"
-  },
-  {
-    id: 8,
-    from: 'Delhi',
-    to: 'Kharar',
-    price: '₹ 3500/-',
-    image: "https://images.unsplash.com/photo-1631817903810-d905d8fb4770",
-    alt: 'Peaceful Punjab countryside road with green fields and rural landscape',
-    slug: "delhi-kharar"
-  },
-  {
-    id: 10,
-    from: 'Chandigarh',
-    to: 'Noida',
-    price: '₹ 3800/-',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_166502265-1764840883500.png",
-    alt: 'Modern Noida cityscape with high-rise buildings and urban infrastructure',
-    slug: "chandigarh-noida"
-  },
-  {
-    id: 11,
-    from: 'Chandigarh',
-    to: 'Jammu',
-    price: '₹ 4200/-',
-    image: "https://images.unsplash.com/photo-1655734362762-d10280c91c8f",
-    alt: 'Scenic Jammu landscape with mountains and historic temples',
-    slug: "chandigarh-jammu"
-  },
-  {
-    id: 12,
-    from: 'Chandigarh',
-    to: 'Manali',
-    price: '₹ 4500/-',
-    image: "https://images.unsplash.com/photo-1662828755858-6e0efcd113bd",
-    alt: 'Beautiful Manali valley with snow-capped mountains and pine forests',
-    slug: "chandigarh-manali"
-  }];
+  const routes = Object.entries(oneWayRoutesData)?.map(([slug, data]) => ({
+    slug,
+    from: data?.from,
+    to: data?.to,
+    distance: data?.distance,
+    duration: data?.duration,
+    price: `₹ ${data?.fareStart}/-`,
+    image: data?.image,
+    imageAlt: data?.imageAlt,
+    popular: data?.popular
+  }));
 
-
-  const handleBookRoute = (route) => {
-    // Navigate to dynamic route detail page using slug
-    if (route?.slug) {
-      navigate(`/route/${route?.slug}`);
-    }
+  const handleRouteClick = (route) => {
+    navigate(`/route/${route?.slug}`);
+    window.scrollTo(0, 0);
   };
 
   return (
-    <section className="py-12 md:py-16 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-orange-500 mb-10">
-          One Way Popular Routes
-        </h2>
+    <section className="py-12 sm:py-14 md:py-16 bg-gradient-to-br from-blue-50 via-white to-orange-50">
+      <div className="container mx-auto px-3 sm:px-4">
+        <div className="text-center mb-8 sm:mb-10 md:mb-12 animate-fade-in-down">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-orange-500 to-blue-600 mb-3 sm:mb-4">
+            One Way Popular Routes
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base md:text-lg px-4">
+            Affordable one-way taxi services to popular destinations
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {routes?.map((route) =>
-          <div
-            key={route?.id}
-            onClick={() => handleBookRoute(route)}
-            className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer hover:scale-105">
-
-              <div className="relative h-48 overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
+          {routes?.slice(0, 8)?.map((route, index) => (
+            <div
+              key={index}
+              onClick={() => handleRouteClick(route)}
+              className="group bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer hover-lift border-2 border-transparent hover:border-blue-400 animate-fade-in-up touch-manipulation"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="relative h-40 sm:h-44 md:h-48 overflow-hidden image-zoom">
                 <img
-                src={route?.image}
-                alt={route?.alt}
-                className="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
-
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-800 text-center mb-3">
-                  {route?.from} To {route?.to}
-                </h3>
-                <div className="text-center">
-                  <p className="text-gray-600 text-sm mb-1">Fare Start -</p>
-                  <p className="text-2xl font-bold text-blue-600">{route?.price}</p>
+                  src={route?.image}
+                  alt={route?.imageAlt}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+                <div className="absolute bottom-2 sm:bottom-3 left-2 sm:left-3 right-2 sm:right-3">
+                  <h3 className="text-white font-bold text-base sm:text-lg mb-0.5 sm:mb-1 transition-transform duration-300 group-hover:translate-x-2">
+                    {route?.from} to {route?.to}
+                  </h3>
+                  <p className="text-blue-200 text-xs sm:text-sm transition-transform duration-300 group-hover:translate-x-2">
+                    Starting at ₹{route?.fareStart?.toLocaleString('en-IN')}
+                  </p>
                 </div>
               </div>
+              <div className="p-3 sm:p-4">
+                <button className="w-full py-2 sm:py-2.5 text-sm sm:text-base bg-gradient-to-r from-blue-500 to-orange-500 hover:from-blue-600 hover:to-orange-600 active:from-blue-700 active:to-orange-700 text-white font-bold rounded-lg transition-all duration-300 btn-hover transform hover:scale-105 active:scale-95 touch-manipulation">
+                  Book Now
+                </button>
+              </div>
             </div>
-          )}
+          ))}
+        </div>
+
+        <div className="text-center mt-8 sm:mt-10 animate-fade-in">
+          <button
+            onClick={() => {
+              navigate('/popular-cities');
+              window.scrollTo(0, 0);
+            }}
+            className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base bg-gradient-to-r from-blue-600 to-orange-600 hover:from-blue-700 hover:to-orange-700 active:from-blue-800 active:to-orange-800 text-white font-bold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 btn-hover touch-manipulation"
+          >
+            <span>View All Routes</span>
+            <Icon name="ArrowRight" size={18} />
+          </button>
         </div>
       </div>
-    </section>);
-
+    </section>
+  );
 };
 
 export default PopularRoutes;

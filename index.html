@@ -11,6 +11,24 @@
   <meta name="author" content="Advait Tour and Travels" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   
+  <!-- Performance & Optimization Meta Tags -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="format-detection" content="telephone=yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  
+  <!-- Resource Hints for Performance -->
+  <link rel="preconnect" href="https://static.rocket.new" crossorigin />
+  <link rel="dns-prefetch" href="https://static.rocket.new" />
+  <link rel="dns-prefetch" href="https://application.rocket.new" />
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  
+  <!-- Preload Critical Assets -->
+  <link rel="preload" href="/src/index.jsx" as="script" crossorigin />
+  <link rel="preload" href="/assets/images/WhatsApp_Image_2026-01-08_at_12.01.09_AM_1_-1768328157523.jpeg" as="image" fetchpriority="high" />
+  
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Advait Tour and Travels - Best Taxi Service in Ludhiana | 24/7 Cab Booking" />
@@ -31,11 +49,40 @@
   
   <link rel="icon" href="/assets/images/WhatsApp_Image_2026-01-08_at_12.01.09_AM_1_-1768328157523.jpeg" />
   <link rel="manifest" href="/manifest.json" />
+  
+  <!-- Rocket Scripts with Async/Defer for Performance -->
+  <style>
+    /* Critical CSS for initial render - prevents FOUC */
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    #root {
+      min-height: 100vh;
+    }
+    /* Loading spinner for better UX */
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+  </style>
   </head>
 
 <body>
-  <noscript>You need to enable JavaScript to run this app.</noscript>
-  <div class="dhiwise-code" id="root"></div>
+  <noscript>You need to enable JavaScript to run this app. Please enable JavaScript in your browser settings.</noscript>
+  <div class="dhiwise-code" id="root">
+    <!-- Loading state -->
+    <div class="loading-spinner">
+      <div style="text-align: center;">
+        <h2>Loading Advait Tour and Travels...</h2>
+        <p>Please wait while we prepare your journey</p>
+      </div>
+    </div>
+  </div>
   <script type="module" src="/src/index.jsx"></script>
 </body>
 

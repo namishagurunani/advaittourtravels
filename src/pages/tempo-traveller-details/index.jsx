@@ -5,6 +5,7 @@ import Footer from '../../components/ui/Footer';
 import Icon from '../../components/AppIcon';
 import Image from '../../components/AppImage';
 import FAQItem from '../contact-support/components/FAQItem';
+import ContactSection from '../../components/ContactSection';
 
 const TempoTravellerDetails = () => {
   const location = useLocation();
@@ -32,7 +33,7 @@ const TempoTravellerDetails = () => {
     luggage: 8,
     seats: 12,
     price: 14000,
-    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_16f41fd6f-1768440186961.png",
     alt: 'White tempo traveller 12 seater minibus for group travel'
   },
   {
@@ -41,7 +42,7 @@ const TempoTravellerDetails = () => {
     luggage: 15,
     seats: 17,
     price: 15000,
-    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png',
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_114e4d671-1768440186864.png",
     alt: 'White tempo traveller 17 seater for large group travel'
   },
   {
@@ -169,7 +170,7 @@ const TempoTravellerDetails = () => {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center">
               Chandigarh to {route?.to} Tempo Traveller
             </h1>
-            <p className="text-center text-white/90 mt-4 text-lg">Advait Travels</p>
+            <p className="text-center text-white/90 mt-4 text-lg">Advait Tour and Travels</p>
           </div>
         </div>
 
@@ -295,103 +296,200 @@ const TempoTravellerDetails = () => {
             <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-8">
               Visitor's Guide
             </h2>
-            <div className="bg-white rounded-xl shadow-md p-6 md:p-8 space-y-6">
-              <div>
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Experience the Adventures of Tempo Traveller from Chandigarh to {route?.to}!
-                </h3>
-                <p className="text-gray-700 leading-relaxed mb-4">
-                  Prepare yourself to set off on a unique vacation with Advait Travels as you travel the picturesque road from Chandigarh to {route?.to}! Our tempo traveller rentals provide the ideal balance of price, comfort, and simplicity, ensuring that every mile of your journey is unforgettable.
-                </p>
-                <p className="text-gray-700 leading-relaxed mb-4">
-                  It might be difficult to plan a vacation from Chandigarh to {route?.to}, but you can put your worries aside when you collaborate with Advait Travels. Our fleet of immaculate tempo travellers guarantees a comfortable and pleasurable trip, freeing you to unwind and concentrate on taking in the amazing scenery as you go. Whether you're travelling with loved ones, friends, or coworkers, our roomy cars offer plenty of legroom and conveniences to make you feel comfortable all the way.
-                </p>
-                <p className="text-gray-700 leading-relaxed">
-                  Convenience is important to Advait Travels. Our skilled drivers will come to your Chandigarh home or place of business and securely drive you to your destination in {route?.to}, saving you the trouble of figuring out new routes or parking spots. We also guarantee the best value for your money with our competitive and open pricing, making luxury travel affordable for anyone.
-                </p>
-              </div>
+            {(() => {
+              // Create route slug from current route
+              const routeSlug = route?.from && route?.to ?
+              `${route?.from?.toLowerCase()?.replace(/\s+/g, '-')}-${route?.to?.toLowerCase()?.replace(/\s+/g, '-')}` :
+              null;
 
-              <div>
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Choose the Right Tempo Traveller with Advait Travels
-                </h3>
-                
-                <div className="space-y-4">
+              const guideContent = null; // Visitor guides will be added in future
+
+              if (guideContent) {
+                return (
+                  <div className="bg-white rounded-xl shadow-md p-6 md:p-8 space-y-6">
+                    <div>
+                      <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                        {guideContent?.title}
+                      </h3>
+                      <p className="text-gray-700 leading-relaxed mb-4">
+                        {guideContent?.introduction}
+                      </p>
+                    </div>
+                    <div>
+                      <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                        Destination Highlights
+                      </h3>
+                      <ul className="space-y-3">
+                        {guideContent?.highlights?.map((highlight, index) =>
+                        <li key={index} className="flex items-start gap-3">
+                            <Icon name="MapPin" size={20} className="text-blue-600 mt-1 flex-shrink-0" />
+                            <span className="text-gray-700 leading-relaxed">{highlight}</span>
+                          </li>
+                        )}
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                        Travel Tips
+                      </h3>
+                      <ul className="space-y-3">
+                        {guideContent?.travelTips?.map((tip, index) =>
+                        <li key={index} className="flex items-start gap-3">
+                            <Icon name="CheckCircle" size={20} className="text-green-600 mt-1 flex-shrink-0" />
+                            <span className="text-gray-700 leading-relaxed">{tip}</span>
+                          </li>
+                        )}
+                      </ul>
+                    </div>
+                    <div>
+                      <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                        Route Information
+                      </h3>
+                      <p className="text-gray-700 leading-relaxed flex items-start gap-3">
+                        <Icon name="Navigation" size={20} className="text-blue-600 mt-1 flex-shrink-0" />
+                        <span>{guideContent?.routeInfo}</span>
+                      </p>
+                    </div>
+                    <div>
+                      <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                        Why Choose Advait Tour and Travels?
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="flex items-start gap-3">
+                          <Icon name="Shield" size={20} className="text-blue-600 mt-1 flex-shrink-0" />
+                          <div>
+                            <h4 className="font-semibold text-gray-900 mb-1">Safe & Reliable</h4>
+                            <p className="text-sm text-gray-600">Well-maintained vehicles with experienced drivers</p>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                          <Icon name="DollarSign" size={20} className="text-green-600 mt-1 flex-shrink-0" />
+                          <div>
+                            <h4 className="font-semibold text-gray-900 mb-1">Best Prices</h4>
+                            <p className="text-sm text-gray-600">Competitive rates with no hidden charges</p>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                          <Icon name="Clock" size={20} className="text-orange-600 mt-1 flex-shrink-0" />
+                          <div>
+                            <h4 className="font-semibold text-gray-900 mb-1">24/7 Support</h4>
+                            <p className="text-sm text-gray-600">Round-the-clock customer assistance</p>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                          <Icon name="Users" size={20} className="text-purple-600 mt-1 flex-shrink-0" />
+                          <div>
+                            <h4 className="font-semibold text-gray-900 mb-1">Group Travel Experts</h4>
+                            <p className="text-sm text-gray-600">Specialized in family and corporate group travel</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>);
+
+              }
+
+              // Fallback generic content if route not found
+              return (
+                <div className="bg-white rounded-xl shadow-md p-6 md:p-8 space-y-6">
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">1. Hire 9 seater Tempo Traveller in Chandigarh</h4>
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                      Experience the Adventures of Tempo Traveller from {route?.from} to {route?.to}!
+                    </h3>
+                    <p className="text-gray-700 leading-relaxed mb-4">
+                      Prepare yourself to set off on a unique vacation with Advait Tour and Travels as you travel the picturesque road from {route?.from} to {route?.to}! Our tempo traveller rentals provide the ideal balance of price, comfort, and simplicity, ensuring that every mile of your journey is unforgettable.
+                    </p>
+                    <p className="text-gray-700 leading-relaxed mb-4">
+                      It might be difficult to plan a vacation from {route?.from} to {route?.to}, but you can put your worries aside when you collaborate with Advait Tour and Travels. Our fleet of immaculate tempo travellers guarantees a comfortable and pleasurable trip, freeing you to unwind and concentrate on taking in the amazing scenery as you go. Whether you're travelling with loved ones, friends, or coworkers, our roomy cars offer plenty of legroom and conveniences to make you feel comfortable all the way.
+                    </p>
                     <p className="text-gray-700 leading-relaxed">
-                      Want to go somewhere cosy with friends or family? It is ideal to hire a 9 seater Tempo Traveller in Chandigarh. With cosy seats and cool amenities to make your trip to {route?.to} unforgettable, it's like having your own private van. In addition, our friendly driver will guarantee that you arrive without incident.
+                      Convenience is important to Advait Tour and Travels. Our skilled drivers will come to your {route?.from} home or place of business and securely drive you to your destination in {route?.to}, saving you the trouble of figuring out new routes or parking spots. We also guarantee the best value for your money with our competitive and open pricing, making luxury travel affordable for anyone.
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">2. Hire 15 seater Tempo Traveller in Chandigarh</h4>
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                      Choose the Right Tempo Traveller with Advait Tour and Travels
+                    </h3>
+                    
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="text-lg font-semibold text-gray-900 mb-2">1. Hire 9 seater Tempo Traveller in {route?.from}</h4>
+                        <p className="text-gray-700 leading-relaxed">
+                          Want to go somewhere cosy with friends or family? It is ideal to hire a 9 seater Tempo Traveller in {route?.from}. With cosy seats and cool amenities to make your trip to {route?.to} unforgettable, it's like having your own private van. In addition, our friendly driver will guarantee that you arrive without incident.
+                        </p>
+                      </div>
+
+                      <div>
+                        <h4 className="text-lg font-semibold text-gray-900 mb-2">2. Hire 15 seater Tempo Traveller in {route?.from}</h4>
+                        <p className="text-gray-700 leading-relaxed">
+                          Have a larger group? Not to worry! Hire a 15 seater Tempo Traveller in {route?.from} that is spacious and comfortable. There's plenty of space for everyone and your equipment. Ideal for large gatherings of friends or family. You may unwind and enjoy the journey while our driver takes care of the driving.
+                        </p>
+                      </div>
+
+                      <div>
+                        <h4 className="text-lg font-semibold text-gray-900 mb-2">3. 16 seater Tempo Traveller in {route?.from}</h4>
+                        <p className="text-gray-700 leading-relaxed">
+                          Do you want to travel in luxury? It feels like travelling in a luxurious traveller, but without the luxurious cost, with our 16 seater Tempo Traveller in {route?.from}. With all the bells and whistles needed for a smooth ride, it is incredibly comfortable. You can count on our skilled driver to get you there promptly and safely.
+                        </p>
+                      </div>
+
+                      <div>
+                        <h4 className="text-lg font-semibold text-gray-900 mb-2">4. Hire 18 seater Tempo Traveller in {route?.from}</h4>
+                        <p className="text-gray-700 leading-relaxed">
+                          Have even more friends joining you? Hire 18 seater Tempo Traveller in {route?.from} that resembles a large, cosy bus. Lots of room for everyone to spread out and unwind when travelling to {route?.to}. While you relax and enjoy the ride with your loved ones, our driver will take care of the driving.
+                        </p>
+                      </div>
+
+                      <div>
+                        <h4 className="text-lg font-semibold text-gray-900 mb-2">5. 21 seater Tempo Traveller in {route?.from}</h4>
+                        <p className="text-gray-700 leading-relaxed">
+                          Have a sizable gathering? It seems like you have your own party on wheels with our 21 seater Tempo Traveller in {route?.from}! It's large, comfortable, and ideal for large families or business travel. Our knowledgeable driver will make sure the trip is easy and entertaining, allowing you to concentrate on creating memories with your party.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                      Premium Tempo Traveller Rentals in {route?.from}
+                    </h3>
                     <p className="text-gray-700 leading-relaxed">
-                      Have a larger group? Not to worry! Hire a 15 seater Tempo Traveller in Chandigarh that is spacious and comfortable. There's plenty of space for everyone and your equipment. Ideal for large gatherings of friends or family. You may unwind and enjoy the journey while our driver takes care of the driving.
+                      Advait Tour and Travels provides reasonably priced tempo traveller rental rates in {route?.from}, guaranteeing cost without sacrificing quality. When you hire luxury tempo travellers in {route?.from} on rent, you can enjoy your journey entirely. Our tempo travellers are ideal for long distance travel since they are comfortable, cosy, and furnished with contemporary conveniences to improve your journey. A seamless and pleasurable trip is certain when you hire a tempo traveller from {route?.from} to {route?.to} from Advait Tour and Travels, whether you're organising a corporate event or a family vacation.
                     </p>
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">3. 16 seater Tempo Traveller in Chandigarh</h4>
-                    <p className="text-gray-700 leading-relaxed">
-                      Do you want to travel in luxury? It feels like travelling in a luxurious traveller, but without the luxurious cost, with our 16 seater Tempo Traveller in Chandigarh. With all the bells and whistles needed for a smooth ride, it is incredibly comfortable. You can count on our skilled driver to get you there promptly and safely.
-                    </p>
-                  </div>
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                      Why Choose Advait Tour and Travels for Hiring Tempo Travellers?
+                    </h3>
+                    
+                    <div className="space-y-4">
+                      <div>
+                        <h4 className="text-lg font-semibold text-gray-900 mb-2">1. Luxury Tempo Traveller in {route?.from}</h4>
+                        <p className="text-gray-700 leading-relaxed">
+                          At Advait Tour and Travels, we pride ourselves on providing our clients with nothing but the finest. Because of this, we have luxury tempo travellers in our fleet that redefine comfort and style. As soon as you get inside one of our traveller, you'll see how our tempo travellers stand out from the competition thanks to their luxurious design, cutting-edge features, and stylish styling. We recognise that your journey is about more than just travelling from point A to point B; it's also about savouring each and every minute in between. You may travel in elegance and create lifelong experiences with our luxury tempo travellers.
+                        </p>
+                      </div>
 
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">4. Hire 18 seater Tempo Traveller in Chandigarh</h4>
-                    <p className="text-gray-700 leading-relaxed">
-                      Have even more friends joining you? Hire 18 seater Tempo Traveller in Chandigarh that resembles a large, cosy bus. Lots of room for everyone to spread out and unwind when travelling to {route?.to}. While you relax and enjoy the ride with your loved ones, our driver will take care of the driving.
-                    </p>
-                  </div>
+                      <div>
+                        <h4 className="text-lg font-semibold text-gray-900 mb-2">2. Affordable Rates for Luxury Tempo Traveller in {route?.from}</h4>
+                        <p className="text-gray-700 leading-relaxed">
+                          Although luxury might be expensive, Advait Tour and Travels is dedicated to making it affordable for everybody. We make sure you receive the greatest value for your money by providing our affordable luxury tempo travellers in {route?.from} with rates that are both competitive and reasonable. You may enjoy the better things in life without going over budget with our straightforward and budget-friendly pricing, whether you're planning a weekend trip or a longer vacation. Luxury travel is now a reality with Advait Tour and Travels.
+                        </p>
+                      </div>
 
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">5. 21 seater Tempo Traveller in Chandigarh</h4>
-                    <p className="text-gray-700 leading-relaxed">
-                      Have a sizable gathering? It seems like you have your own party on wheels with our 21 seater Tempo Traveller in Chandigarh! It's large, comfortable, and ideal for large families or business travel. Our knowledgeable driver will make sure the trip is easy and entertaining, allowing you to concentrate on creating memories with your party.
-                    </p>
+                      <div>
+                        <h4 className="text-lg font-semibold text-gray-900 mb-2">3. Book Tempo Traveller in {route?.from} with Ease</h4>
+                        <p className="text-gray-700 leading-relaxed">
+                          With Advait Tour and Travels, tempo traveller reservations are quick, simple, and hassle-free. To discuss your travel arrangements, just visit our website or give us a call. Our friendly staff will walk you through the booking process. Regardless of whether you want a last-minute transport or are planning ahead, we provide various scheduling choices to meet your needs. You can be confident that your luxury tempo traveller will be prepared and waiting for you at the agreed-upon time and place as soon as your booking is verified. Booking a tempo traveller from {route?.from} with Advait Tour and Travels is only the start of an amazing adventure.
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
+                </div>);
 
-              <div>
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Premium Tempo Traveller Rentals in Chandigarh
-                </h3>
-                <p className="text-gray-700 leading-relaxed">
-                  Advait Travels provides reasonably priced tempo traveller rental rates in Chandigarh, guaranteeing cost without sacrificing quality. When you hire luxury tempo travellers in Chandigarh on rent, you can enjoy your journey entirely. Our tempo travellers are ideal for long distance travel since they are comfortable, cosy, and furnished with contemporary conveniences to improve your journey. A seamless and pleasurable trip is certain when you hire a tempo traveller from Chandigarh to {route?.to} from Advait Travels, whether you're organising a corporate event or a family vacation.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
-                  Why Choose Advait Travels for Hiring Tempo Travellers?
-                </h3>
-                
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">1. Luxury Tempo Traveller in Chandigarh</h4>
-                    <p className="text-gray-700 leading-relaxed">
-                      At Advait Travels, we pride ourselves on providing our clients with nothing but the finest. Because of this, we have luxury tempo travellers in our fleet that redefine comfort and style. As soon as you get inside one of our traveller, you'll see how our tempo travellers stand out from the competition thanks to their luxurious design, cutting-edge features, and stylish styling. We recognise that your journey is about more than just travelling from point A to point B; it's also about savouring each and every minute in between. You may travel in elegance and create lifelong experiences with our luxury tempo travellers.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">2. Affordable Rates for Luxury Tempo Traveller in Chandigarh</h4>
-                    <p className="text-gray-700 leading-relaxed">
-                      Although luxury might be expensive, Advait Travels is dedicated to making it affordable for everybody. We make sure you receive the greatest value for your money by providing our affordable luxury tempo travellers in Chandigarh with rates that are both competitive and reasonable. You may enjoy the better things in life without going over budget with our straightforward and budget-friendly pricing, whether you're planning a weekend trip or a longer vacation. Luxury travel is now a reality with Advait Travels.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-2">3. Book Tempo Traveller in Chandigarh with Ease</h4>
-                    <p className="text-gray-700 leading-relaxed">
-                      With Advait Travels, tempo traveller reservations are quick, simple, and hassle-free. To discuss your travel arrangements, just visit our website or give us a call. Our friendly staff will walk you through the booking process. Regardless of whether you want a last-minute transport or are planning ahead, we provide various scheduling choices to meet your needs. You can be confident that your luxury tempo traveller will be prepared and waiting for you at the agreed-upon time and place as soon as your booking is verified. Booking a tempo traveller from Chandigarh with Advait Travels is only the start of an amazing adventure.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            })()}
           </div>
         </div>
 
@@ -408,27 +506,11 @@ const TempoTravellerDetails = () => {
         </div>
 
         {/* 24/7 Contact Support Section */}
-        <div className="bg-gradient-to-r from-orange-500 to-orange-600 py-8 md:py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Icon name="Headphones" size={32} className="text-white" />
-              <h2 className="text-2xl md:text-3xl font-bold text-white">
-                We're here for you 24/7!
-              </h2>
-            </div>
-            <p className="text-white/90 text-lg mb-6">Give us a call anytime</p>
-            <a
-              href="tel:+917998666660"
-              className="inline-flex items-center gap-2 bg-white text-orange-600 font-bold text-xl px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors duration-200 shadow-lg">
-
-              <Icon name="Phone" size={24} />
-              +91-7998666660
-            </a>
-          </div>
-        </div>
+        <ContactSection />
       </div>
       <Footer />
     </div>);
+
 
 };
 

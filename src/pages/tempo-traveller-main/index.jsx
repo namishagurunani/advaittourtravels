@@ -14,8 +14,8 @@ const TempoTravellerMain = () => {
   }, []);
 
   const vehicleTypes = [
-  { name: 'Tempo Traveller', pricePerKm: 28, seats: 12, bags: 8, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'White tempo traveller 12 seater minibus for group travel' },
-  { name: 'Tempo Traveller', pricePerKm: 30, seats: 17, bags: 15, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'White tempo traveller 17 seater for large group travel' },
+  { name: 'Tempo Traveller', pricePerKm: 28, seats: 12, bags: 8, image: "https://img.rocket.new/generatedImages/rocket_gen_img_16f41fd6f-1768440186961.png", alt: 'White tempo traveller 12 seater minibus for group travel' },
+  { name: 'Tempo Traveller', pricePerKm: 30, seats: 17, bags: 15, image: "https://img.rocket.new/generatedImages/rocket_gen_img_114e4d671-1768440186864.png", alt: 'White tempo traveller 17 seater for large group travel' },
   { name: 'Force Urbania', pricePerKm: 38, seats: 16, bags: 16, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png', alt: 'Force Urbania luxury van 16 seater with premium interiors' },
   { name: 'Tempo Traveller', pricePerKm: 38, seats: 25, bags: 15, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png', alt: 'Extra large tempo traveller 25 seater for large group travel' }];
 

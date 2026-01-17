@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import * as LucideIcons from 'lucide-react';
 import { HelpCircle } from 'lucide-react';
 
@@ -25,3 +25,16 @@ function Icon({
     />;
 }
 export default Icon;
+const MessageCircle = () => {
+  React.useEffect(() => {
+    // eslint-disable-next-line no-console
+    console.warn('Placeholder: MessageCircle is not implemented yet.');
+  }, []);
+  return (
+    <div>
+      {/* MessageCircle placeholder */}
+    </div>
+  );
+};
+
+export { MessageCircle };

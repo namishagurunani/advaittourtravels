@@ -62,7 +62,7 @@ const UserDashboard = () => {
     id: 3,
     bookingId: "ST2025122803",
     vehicleType: "Maruti Ertiga",
-    vehicleImage: "https://images.unsplash.com/photo-1732812606620-76b62e4f263e",
+    vehicleImage: "https://img.rocket.new/generatedImages/rocket_gen_img_191a16012-1768368473200.png",
     vehicleImageAlt: "Silver Maruti Ertiga family car with sleek design parked in residential area with trees in background",
     from: "Ludhiana, Punjab",
     to: "Shimla, Himachal Pradesh",

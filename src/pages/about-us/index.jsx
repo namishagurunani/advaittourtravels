@@ -24,7 +24,7 @@ const AboutUs = () => {
       <SEO
         title="About Us - Advait Tour and Travels | Leading Taxi Service in Chandigarh"
         description="Learn about Advait Tour and Travels, one of the leading tour and travel companies in Chandigarh. Established in 2009, providing best cab booking services."
-        keywords="about advait travels, chandigarh taxi company, tour and travel company, cab service chandigarh, transportation services"
+        keywords="about advait tour and travels, chandigarh taxi company, tour and travel company, cab service chandigarh, transportation services"
         canonicalUrl={`${window.location?.origin}/about-us`}
         ogTitle="About Us - Advait Tour and Travels"
         ogDescription="Learn about Advait Tour and Travels, one of the leading tour and travel companies in Chandigarh since 2009."

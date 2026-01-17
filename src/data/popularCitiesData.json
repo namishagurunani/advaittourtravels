@@ -1,0 +1,170 @@
+{
+    "ludhiana": {
+        "name": "Ludhiana",
+        "state": "Punjab",
+        "description": "Ludhiana is the largest city in Punjab and a major industrial hub. Known for its textile industry, vibrant markets, and rich Punjabi culture. Advait Tour and Travels offers premium taxi services in Ludhiana with 24/7 availability.",
+        "image": "https://img.rocket.new/generatedImages/rocket_gen_img_16c51b937-1768617096434.png",
+        "imageAlt": "Ludhiana cityscape with vibrant markets and Punjab architecture",
+        "highlights": [
+            "24/7 Taxi Service in Ludhiana",
+            "Airport Pickup and Drop",
+            "Outstation Cab Booking",
+            "Local Sightseeing Tours",
+            "Corporate Car Rental"
+        ],
+        "popularRoutes": [
+            "Ludhiana to Delhi",
+            "Ludhiana to Chandigarh",
+            "Ludhiana to Amritsar",
+            "Ludhiana to Shimla",
+            "Ludhiana to Manali"
+        ],
+        "services": [
+            "One Way Taxi",
+            "Round Trip Cab",
+            "Local Cab Service",
+            "Tempo Traveller",
+            "Force Urbania",
+            "Wedding Car Rental",
+            "Corporate Car Rental"
+        ]
+    },
+    "chandigarh": {
+        "name": "Chandigarh",
+        "state": "Punjab/Haryana",
+        "description": "Chandigarh is a modern planned city and serves as the capital of both Punjab and Haryana. Known for its architecture, Rock Garden, and Sukhna Lake. Advait Tour and Travels provides reliable taxi services from Chandigarh to all major destinations.",
+        "image": "https://img.rocket.new/generatedImages/rocket_gen_img_1e4b44811-1765086929447.png",
+        "imageAlt": "Modern Chandigarh cityscape with wide roads and planned architecture",
+        "highlights": [
+            "Chandigarh to Delhi Taxi",
+            "Chandigarh to Shimla Cab",
+            "Chandigarh to Manali Taxi",
+            "Chandigarh to Haridwar One Way",
+            "Airport Taxi Service"
+        ],
+        "popularRoutes": [
+            "Chandigarh to Delhi",
+            "Chandigarh to Shimla",
+            "Chandigarh to Manali",
+            "Chandigarh to Haridwar",
+            "Chandigarh to Amritsar"
+        ],
+        "services": [
+            "One Way Taxi",
+            "Round Trip Cab",
+            "Tour Packages",
+            "Tempo Traveller",
+            "Force Urbania"
+        ]
+    },
+    "delhi": {
+        "name": "Delhi",
+        "state": "Delhi",
+        "description": "Delhi, the capital of India, is a vibrant metropolis blending ancient history with modern development. Home to iconic monuments like India Gate, Red Fort, and Qutub Minar. Advait Tour and Travels offers premium taxi services from Delhi to all major cities.",
+        "image": "https://images.unsplash.com/photo-1647243293830-23881332919e",
+        "imageAlt": "Delhi India Gate monument with surrounding gardens and pathways",
+        "highlights": [
+            "Delhi to Ludhiana Taxi",
+            "Delhi to Chandigarh Cab",
+            "Delhi Airport Pickup",
+            "Delhi to Agra Taxi",
+            "Delhi to Jaipur Cab"
+        ],
+        "popularRoutes": [
+            "Delhi to Ludhiana",
+            "Delhi to Chandigarh",
+            "Delhi to Agra",
+            "Delhi to Jaipur",
+            "Delhi to Haridwar"
+        ],
+        "services": [
+            "One Way Taxi",
+            "Airport Taxi",
+            "Tour Packages",
+            "Tempo Traveller",
+            "Force Urbania"
+        ]
+    },
+    "amritsar": {
+        "name": "Amritsar",
+        "state": "Punjab",
+        "description": "Amritsar is a holy city in Punjab, home to the iconic Golden Temple. Known for its spiritual significance, rich history, and delicious Punjabi cuisine. Advait Tour and Travels provides comfortable taxi services to and from Amritsar.",
+        "image": "https://images.unsplash.com/photo-1689141083335-fc7aa682b166",
+        "imageAlt": "Golden Temple Amritsar illuminated at night with reflection in sacred pool",
+        "highlights": [
+            "Golden Temple Visit",
+            "Wagah Border Tour",
+            "Jallianwala Bagh",
+            "Amritsar to Chandigarh Taxi",
+            "Amritsar to Delhi Cab"
+        ],
+        "popularRoutes": [
+            "Amritsar to Chandigarh",
+            "Amritsar to Delhi",
+            "Amritsar to Ludhiana",
+            "Amritsar to Dharamshala",
+            "Amritsar to Dalhousie"
+        ],
+        "services": [
+            "One Way Taxi",
+            "Tour Packages",
+            "Tempo Traveller",
+            "Force Urbania",
+            "Local Sightseeing"
+        ]
+    },
+    "shimla": {
+        "name": "Shimla",
+        "state": "Himachal Pradesh",
+        "description": "Shimla, the Queen of Hills, is the capital of Himachal Pradesh. Famous for its colonial architecture, Mall Road, and scenic beauty. Advait Tour and Travels offers comfortable taxi services to Shimla from all major cities.",
+        "image": "https://img.rocket.new/generatedImages/rocket_gen_img_12aa07745-1768517530322.png",
+        "imageAlt": "Beautiful Shimla hill station with colonial architecture and pine trees",
+        "highlights": [
+            "Mall Road Shopping",
+            "Jakhu Temple",
+            "Kufri Adventure",
+            "Chandigarh to Shimla Taxi",
+            "Delhi to Shimla Cab"
+        ],
+        "popularRoutes": [
+            "Chandigarh to Shimla",
+            "Delhi to Shimla",
+            "Ludhiana to Shimla",
+            "Amritsar to Shimla",
+            "Shimla to Manali"
+        ],
+        "services": [
+            "One Way Taxi",
+            "Tour Packages",
+            "Tempo Traveller",
+            "Force Urbania"
+        ]
+    },
+    "manali": {
+        "name": "Manali",
+        "state": "Himachal Pradesh",
+        "description": "Manali is a popular hill station in Himachal Pradesh, known for its stunning landscapes, adventure sports, and honeymoon destinations. Advait Tour and Travels provides premium taxi services to Manali.",
+        "image": "https://images.unsplash.com/photo-1662828755858-6e0efcd113bd",
+        "imageAlt": "Beautiful Manali valley with snow-capped mountains and pine forests",
+        "highlights": [
+            "Solang Valley",
+            "Rohtang Pass",
+            "Hadimba Temple",
+            "Adventure Sports",
+            "Honeymoon Packages"
+        ],
+        "popularRoutes": [
+            "Chandigarh to Manali",
+            "Delhi to Manali",
+            "Ludhiana to Manali",
+            "Amritsar to Manali",
+            "Shimla to Manali"
+        ],
+        "services": [
+            "One Way Taxi",
+            "Tour Packages",
+            "Tempo Traveller",
+            "Force Urbania"
+        ]
+    }
+}

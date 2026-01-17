@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
@@ -9,19 +9,39 @@ import Image from '../../components/AppImage';
 import routeData from '../../data/routeData';
 
 const RouteDetailsDynamic = () => {
-  const { routeSlug } = useParams();
+  const { routeName } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [expandedFAQs, setExpandedFAQs] = useState({});
+  const [selectedDay, setSelectedDay] = useState('');
   
-  const route = routeData?.[routeSlug];
+  const route = routeData?.[routeName];
+  const isRoundTrip = location?.state?.isRoundTrip || false;
+
+  // Extract search query parameters
+  const searchParams = new URLSearchParams(location?.search);
+  const searchFrom = searchParams?.get('searchFrom');
+  const searchTo = searchParams?.get('searchTo');
+
+  // Use search query for display if available, otherwise use route data
+  const displayFrom = searchFrom || route?.from;
+  const displayTo = searchTo || route?.to;
+
+  // Double the fare for round trip
+  const adjustedVehicles = route?.vehicles?.map(vehicle => ({
+    ...vehicle,
+    price: isRoundTrip ? vehicle?.price * 2 : vehicle?.price
+  }));
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [routeSlug]);
+  }, [routeName]);
 
   useEffect(() => {
     if (!route) {
       navigate('/');
+    } else if (route?.dayOptions && route?.dayOptions?.length > 0) {
+      setSelectedDay(route?.dayOptions?.[0]);
     }
   }, [route, navigate]);
 
@@ -32,11 +52,14 @@ const RouteDetailsDynamic = () => {
   const handleSelectCar = (vehicle) => {
     navigate('/car-details', {
       state: {
-        route: {
-          from: route?.from,
-          to: route?.to
-        },
-        vehicle: vehicle
+        from: route?.from,
+        to: route?.to,
+        vehicle: vehicle?.name,
+        price: vehicle?.price,
+        seats: vehicle?.seats,
+        luggage: vehicle?.luggage,
+        image: vehicle?.image,
+        alt: vehicle?.imageAlt
       }
     });
   };
@@ -56,8 +79,8 @@ const RouteDetailsDynamic = () => {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "TravelAction",
-    "name": `${route?.from} to ${route?.to} Taxi Service`,
-    "description": `Book taxi from ${route?.from} to ${route?.to}. Distance: ${route?.distance}. Starting at ₹${route?.vehicles?.[0]?.price}`,
+    "name": `${displayFrom} to ${displayTo} Taxi Service`,
+    "description": `Book taxi from ${displayFrom} to ${displayTo}. Distance: ${route?.distance}. Starting at ₹${route?.vehicles?.[0]?.price}`,
     "provider": {
       "@type": "LocalBusiness",
       "name": route?.companyName,
@@ -65,23 +88,23 @@ const RouteDetailsDynamic = () => {
     },
     "fromLocation": {
       "@type": "Place",
-      "name": route?.from
+      "name": displayFrom
     },
     "toLocation": {
       "@type": "Place",
-      "name": route?.to
+      "name": displayTo
     }
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
       <SEO
-        title={`${route?.from} to ${route?.to} Taxi | ${route?.companyName}`}
-        description={`Book ${route?.from} to ${route?.to} taxi with ${route?.companyName}. ${route?.distance} in ${route?.duration}. Starting ₹${route?.vehicles?.[0]?.price}. Call ${route?.phone}`}
-        keywords={`${route?.from?.toLowerCase()} to ${route?.to?.toLowerCase()} taxi, ${route?.from?.toLowerCase()} to ${route?.to?.toLowerCase()} cab, taxi from ${route?.from?.toLowerCase()} to ${route?.to?.toLowerCase()}`}
+        title={`${displayFrom} to ${displayTo} Taxi | ${route?.companyName}`}
+        description={`Book ${displayFrom} to ${displayTo} taxi with ${route?.companyName}. ${route?.distance} in ${route?.duration}. Starting ₹${route?.vehicles?.[0]?.price}. Call ${route?.phone}`}
+        keywords={`${displayFrom?.toLowerCase()} to ${displayTo?.toLowerCase()} taxi, ${displayFrom?.toLowerCase()} to ${displayTo?.toLowerCase()} cab, taxi from ${displayFrom?.toLowerCase()} to ${displayTo?.toLowerCase()}`}
         structuredData={structuredData}
-        ogTitle={`${route?.from} to ${route?.to} Taxi | ${route?.companyName}`}
-        ogDescription={`Book ${route?.from} to ${route?.to} taxi with ${route?.companyName}. ${route?.distance} in ${route?.duration}. Starting ₹${route?.vehicles?.[0]?.price}. Call ${route?.phone}`}
+        ogTitle={`${displayFrom} to ${displayTo} Taxi | ${route?.companyName}`}
+        ogDescription={`Book ${displayFrom} to ${displayTo} taxi with ${route?.companyName}. ${route?.distance} in ${route?.duration}. Starting ₹${route?.vehicles?.[0]?.price}. Call ${route?.phone}`}
         ogUrl={typeof window !== 'undefined' ? window.location?.href : ''}
         canonicalUrl={typeof window !== 'undefined' ? window.location?.href : ''}
       />
@@ -90,15 +113,41 @@ const RouteDetailsDynamic = () => {
       <div className="bg-gradient-to-r from-blue-50 to-blue-100 py-8 md:py-12 pt-24 md:pt-28">
         <div className="container mx-auto px-4">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-orange-500">
-            {route?.from} to {route?.to} One Way Taxi Services
+            {displayFrom} to {displayTo} {route?.dayOptions ? 'Tempo Traveller' : 'One Way Taxi Services'}
           </h1>
+          {route?.companyName && (
+            <p className="text-center text-gray-600 mt-2 text-lg">{route?.companyName}</p>
+          )}
         </div>
       </div>
+
+      {/* Day Selection Tabs - Only for Tempo Traveller Routes */}
+      {route?.dayOptions && route?.dayOptions?.length > 0 && (
+        <div className="bg-white shadow-sm py-6">
+          <div className="container mx-auto px-4">
+            <div className="flex flex-wrap gap-3 justify-center">
+              {route?.dayOptions?.map((day) => (
+                <button
+                  key={day}
+                  onClick={() => setSelectedDay(day)}
+                  className={`px-6 md:px-8 py-3 rounded-full font-semibold text-sm md:text-base transition-all duration-200 ${
+                    selectedDay === day
+                      ? 'bg-yellow-400 text-gray-900 shadow-md'
+                      : 'bg-white text-gray-700 border border-gray-300 hover:border-yellow-400'
+                  }`}
+                >
+                  {day}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
       {/* Vehicle Selection Cards - Horizontal Layout */}
       <section className="py-8 md:py-12 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto space-y-4">
-            {route?.vehicles?.map((vehicle) => (
+            {adjustedVehicles?.map((vehicle) => (
               <div
                 key={vehicle?.id}
                 className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-200"
@@ -165,12 +214,38 @@ const RouteDetailsDynamic = () => {
             </h2>
             
             <div className="space-y-6 text-gray-700 leading-relaxed">
-              <p className="text-base md:text-lg">{route?.visitorsGuide?.intro}</p>
+              {route?.visitorsGuide?.title && (
+                <h3 className="text-2xl md:text-3xl font-bold text-gray-800 text-center mb-6">
+                  {route?.visitorsGuide?.title}
+                </h3>
+              )}
+              
+              {route?.visitorsGuide?.intro && (
+                <p className="text-base md:text-lg">{route?.visitorsGuide?.intro}</p>
+              )}
               
               {route?.visitorsGuide?.sections?.map((section, index) => (
                 <div key={index} className="space-y-3">
-                  <h3 className="text-xl md:text-2xl font-bold text-blue-600">{section?.title}</h3>
-                  <p className="text-base md:text-lg">{section?.content}</p>
+                  {section?.title && (
+                    <h3 className="text-xl md:text-2xl font-bold text-blue-600">{section?.title}</h3>
+                  )}
+                  {section?.content && (
+                    <p className="text-base md:text-lg">{section?.content}</p>
+                  )}
+                  {section?.subsections && (
+                    <div className="space-y-4 mt-4">
+                      {section?.subsections?.map((subsection, subIndex) => (
+                        <div key={subIndex} className="ml-4">
+                          <h4 className="text-lg font-bold text-gray-800">
+                            {subsection?.subtitle}
+                          </h4>
+                          <p className="text-base mt-2">
+                            {subsection?.content}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

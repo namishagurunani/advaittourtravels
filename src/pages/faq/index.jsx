@@ -73,7 +73,7 @@ const FAQ = () => {
       <SEO
         title="FAQ - Frequently Asked Questions | Advait Tour and Travels"
         description="Find answers to frequently asked questions about Advait Tour and Travels taxi services, booking process, payment methods, and more."
-        keywords="advait travels faq, taxi booking questions, chandigarh taxi faq, cab service questions, travel queries"
+        keywords="advait tour and travels faq, taxi booking questions, chandigarh taxi faq, cab service questions, travel queries"
         canonicalUrl={`${window.location?.origin}/faq`}
         ogTitle="FAQ - Frequently Asked Questions | Advait Tour and Travels"
         ogDescription="Find answers to frequently asked questions about our taxi services, booking process, and more."
@@ -81,12 +81,12 @@ const FAQ = () => {
         structuredData={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          "mainEntity": faqData.map(faq => ({
+          "mainEntity": faqData?.map(faq => ({
             "@type": "Question",
-            "name": faq.question,
+            "name": faq?.question,
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": faq.answer
+              "text": faq?.answer
             }
           }))
         }}

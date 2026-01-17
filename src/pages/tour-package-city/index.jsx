@@ -15,74 +15,73 @@ const TourPackageCity = () => {
 
   const cityRoutes = {
     amritsar: [
-      { destination: 'Agra', fare: 47600 },
-      { destination: 'Shimla', fare: 18900 },
-      { destination: 'Manali', fare: 25200 },
-      { destination: 'Dharamshala', fare: 14700 },
-      { destination: 'Dalhousie', fare: 16800 },
-      { destination: 'Delhi', fare: 23100 },
-      { destination: 'Chandigarh', fare: 11200 },
-      { destination: 'Jaipur', fare: 42000 },
-      { destination: 'Haridwar', fare: 28000 },
-      { destination: 'Rishikesh', fare: 29400 },
-      { destination: 'Mussoorie', fare: 32200 },
-      { destination: 'Nainital', fare: 39200 }
+      { destination: 'Agra', fare: 17000 },
+      { destination: 'Pathankot', fare: 15000 },
+      { destination: 'Dharamshala', fare: 11000 },
+      { destination: 'Dalhousie', fare: 9000 },
+      { destination: 'Ayodhya', fare: 30000 },
+      { destination: 'Char Dham', fare: 31000 },
+      { destination: 'Badrinath Kedarnath', fare: 31000 },
+      { destination: 'Govind Ghat', fare: 30000 },
+      { destination: 'Haridwar', fare: 13000 },
+      { destination: 'Jaisalmer', fare: 20000 },
+      { destination: 'Vrindavan', fare: 17000 },
+      { destination: 'Vaishno Devi', fare: 11000 }
     ],
     chandigarh: [
-      { destination: 'Agra', fare: 36000 },
-      { destination: 'Shimla', fare: 16500 },
-      { destination: 'Manali', fare: 22500 },
-      { destination: 'Dharamshala', fare: 21000 },
-      { destination: 'Dalhousie', fare: 27000 },
-      { destination: 'Delhi', fare: 18000 },
-      { destination: 'Amritsar', fare: 21000 },
-      { destination: 'Jaipur', fare: 36000 },
-      { destination: 'Haridwar', fare: 18000 },
-      { destination: 'Rishikesh', fare: 19500 },
-      { destination: 'Mussoorie', fare: 21000 },
-      { destination: 'Nainital', fare: 39600 }
+      { destination: 'Dalhousie', fare: 9000 },
+      { destination: 'Amarnath', fare: 18000 },
+      { destination: 'Dharamshala', fare: 7000 },
+      { destination: 'Shimla', fare: 5500 },
+      { destination: 'Mussoorie', fare: 7000 },
+      { destination: 'Nainital', fare: 13200 },
+      { destination: 'Manali', fare: 7500 },
+      { destination: 'Himachal Pradesh', fare: 7000 },
+      { destination: 'Amritsar', fare: 7000 },
+      { destination: 'Golden Temple Amritsar', fare: 7000 },
+      { destination: 'Delhi Airport', fare: 6000 },
+      { destination: 'Delhi', fare: 6000 }
     ],
     delhi: [
-      { destination: 'Agra', fare: 12000 },
-      { destination: 'Shimla', fare: 27000 },
-      { destination: 'Manali', fare: 36000 },
-      { destination: 'Dharamshala', fare: 33000 },
-      { destination: 'Dalhousie', fare: 36000 },
-      { destination: 'Chandigarh', fare: 18000 },
-      { destination: 'Amritsar', fare: 27000 },
-      { destination: 'Jaipur', fare: 15000 },
-      { destination: 'Haridwar', fare: 18000 },
-      { destination: 'Rishikesh', fare: 19500 },
-      { destination: 'Mussoorie', fare: 24000 },
-      { destination: 'Nainital', fare: 30000 }
+      { destination: 'Manali', fare: 14000 },
+      { destination: 'Shimla', fare: 14000 },
+      { destination: 'Dharamshala', fare: 14000 },
+      { destination: 'Dalhousie', fare: 16000 },
+      { destination: 'Mussoorie', fare: 11000 },
+      { destination: 'Himachal Pradesh', fare: 14000 },
+      { destination: 'Amritsar', fare: 12000 },
+      { destination: 'Golden Temple Amritsar', fare: 12000 },
+      { destination: 'Khatu Shyam', fare: 7000 },
+      { destination: 'Salasar Balaji', fare: 7000 },
+      { destination: 'Kasol', fare: 15000 }
     ],
     mohali: [
-      { destination: 'Agra', fare: 36000 },
-      { destination: 'Shimla', fare: 16500 },
-      { destination: 'Manali', fare: 22500 },
-      { destination: 'Dharamshala', fare: 21000 },
-      { destination: 'Dalhousie', fare: 27000 },
-      { destination: 'Delhi', fare: 18000 },
-      { destination: 'Amritsar', fare: 21000 },
-      { destination: 'Jaipur', fare: 36000 },
-      { destination: 'Haridwar', fare: 18000 },
-      { destination: 'Rishikesh', fare: 19500 },
-      { destination: 'Mussoorie', fare: 21000 },
-      { destination: 'Nainital', fare: 39600 }
+      { destination: 'Manali', fare: 7500 },
+      { destination: 'Shimla', fare: 5000 },
+      { destination: 'Dharamshala', fare: 7500 },
+      { destination: 'Mussoorie', fare: 7000 },
+      { destination: 'Himachal Pradesh', fare: 7000 },
+      { destination: 'Amritsar', fare: 7000 },
+      { destination: 'Golden Temple Amritsar', fare: 7000 },
+      { destination: 'Dalhousie', fare: 9000 },
+      { destination: 'Delhi Airport', fare: 6000 },
+      { destination: 'Delhi', fare: 6000 },
+      { destination: 'Kasol', fare: 9000 },
+      { destination: 'Khatu Shyam', fare: 12000 }
     ],
     patiala: [
-      { destination: 'Agra', fare: 33600 },
-      { destination: 'Shimla', fare: 19500 },
-      { destination: 'Manali', fare: 25500 },
-      { destination: 'Dharamshala', fare: 24000 },
-      { destination: 'Dalhousie', fare: 30000 },
-      { destination: 'Delhi', fare: 15000 },
-      { destination: 'Amritsar', fare: 18000 },
-      { destination: 'Jaipur', fare: 33000 },
-      { destination: 'Haridwar', fare: 21000 },
-      { destination: 'Rishikesh', fare: 22500 },
-      { destination: 'Mussoorie', fare: 24000 },
-      { destination: 'Nainital', fare: 36000 }
+      { destination: 'Agra', fare: 11000 },
+      { destination: 'Amarnath', fare: 16000 },
+      { destination: 'Amritsar', fare: 7000 },
+      { destination: 'Amritsar Sahib', fare: 7000 },
+      { destination: 'Dalhousie', fare: 12000 },
+      { destination: 'Dharamshala', fare: 12000 },
+      { destination: 'Golden Temple Amritsar', fare: 7000 },
+      { destination: 'Ayodhya', fare: 24000 },
+      { destination: 'Badrinath Kedarnath', fare: 25000 },
+      { destination: 'Char Dham', fare: 25000 },
+      { destination: 'Govind Ghat', fare: 24000 },
+      { destination: 'Haridwar', fare: 7000 }
     ]
   };
 
@@ -90,14 +89,8 @@ const TourPackageCity = () => {
   const formattedCityName = cityName?.charAt(0)?.toUpperCase() + cityName?.slice(1)?.toLowerCase();
 
   const handleViewCabs = (destination) => {
-    navigate('/tour-package-details', {
-      state: {
-        route: {
-          from: formattedCityName,
-          to: destination
-        }
-      }
-    });
+    const destSlug = destination?.toLowerCase()?.replace(/\s+/g, '-');
+    navigate(`/tour-package-booking/${cityName?.toLowerCase()}/${destSlug}`);
   };
 
   return (

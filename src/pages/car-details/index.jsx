@@ -10,8 +10,7 @@ import Button from '../../components/ui/Button';
 const CarDetails = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const route = location?.state?.route;
-  const vehicle = location?.state?.vehicle;
+  const { route: routeParam, from, to, vehicle: vehicleName, price, seats, luggage, image, alt } = location?.state || {};
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
 
@@ -20,10 +19,10 @@ const CarDetails = () => {
   }, []);
 
   useEffect(() => {
-    if (!route || !vehicle) {
+    if (!from || !to || !vehicleName) {
       navigate('/route-selection');
     }
-  }, [route, vehicle, navigate]);
+  }, [from, to, vehicleName, navigate]);
 
   const carSpecifications = {
     'Maruti Dzire': {
@@ -112,25 +111,30 @@ const CarDetails = () => {
     }
   };
 
-  const specs = carSpecifications?.[vehicle?.name] || carSpecifications?.['Maruti Dzire'];
+  const specs = carSpecifications?.[vehicleName] || carSpecifications?.['Maruti Dzire'];
 
   const handleBookNow = () => {
     navigate('/self-drive-enquiry', {
       state: {
-        from: route?.from,
-        to: route?.to,
-        vehicle: vehicle,
-        price: vehicle?.price
+        from: from,
+        to: to,
+        vehicle: {
+          name: vehicleName,
+          price: price,
+          image: image,
+          imageAlt: alt
+        },
+        price: price
       }
     });
   };
 
   const handleWhatsAppCall = () => {
-    const message = `Hi, I'm interested in booking ${vehicle?.name} from ${route?.from} to ${route?.to} at ₹${vehicle?.price?.toLocaleString('en-IN')}`;
+    const message = `Hi, I'm interested in booking ${vehicleName} from ${from} to ${to} at ₹${price?.toLocaleString('en-IN')}`;
     window.open(`https://wa.me/917998666660?text=${encodeURIComponent(message)}`, '_blank');
   };
 
-  if (!route || !vehicle) {
+  if (!from || !to || !vehicleName) {
     return null;
   }
 
@@ -141,7 +145,7 @@ const CarDetails = () => {
         <div className="bg-gradient-journey text-gray-900 py-4 md:py-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold">
-              {route?.from} to {route?.to} {vehicle?.name} Cab Fare ₹{vehicle?.price?.toLocaleString('en-IN')}
+              {from} to {to} {vehicleName} Cab Fare ₹{price?.toLocaleString('en-IN')}
             </h1>
           </div>
         </div>
@@ -155,15 +159,15 @@ const CarDetails = () => {
                   {/* Car Image */}
                   <div className="bg-white rounded-lg mb-6 flex items-center justify-center p-4">
                     <Image
-                      src={vehicle?.image}
-                      alt={vehicle?.imageAlt}
+                      src={image}
+                      alt={alt}
                       className="w-full max-w-2xl h-auto object-contain"
                     />
                   </div>
                   
                   {/* Car Name */}
                   <h2 className="text-2xl md:text-3xl font-heading font-bold text-gray-900 mb-6">
-                    {vehicle?.name}
+                    {vehicleName}
                   </h2>
                   
                   {/* Specifications Grid */}
@@ -226,18 +230,18 @@ const CarDetails = () => {
                   <div className="space-y-4 mb-6">
                     <div className="pb-4 border-b border-gray-200">
                       <p className="text-sm text-gray-600 mb-2">From:</p>
-                      <p className="text-base font-semibold text-gray-900">{route?.from}</p>
+                      <p className="text-base font-semibold text-gray-900">{from}</p>
                     </div>
                     
                     <div className="pb-4 border-b border-gray-200">
                       <p className="text-sm text-gray-600 mb-2">To:</p>
-                      <p className="text-base font-semibold text-gray-900">{route?.to}</p>
+                      <p className="text-base font-semibold text-gray-900">{to}</p>
                     </div>
                     
                     <div className="pb-4">
                       <p className="text-sm text-gray-600 mb-2">Price:</p>
                       <p className="text-2xl font-bold text-gray-900">
-                        ₹{vehicle?.price?.toLocaleString('en-IN')}
+                        ₹{price?.toLocaleString('en-IN')}
                       </p>
                       <p className="text-xs text-gray-500 mt-1">Inc. of Taxes*</p>
                     </div>

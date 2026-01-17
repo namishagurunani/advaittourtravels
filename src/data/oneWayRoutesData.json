@@ -1,0 +1,134 @@
+{
+    "delhi-ludhiana": {
+        "from": "Delhi",
+        "to": "Ludhiana",
+        "distance": "310 km",
+        "duration": "5-6 hours",
+        "fareStart": 4000,
+        "image": "https://img.rocket.new/generatedImages/rocket_gen_img_16c51b937-1768617096434.png",
+        "imageAlt": "Ludhiana cityscape with vibrant markets and Punjab architecture",
+        "popular": true,
+        "description": "Premium taxi service from Delhi to Ludhiana with experienced drivers and comfortable vehicles."
+    },
+    "chandigarh-haridwar": {
+        "from": "Chandigarh",
+        "to": "Haridwar",
+        "distance": "180 km",
+        "duration": "4-5 hours",
+        "fareStart": 3500,
+        "image": "https://images.unsplash.com/photo-1703196565814-b066044e23a1",
+        "imageAlt": "Scenic mountain road leading to Haridwar with lush green hills and winding highway",
+        "popular": true,
+        "description": "Comfortable one-way taxi service from Chandigarh to Haridwar for pilgrimage and tourism."
+    },
+    "chandigarh-shimla": {
+        "from": "Chandigarh",
+        "to": "Shimla",
+        "distance": "115 km",
+        "duration": "3-4 hours",
+        "fareStart": 2500,
+        "image": "https://img.rocket.new/generatedImages/rocket_gen_img_12aa07745-1768517530322.png",
+        "imageAlt": "Beautiful Shimla hill station with colonial architecture and pine trees",
+        "popular": true,
+        "description": "Scenic taxi journey from Chandigarh to Shimla with professional drivers."
+    },
+    "delhi-chandigarh": {
+        "from": "Delhi",
+        "to": "Chandigarh",
+        "distance": "250 km",
+        "duration": "4-5 hours",
+        "fareStart": 3200,
+        "image": "https://img.rocket.new/generatedImages/rocket_gen_img_1e4b44811-1765086929447.png",
+        "imageAlt": "Modern Chandigarh cityscape with wide roads and planned architecture",
+        "popular": true,
+        "description": "Reliable one-way cab service from Delhi to Chandigarh with 24/7 availability."
+    },
+    "chandigarh-amritsar": {
+        "from": "Chandigarh",
+        "to": "Amritsar",
+        "distance": "230 km",
+        "duration": "4-5 hours",
+        "fareStart": 3200,
+        "image": "https://images.unsplash.com/photo-1689141083335-fc7aa682b166",
+        "imageAlt": "Golden Temple Amritsar illuminated at night with reflection in sacred pool",
+        "popular": true,
+        "description": "Premium taxi service from Chandigarh to Amritsar for Golden Temple visits."
+    },
+    "delhi-airport-chandigarh": {
+        "from": "Delhi Airport",
+        "to": "Chandigarh",
+        "distance": "260 km",
+        "duration": "4-5 hours",
+        "fareStart": 3200,
+        "image": "https://images.unsplash.com/photo-1713690677756-6a7584c69359",
+        "imageAlt": "Modern airport terminal with airplanes and departure gates",
+        "popular": true,
+        "description": "Direct airport pickup service from Delhi Airport to Chandigarh."
+    },
+    "chandigarh-delhi-airport": {
+        "from": "Chandigarh",
+        "to": "Delhi Airport",
+        "distance": "260 km",
+        "duration": "4-5 hours",
+        "fareStart": 3200,
+        "image": "https://img.rocket.new/generatedImages/rocket_gen_img_17bf2e2e1-1767343191639.png",
+        "imageAlt": "Airport runway with commercial aircraft ready for departure",
+        "popular": true,
+        "description": "Reliable airport drop service from Chandigarh to Delhi Airport."
+    },
+    "chandigarh-delhi": {
+        "from": "Chandigarh",
+        "to": "Delhi",
+        "distance": "250 km",
+        "duration": "4-5 hours",
+        "fareStart": 3200,
+        "image": "https://images.unsplash.com/photo-1647243293830-23881332919e",
+        "imageAlt": "Delhi India Gate monument with surrounding gardens and pathways",
+        "popular": true,
+        "description": "Comfortable one-way taxi from Chandigarh to Delhi with professional drivers."
+    },
+    "delhi-kharar": {
+        "from": "Delhi",
+        "to": "Kharar",
+        "distance": "270 km",
+        "duration": "5 hours",
+        "fareStart": 3500,
+        "image": "https://images.unsplash.com/photo-1631817903810-d905d8fb4770",
+        "imageAlt": "Peaceful Punjab countryside road with green fields and rural landscape",
+        "popular": false,
+        "description": "One-way cab service from Delhi to Kharar with experienced drivers."
+    },
+    "chandigarh-noida": {
+        "from": "Chandigarh",
+        "to": "Noida",
+        "distance": "270 km",
+        "duration": "5 hours",
+        "fareStart": 3800,
+        "image": "https://img.rocket.new/generatedImages/rocket_gen_img_166502265-1764840883500.png",
+        "imageAlt": "Modern Noida cityscape with high-rise buildings and urban infrastructure",
+        "popular": false,
+        "description": "Premium taxi service from Chandigarh to Noida for business and leisure."
+    },
+    "chandigarh-jammu": {
+        "from": "Chandigarh",
+        "to": "Jammu",
+        "distance": "300 km",
+        "duration": "6 hours",
+        "fareStart": 4200,
+        "image": "https://images.unsplash.com/photo-1655734362762-d10280c91c8f",
+        "imageAlt": "Scenic Jammu landscape with mountains and historic temples",
+        "popular": false,
+        "description": "Reliable one-way taxi from Chandigarh to Jammu with comfortable vehicles."
+    },
+    "chandigarh-manali": {
+        "from": "Chandigarh",
+        "to": "Manali",
+        "distance": "310 km",
+        "duration": "7-8 hours",
+        "fareStart": 4500,
+        "image": "https://images.unsplash.com/photo-1662828755858-6e0efcd113bd",
+        "imageAlt": "Beautiful Manali valley with snow-capped mountains and pine forests",
+        "popular": false,
+        "description": "Scenic taxi journey from Chandigarh to Manali for hill station experience."
+    }
+}

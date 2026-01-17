@@ -17,13 +17,11 @@ const Homepage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     
-    // Check if intro video has been shown in this session
     const hasSeenIntro = sessionStorage.getItem('hasSeenIntro');
     
     if (!hasSeenIntro) {
       setShowIntroVideo(true);
       
-      // Hide video after 3 seconds
       const timer = setTimeout(() => {
         setShowIntroVideo(false);
         sessionStorage.setItem('hasSeenIntro', 'true');
@@ -86,7 +84,7 @@ const Homepage = () => {
           "itemOffered": {
             "@type": "Service",
             "name": "Ludhiana to Delhi Taxi Service",
-            "description": "24/7 Ludhiana to Delhi taxi hire service with professional drivers"
+            "description": "24/7 Ludhiana to Delhi taxi hire service with professional drivers. Best cab service in Ludhiana for outstation travel."
           }
         },
         {
@@ -94,7 +92,7 @@ const Homepage = () => {
           "itemOffered": {
             "@type": "Service",
             "name": "Delhi to Ludhiana Cab Service",
-            "description": "Reliable Delhi to Ludhiana cab booking service"
+            "description": "Reliable Delhi to Ludhiana cab booking service. Premium taxi from Delhi to Ludhiana with experienced drivers."
           }
         },
         {
@@ -102,23 +100,23 @@ const Homepage = () => {
           "itemOffered": {
             "@type": "Service",
             "name": "Chandigarh to Haridwar One Way",
-            "description": "One way taxi service from Chandigarh to Haridwar"
+            "description": "One way taxi service from Chandigarh to Haridwar. Book taxi city to city with Advait Tour and Travels."
           }
         },
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Force Urbania Booking",
-            "description": "Luxury Force Urbania for group travel"
+            "name": "Force Urbania Booking Ludhiana",
+            "description": "Luxury Force Urbania for group travel from Ludhiana. Premium 16-seater vehicle for outstation trips."
           }
         },
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Tempo Traveller",
-            "description": "Comfortable tempo traveller for outstation trips"
+            "name": "Tempo Traveller Ludhiana",
+            "description": "Comfortable tempo traveller for outstation trips from Ludhiana. 12, 17, and 25 seater options available."
           }
         }
       ]
@@ -138,7 +136,6 @@ const Homepage = () => {
         structuredData={structuredData}
       />
       
-      {/* Intro Video Overlay */}
       {showIntroVideo && (
         <div className="fixed inset-0 z-[100] bg-black flex items-center justify-center">
           <video

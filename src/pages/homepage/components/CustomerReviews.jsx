@@ -28,55 +28,87 @@ const CustomerReviews = () => {
     avatar: "https://images.unsplash.com/photo-1650603697000-18d771fe3a7e",
     alt: 'Young woman with long hair smiling outdoors',
     rating: 5,
-    review: 'Excellent service from Advait Travels! Booked a Force Urbania for our family trip to Manali. The vehicle was spacious, clean, and the driver was very experienced. Punctual pickup and smooth journey. Worth every penny!'
+    review: 'Excellent service from Advait Tour and Travels! Booked a Force Urbania for our family trip to Manali. The vehicle was spacious, clean, and the driver was very experienced. Punctual pickup and smooth journey. Worth every penny!'
   },
   {
     name: 'Rajesh Verma',
     avatar: "https://img.rocket.new/generatedImages/rocket_gen_img_18023077a-1763293632312.png",
     alt: 'Businessman in formal attire with confident expression',
     rating: 5,
-    review: 'Used Advait Travels for corporate travel multiple times. Always on time, professional drivers, and well-maintained vehicles. Their customer service is top-notch. Highly recommend for both personal and business travel needs.'
+    review: 'Used Advait Tour and Travels for corporate travel multiple times. Always on time, professional drivers, and well-maintained vehicles. Their customer service is top-notch. Highly recommend for both personal and business travel needs.'
   },
   {
     name: 'Anjali Mehta',
     avatar: "https://img.rocket.new/generatedImages/rocket_gen_img_1b4ba176d-1763299448537.png",
     alt: 'Professional woman with short hair in business casual',
     rating: 5,
-    review: 'Amazing experience with Advait Travels! Booked an Innova Crysta for Shimla trip. Driver was courteous, vehicle was spotless, and the pricing was very reasonable. The booking process was smooth and hassle-free. Will use again!'
+    review: 'Amazing experience with Advait Tour and Travels! Booked an Innova Crysta for Shimla trip. Driver was courteous, vehicle was spotless, and the pricing was very reasonable. The booking process was smooth and hassle-free. Will use again!'
   },
   {
     name: 'Vikram Singh',
     avatar: "https://img.rocket.new/generatedImages/rocket_gen_img_16a483fa2-1763296945912.png",
     alt: 'Young man with beard wearing casual shirt outdoors',
     rating: 5,
-    review: 'Fantastic service! Used their tempo traveller for a group trip to Dharamshala. Spacious, comfortable, and the driver knew all the best routes. Great value for money. Advait Travels has become our go-to choice for all trips.'
+    review: 'Fantastic service! Used their tempo traveller for a group trip to Dharamshala. Spacious, comfortable, and the driver knew all the best routes. Great value for money. Advait Tour and Travels has become our go-to choice for all trips.'
   }];
 
   // Load reviews from localStorage on mount
   useEffect(() => {
-    const savedReviews = localStorage.getItem('advaitTravelsReviews');
-    if (savedReviews) {
-      try {
-        const parsedReviews = JSON.parse(savedReviews);
-        // Get user-submitted reviews (those with image property containing ui-avatars)
-        const userReviews = parsedReviews?.filter((review) => review?.image?.includes('ui-avatars.com'));
-        // Convert user reviews to homepage format
-        const formattedUserReviews = userReviews?.map((review) => ({
-          name: review?.name,
-          avatar: review?.image,
-          alt: `${review?.name} profile picture`,
-          rating: review?.rating,
-          review: review?.review
-        }));
-        // Merge user reviews with default reviews (user reviews first)
-        setReviews([...formattedUserReviews, ...defaultReviews]);
-      } catch (error) {
-        console.error('Error loading reviews:', error);
+    const loadReviews = () => {
+      const savedReviews = localStorage.getItem('advaitTravelsReviews');
+      if (savedReviews) {
+        try {
+          const parsedReviews = JSON.parse(savedReviews);
+          // Get user-submitted reviews (those with image property containing ui-avatars)
+          const userReviews = parsedReviews?.filter((review) => review?.image?.includes('ui-avatars.com'));
+          // Convert user reviews to homepage format
+          const formattedUserReviews = userReviews?.map((review) => ({
+            name: review?.name,
+            avatar: review?.image,
+            alt: `${review?.name} profile picture`,
+            rating: review?.rating,
+            review: review?.review
+          }));
+          // Merge user reviews with default reviews (user reviews first)
+          setReviews([...formattedUserReviews, ...defaultReviews]);
+        } catch (error) {
+          console.error('Error loading reviews:', error);
+          setReviews(defaultReviews);
+        }
+      } else {
         setReviews(defaultReviews);
       }
-    } else {
-      setReviews(defaultReviews);
-    }
+    };
+
+    loadReviews();
+  }, []);
+
+  // Listen for storage changes from other tabs/windows
+  useEffect(() => {
+    const handleStorageChange = (e) => {
+      if (e?.key === 'advaitTravelsReviews' && e?.newValue) {
+        try {
+          const parsedReviews = JSON.parse(e?.newValue);
+          // Get user-submitted reviews (those with image property containing ui-avatars)
+          const userReviews = parsedReviews?.filter((review) => review?.image?.includes('ui-avatars.com'));
+          // Convert user reviews to homepage format
+          const formattedUserReviews = userReviews?.map((review) => ({
+            name: review?.name,
+            avatar: review?.image,
+            alt: `${review?.name} profile picture`,
+            rating: review?.rating,
+            review: review?.review
+          }));
+          // Merge user reviews with default reviews (user reviews first)
+          setReviews([...formattedUserReviews, ...defaultReviews]);
+        } catch (error) {
+          console.error('Error parsing storage event:', error);
+        }
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
   // Handle responsive items per view
@@ -129,13 +161,13 @@ const CustomerReviews = () => {
         {/* Header */}
         <div className="text-center mb-4">
           <h2 className="text-4xl md:text-5xl font-bold text-orange-500 mb-2">
-            Advait Travels Customer Reviews
+            Advait Tour and Travels Customer Reviews
           </h2>
           <h3 className="text-2xl md:text-3xl font-semibold text-orange-500 mb-6">
             Real Experiences, Real Satisfaction
           </h3>
           <p className="text-gray-700 text-base max-w-5xl mx-auto leading-relaxed">
-            Curious about the Advait Travels experience? Hear it straight from our passengers. Discover genuine reviews that showcase the satisfaction, comfort, and reliability they've found in our service. Each ride is more than a journey; it's a testament to our commitment to excellence. Join the chorus of happy travelers who have chosen Advait Travels for their unforgettable rides.
+            Curious about the Advait Tour and Travels experience? Hear it straight from our passengers. Discover genuine reviews that showcase the satisfaction, comfort, and reliability they've found in our service. Each ride is more than a journey; it's a testament to our commitment to excellence. Join the chorus of happy travelers who have chosen Advait Tour and Travels for their unforgettable rides.
           </p>
         </div>
 

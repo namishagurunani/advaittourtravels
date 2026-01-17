@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import Header from '../../components/ui/Header';
 import Footer from '../../components/ui/Footer';
-import AppImage from '../../components/AppImage';
-import { MapPin, Phone } from 'lucide-react';
+import popularCitiesData from '../../data/popularCitiesData.json';
+import { MapPin } from 'lucide-react';
 
 const PopularCities = () => {
   const navigate = useNavigate();
@@ -13,61 +13,19 @@ const PopularCities = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const cities = [
-  {
-    name: 'Chandigarh',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1dab7fc8f-1768337149171.png",
-    alt: 'Rock Garden sculpture in Chandigarh - famous tourist attraction with colorful mosaic art'
-  },
-  {
-    name: 'Delhi',
-    image: "https://images.unsplash.com/photo-1703083664356-a15a04d42e4c",
-    alt: 'India Gate monument in Delhi at sunset with reflection'
-  },
-  {
-    name: 'Shimla',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_127fa262d-1764855710087.png",
-    alt: 'Shimla hill station with colonial architecture and mountain views'
-  },
-  {
-    name: 'Manali',
-    image: "https://images.unsplash.com/photo-1662828755858-6e0efcd113bd",
-    alt: 'Manali valley with snow-capped mountains and pine forests'
-  },
-  {
-    name: 'Jammu',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b9e54d8b-1768083988138.png",
-    alt: 'Vaishno Devi temple in Jammu with devotees and mountain backdrop'
-  },
-  {
-    name: 'Haridwar',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1be9d0262-1768145557671.png",
-    alt: 'Har Ki Pauri ghat in Haridwar with evening aarti ceremony'
-  },
-  {
-    name: 'Patiala',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_14f5d8b44-1768145561104.png",
-    alt: 'Qila Mubarak fort in Patiala with traditional Punjabi architecture'
-  },
-  {
-    name: 'Mohali',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_15117a63c-1768145557796.png",
-    alt: 'Modern cityscape of Mohali with cricket stadium'
-  },
-  {
-    name: 'Amritsar',
-    image: "https://images.unsplash.com/photo-1689141083335-fc7aa682b166",
-    alt: 'Golden Temple in Amritsar illuminated at night with reflection in holy pool'
-  },
-  {
-    name: 'Dehradun',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b204476e-1768083987688.png",
-    alt: 'Dehradun valley with Doon School and Himalayan foothills'
-  }];
+  const cities = Object.entries(popularCitiesData)?.map(([slug, data]) => ({
+    slug,
+    name: data?.name,
+    state: data?.state,
+    description: data?.description,
+    image: data?.image,
+    imageAlt: data?.imageAlt,
+    highlights: data?.highlights
+  }));
 
-
-  const handleCityClick = (cityName) => {
-    navigate(`/city/${cityName?.toLowerCase()}`);
+  const handleCityClick = (citySlug) => {
+    navigate(`/city-detail/${citySlug}`);
+    window.scrollTo(0, 0);
   };
 
   const structuredData = {
@@ -88,88 +46,82 @@ const PopularCities = () => {
   return (
     <>
       <SEO
-        title="Popular Cities - Top Taxi Services by City | Advait Tour and Travels"
-        description="Explore premium taxi services in popular cities across North India. Book reliable cabs in Chandigarh, Delhi, Shimla, Manali, Jammu, Haridwar, Patiala, Mohali, Amritsar, and Dehradun. 24/7 service available."
-        keywords="taxi service chandigarh, cab booking delhi, shimla taxi, manali cab service, jammu taxi booking, haridwar cab, patiala taxi, mohali cab service, amritsar taxi, dehradun cab booking"
+        title="Popular Cities - Best Taxi Services in Ludhiana, Chandigarh, Delhi | Advait Tour and Travels"
+        description="Explore premium taxi services in popular cities across North India. Book reliable cabs in Ludhiana, Chandigarh, Delhi, Shimla, Manali, Amritsar. 24/7 service available from Advait Tour and Travels."
+        keywords="taxi service ludhiana, cab booking chandigarh, delhi taxi, shimla cab service, manali taxi booking, amritsar cab, ludhiana to delhi taxi, chandigarh to shimla cab"
         canonicalUrl={`${window.location?.origin}/popular-cities`}
-        ogTitle="Popular Cities - Top Taxi Services by City | Advait Tour and Travels"
-        ogDescription="Explore premium taxi services in popular cities across North India. Book reliable cabs in Chandigarh, Delhi, Shimla, Manali, Jammu, Haridwar, Patiala, Mohali, Amritsar, and Dehradun. 24/7 service available."
+        ogTitle="Popular Cities - Best Taxi Services | Advait Tour and Travels"
+        ogDescription="Book premium taxi services in major cities. Ludhiana taxi service, Chandigarh cab booking, Delhi to Ludhiana taxi. 24/7 availability."
         ogUrl={`${window.location?.origin}/popular-cities`}
-        structuredData={structuredData} />
-
-      <div className="min-h-screen bg-background">
+        structuredData={structuredData}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50">
         <Header />
         
-        <main className="py-20 bg-gradient-to-b from-blue-50 to-white">
-          <div className="container mx-auto px-4">
-            {/* Header Section */}
+        <main className="py-12 md:py-16 lg:py-20">
+          <div className="container mx-auto px-4 max-w-7xl">
             <div className="text-center mb-12">
-              <h1 className="text-4xl md:text-5xl font-bold text-orange-500 mb-4">
-                Popular Cities
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-orange-500 to-blue-600 mb-4">
+                Popular Cities for Taxi Services
               </h1>
-              <h2 className="text-2xl md:text-3xl font-semibold text-gray-700 mb-6">
-                Top Taxi Services by City
-              </h2>
+              <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+                Advait Tour and Travels offers premium taxi services in major cities across North India. 
+                Book reliable cabs with 24/7 availability and experienced drivers.
+              </p>
             </div>
 
-            {/* City Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
-              {cities?.map((city, index) =>
-              <div
-                key={index}
-                className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer"
-                onClick={() => handleCityClick(city?.name)}>
-
-                  {/* City Image */}
-                  <div className="relative h-48 overflow-hidden">
-                    <AppImage
-                    src={city?.image}
-                    alt={city?.alt}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                    <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                      <MapPin className="w-5 h-5 text-white" />
-                      <h3 className="text-xl font-bold text-white">{city?.name}</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {cities?.map((city, index) => (
+                <div
+                  key={city?.slug}
+                  onClick={() => handleCityClick(city?.slug)}
+                  className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer hover-lift border-2 border-transparent hover:border-blue-400 animate-fade-in-up"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="relative h-64 overflow-hidden image-zoom">
+                    <img
+                      src={city?.image}
+                      alt={city?.imageAlt}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-2xl font-bold text-white mb-1 transition-transform duration-300 group-hover:translate-x-2">
+                        {city?.name}
+                      </h3>
+                      <p className="text-blue-200 text-sm flex items-center gap-1 transition-transform duration-300 group-hover:translate-x-2">
+                        <MapPin size={14} />
+                        {city?.state}
+                      </p>
                     </div>
                   </div>
-
-                  {/* Card Content */}
                   <div className="p-6">
-                    <button
-                    onClick={() => handleCityClick(city?.name)}
-                    className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-300">
-
-                      View Routes
-                    </button>
+                    <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+                      {city?.description}
+                    </p>
+                    {city?.highlights && city?.highlights?.length > 0 && (
+                      <div className="space-y-2">
+                        <p className="text-xs font-semibold text-gray-500 uppercase">Services Available:</p>
+                        <div className="flex flex-wrap gap-2">
+                          {city?.highlights?.slice(0, 3)?.map((highlight, idx) => (
+                            <span key={idx} className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full transition-all duration-300 hover:bg-blue-200 hover:scale-105">
+                              {highlight}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
-              )}
-            </div>
-
-            {/* Contact Section */}
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl shadow-xl p-8 text-center text-white">
-              <h3 className="text-2xl md:text-3xl font-bold mb-4">
-                We're here for you 24/7!
-              </h3>
-              <p className="text-lg mb-6">
-                Give us a call anytime
-              </p>
-              <a
-                href="tel:+917998666660"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-white text-blue-600 font-bold text-xl rounded-full hover:bg-gray-100 transition-colors duration-300">
-
-                <Phone className="w-6 h-6" />
-                +91-7998666660
-              </a>
+              ))}
             </div>
           </div>
         </main>
 
         <Footer />
       </div>
-    </>);
-
+    </>
+  );
 };
 
 export default PopularCities;

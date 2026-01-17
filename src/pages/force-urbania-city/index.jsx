@@ -15,89 +15,83 @@ const ForceUrbaniaCity = () => {
 
   const cityRoutes = {
     amritsar: [
-      { destination: 'Agra', fare: 51200 },
-      { destination: 'Amarnath', fare: 54000 },
-      { destination: 'Shimla', fare: 28000 },
-      { destination: 'Manali', fare: 36000 },
-      { destination: 'Dharamshala', fare: 24000 },
-      { destination: 'Dalhousie', fare: 28000 },
-      { destination: 'Delhi', fare: 32000 },
-      { destination: 'Chandigarh', fare: 18000 },
-      { destination: 'Jaipur', fare: 48000 },
-      { destination: 'Haridwar', fare: 38000 },
-      { destination: 'Rishikesh', fare: 40000 },
-      { destination: 'Mussoorie', fare: 44000 }
+      { destination: 'Agra', fare: 61200, slug: 'amritsar-to-agra' },
+      { destination: 'Amarnath', fare: 54000, slug: 'amritsar-to-amarnath' },
+      { destination: 'Ayodhya', fare: 108000, slug: 'amritsar-to-ayodhya' },
+      { destination: 'Badrinath Kedarnath', fare: 111600, slug: 'amritsar-to-badrinath-kedarnath' },
+      { destination: 'Char Dham', fare: 111600, slug: 'amritsar-to-char-dham' },
+      { destination: 'Dalhousie', fare: 32400, slug: 'amritsar-to-dalhousie' },
+      { destination: 'Dharamshala', fare: 39600, slug: 'amritsar-to-dharamshala' },
+      { destination: 'Govind Ghat', fare: 108000, slug: 'amritsar-to-govind-ghat' },
+      { destination: 'Haridwar', fare: 46800, slug: 'amritsar-to-haridwar' },
+      { destination: 'Jaipur', fare: 61200, slug: 'amritsar-to-jaipur' },
+      { destination: 'Jim Corbett', fare: 61200, slug: 'amritsar-to-jim-corbett' },
+      { destination: 'Kasauli', fare: 46800, slug: 'amritsar-to-kasauli' }
     ],
     chandigarh: [
-      { destination: 'Agra', fare: 48000 },
-      { destination: 'Amarnath', fare: 52000 },
-      { destination: 'Shimla', fare: 24000 },
-      { destination: 'Manali', fare: 32000 },
-      { destination: 'Dharamshala', fare: 28000 },
-      { destination: 'Dalhousie', fare: 36000 },
-      { destination: 'Delhi', fare: 24000 },
-      { destination: 'Amritsar', fare: 28000 },
-      { destination: 'Jaipur', fare: 48000 },
-      { destination: 'Haridwar', fare: 24000 },
-      { destination: 'Rishikesh', fare: 28000 },
-      { destination: 'Mussoorie', fare: 32000 }
+      { destination: 'Manali', fare: 32400, slug: 'chandigarh-to-manali' },
+      { destination: 'Shimla', fare: 12960, slug: 'chandigarh-to-shimla' },
+      { destination: 'Dharamshala', fare: 43200, slug: 'chandigarh-to-dharamshala' },
+      { destination: 'Amritsar', fare: 18720, slug: 'chandigarh-to-amritsar' },
+      { destination: 'Dalhousie', fare: 43200, slug: 'chandigarh-to-dalhousie' },
+      { destination: 'Mussoorie', fare: 28800, slug: 'chandigarh-to-mussoorie' },
+      { destination: 'Himachal Pradesh', fare: 21600, slug: 'chandigarh-to-himachal-pradesh' },
+      { destination: 'Khatu Shyam', fare: 43200, slug: 'chandigarh-to-khatu-shyam' },
+      { destination: 'Salasar Balaji', fare: 43200, slug: 'chandigarh-to-salasar-balaji' },
+      { destination: 'Kasol', fare: 43200, slug: 'chandigarh-to-kasol' },
+      { destination: 'Delhi Airport', fare: 18720, slug: 'chandigarh-to-delhi-airport' },
+      { destination: 'Delhi', fare: 18000, slug: 'chandigarh-to-delhi' }
     ],
     delhi: [
-      { destination: 'Agra', fare: 18000 },
-      { destination: 'Amarnath', fare: 60000 },
-      { destination: 'Shimla', fare: 36000 },
-      { destination: 'Manali', fare: 48000 },
-      { destination: 'Dharamshala', fare: 44000 },
-      { destination: 'Dalhousie', fare: 48000 },
-      { destination: 'Chandigarh', fare: 24000 },
-      { destination: 'Amritsar', fare: 36000 },
-      { destination: 'Jaipur', fare: 20000 },
-      { destination: 'Haridwar', fare: 24000 },
-      { destination: 'Rishikesh', fare: 28000 },
-      { destination: 'Mussoorie', fare: 32000 }
+      { destination: 'Manali', fare: 54000, slug: 'delhi-to-manali' },
+      { destination: 'Shimla', fare: 46800, slug: 'delhi-to-shimla' },
+      { destination: 'Dharamshala', fare: 57600, slug: 'delhi-to-dharamshala' },
+      { destination: 'Amritsar', fare: 36000, slug: 'delhi-to-amritsar' },
+      { destination: 'Dalhousie', fare: 57600, slug: 'delhi-to-dalhousie' },
+      { destination: 'Mussoorie', fare: 36000, slug: 'delhi-to-mussoorie' },
+      { destination: 'Himachal Pradesh', fare: 43200, slug: 'delhi-to-himachal-pradesh' },
+      { destination: 'Khatu Shyam', fare: 25200, slug: 'delhi-to-khatu-shyam' },
+      { destination: 'Salasar Balaji', fare: 25200, slug: 'delhi-to-salasar-balaji' },
+      { destination: 'Kasol', fare: 54000, slug: 'delhi-to-kasol' },
+      { destination: 'Mathura', fare: 18000, slug: 'delhi-to-mathura' },
+      { destination: 'Vrindavan', fare: 16560, slug: 'delhi-to-vrindavan' }
     ],
     mohali: [
-      { destination: 'Agra', fare: 48000 },
-      { destination: 'Amarnath', fare: 52000 },
-      { destination: 'Shimla', fare: 24000 },
-      { destination: 'Manali', fare: 32000 },
-      { destination: 'Dharamshala', fare: 28000 },
-      { destination: 'Dalhousie', fare: 36000 },
-      { destination: 'Delhi', fare: 24000 },
-      { destination: 'Amritsar', fare: 28000 },
-      { destination: 'Jaipur', fare: 48000 },
-      { destination: 'Haridwar', fare: 24000 },
-      { destination: 'Rishikesh', fare: 28000 },
-      { destination: 'Mussoorie', fare: 32000 }
+      { destination: 'Manali', fare: 32400, slug: 'mohali-to-manali' },
+      { destination: 'Shimla', fare: 12960, slug: 'mohali-to-shimla' },
+      { destination: 'Dharamshala', fare: 43200, slug: 'mohali-to-dharamshala' },
+      { destination: 'Amritsar', fare: 18000, slug: 'mohali-to-amritsar' },
+      { destination: 'Dalhousie', fare: 43200, slug: 'mohali-to-dalhousie' },
+      { destination: 'Mussoorie', fare: 28800, slug: 'mohali-to-mussoorie' },
+      { destination: 'Himachal Pradesh', fare: 25200, slug: 'mohali-to-himachal-pradesh' },
+      { destination: 'Khatu Shyam', fare: 43200, slug: 'mohali-to-khatu-shyam' },
+      { destination: 'Salasar Balaji', fare: 43200, slug: 'mohali-to-salasar-balaji' },
+      { destination: 'Kasol', fare: 43200, slug: 'mohali-to-kasol' },
+      { destination: 'Delhi Airport', fare: 18000, slug: 'mohali-to-delhi-airport' },
+      { destination: 'Delhi', fare: 17280, slug: 'mohali-to-delhi' }
     ],
     patiala: [
-      { destination: 'Agra', fare: 45000 },
-      { destination: 'Amarnath', fare: 54000 },
-      { destination: 'Shimla', fare: 28000 },
-      { destination: 'Manali', fare: 36000 },
-      { destination: 'Dharamshala', fare: 32000 },
-      { destination: 'Dalhousie', fare: 40000 },
-      { destination: 'Delhi', fare: 20000 },
-      { destination: 'Amritsar', fare: 24000 },
-      { destination: 'Jaipur', fare: 44000 },
-      { destination: 'Haridwar', fare: 28000 },
-      { destination: 'Rishikesh', fare: 32000 },
-      { destination: 'Mussoorie', fare: 36000 }
+      { destination: 'Agra', fare: 39600, slug: 'patiala-to-agra' },
+      { destination: 'Amarnath', fare: 57600, slug: 'patiala-to-amarnath' },
+      { destination: 'Amritsar', fare: 18000, slug: 'patiala-to-amritsar' },
+      { destination: 'Amritsar Sahib', fare: 18000, slug: 'patiala-to-amritsar-sahib' },
+      { destination: 'Ayodhya', fare: 86400, slug: 'patiala-to-ayodhya' },
+      { destination: 'Badrinath Kedarnath', fare: 90000, slug: 'patiala-to-badrinath-kedarnath' },
+      { destination: 'Char Dham', fare: 90000, slug: 'patiala-to-char-dham' },
+      { destination: 'Dalhousie', fare: 43200, slug: 'patiala-to-dalhousie' },
+      { destination: 'Dharamshala', fare: 43200, slug: 'patiala-to-dharamshala' },
+      { destination: 'Golden Temple Amritsar', fare: 18000, slug: 'patiala-to-golden-temple-amritsar' },
+      { destination: 'Govind Ghat', fare: 86400, slug: 'patiala-to-govind-ghat' },
+      { destination: 'Haridwar', fare: 25200, slug: 'patiala-to-haridwar' }
     ]
   };
 
   const routes = cityRoutes?.[cityName?.toLowerCase()] || cityRoutes?.amritsar;
   const formattedCityName = cityName?.charAt(0)?.toUpperCase() + cityName?.slice(1)?.toLowerCase();
 
-  const handleViewCabs = (destination) => {
-    navigate('/force-urbania-details', {
-      state: {
-        route: {
-          from: formattedCityName,
-          to: destination
-        }
-      }
-    });
+  const handleViewCabs = (route) => {
+    // Navigate to booking page with proper route slug
+    navigate(`/force-urbania-route-booking/${route?.slug}`);
   };
 
   return (
@@ -136,7 +130,9 @@ const ForceUrbaniaCity = () => {
               {routes?.map((route, index) => (
                 <div
                   key={index}
-                  className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6"
+                  className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 hover-lift animate-fade-in-up cursor-pointer"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                  onClick={() => handleViewCabs(route)}
                 >
                   <h3 className="text-xl font-bold text-gray-800 mb-3 text-center">
                     {formattedCityName} To {route?.destination}
@@ -145,8 +141,7 @@ const ForceUrbaniaCity = () => {
                     Fare Start - ₹{route?.fare?.toLocaleString('en-IN')}/-
                   </p>
                   <button
-                    onClick={() => handleViewCabs(route?.destination)}
-                    className="w-full py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold rounded-lg transition-colors duration-300"
+                    className="w-full py-3 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold rounded-lg transition-all duration-300 btn-hover transform hover:scale-105"
                   >
                     VIEW CABS
                   </button>

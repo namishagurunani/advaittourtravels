@@ -18,7 +18,7 @@ const Blogs = () => {
     id: 1,
     title: 'Top 10 Tourist Destinations Near Ludhiana',
     excerpt: 'Discover the best places to visit near Ludhiana with our comfortable taxi services. From historical sites to natural beauty, explore Punjab like never before.',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_14787fa17-1768357301666.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_154d41be9-1768617096523.png",
     imageAlt: 'Beautiful tourist destination in Punjab with historical monuments',
     author: 'Harsh Nagpal',
     date: '2024-01-10',
@@ -28,7 +28,7 @@ const Blogs = () => {
     id: 2,
     title: 'How to Choose the Right Cab for Your Journey',
     excerpt: 'Learn about different vehicle types and how to select the perfect cab based on your travel needs, group size, and budget.',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_109d14abe-1768357300151.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_14a30b74c-1768617097438.png",
     imageAlt: 'Different types of cabs and vehicles for travel',
     author: 'Harsh Nagpal',
     date: '2024-01-08',
@@ -58,7 +58,7 @@ const Blogs = () => {
     id: 5,
     title: 'Chandigarh to Haridwar: Spiritual Journey Guide',
     excerpt: 'Plan your spiritual journey from Chandigarh to Haridwar with our comprehensive guide covering routes, stops, and travel essentials.',
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_14f05cad9-1768357301540.png",
+    image: "https://img.rocket.new/generatedImages/rocket_gen_img_150bf8299-1768617097204.png",
     imageAlt: 'Scenic route to Haridwar with mountains',
     author: 'Harsh Nagpal',
     date: '2024-01-01',
@@ -81,7 +81,7 @@ const Blogs = () => {
       <SEO
         title="Blogs - Travel Tips & Guides | Advait Tour and Travels"
         description="Read travel tips, destination guides, and taxi service insights from Advait Tour and Travels. Stay updated with the latest travel information for Ludhiana, Delhi, Chandigarh, and more."
-        keywords="travel blogs, taxi tips, destination guides, ludhiana travel, delhi travel, chandigarh travel, advait travels blog, travel guide punjab"
+        keywords="travel blogs, taxi tips, destination guides, ludhiana travel, delhi travel, chandigarh travel, advait tour and travels blog, travel guide punjab"
         canonicalUrl={`${window.location?.origin}/blogs`}
         ogTitle="Blogs - Travel Tips & Guides | Advait Tour and Travels"
         ogDescription="Read travel tips, destination guides, and taxi service insights from Advait Tour and Travels."

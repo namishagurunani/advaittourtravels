@@ -222,10 +222,10 @@ const VehicleDetails = () => {
 
 
   const similarVehicles = [
-  { name: 'Innova Crysta 7+1', bags: 6, seats: 7, pricePerKm: 18, image: "https://img.rocket.new/generatedImages/rocket_gen_img_124b1a312-1766828316931.png", imageAlt: 'Toyota Innova Crysta 7 seater variant with driver seat for group travel' },
+  { name: 'Innova Crysta 7+1', bags: 6, seats: 7, pricePerKm: 18, image: "https://img.rocket.new/generatedImages/rocket_gen_img_17142d727-1768366661943.png", imageAlt: 'Toyota Innova Crysta 7 seater variant with driver seat for group travel' },
   { name: 'Kia Carens', bags: 5, seats: 6, pricePerKm: 15, image: 'https://img.rocket.new/generatedImages/rocket_gen_img_10c28221a-1768075340455.png', imageAlt: 'Kia Carens premium MPV with modern styling and comfortable interiors' },
   { name: 'Urbania', bags: 9, seats: 12, pricePerKm: 36, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png", imageAlt: 'Force Urbania luxury van for group travel with spacious seating' },
-  { name: 'Brezza', bags: 4, seats: 4, pricePerKm: 12, image: 'https://images.unsplash.com/photo-1642345810417-eecf7dda339b', imageAlt: 'Maruti Brezza compact SUV in urban setting with modern design' },
+  { name: 'Brezza', bags: 4, seats: 4, pricePerKm: 12, image: "https://img.rocket.new/generatedImages/rocket_gen_img_16b493177-1768380107788.png", imageAlt: 'Maruti Brezza compact SUV in urban setting with modern design' },
   { name: 'Tempo Traveller', bags: 15, seats: 25, pricePerKm: 38, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png", imageAlt: 'Tempo Traveller 25 seater for large group travel and tours' },
   { name: 'Force Urbania', bags: 16, seats: 16, pricePerKm: 38, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png", imageAlt: 'Force Urbania 16 seater luxury van with premium features' },
   { name: 'Innova Hycross', bags: 5, seats: 6, pricePerKm: 21, image: "https://img.rocket.new/generatedImages/rocket_gen_img_128b5b542-1768145556724.png", imageAlt: 'Toyota Innova Hycross latest model with hybrid technology' },
@@ -234,7 +234,7 @@ const VehicleDetails = () => {
   { name: 'Maruti Ertiga', bags: 4, seats: 6, pricePerKm: 13, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1cecda4a3-1768145557954.png", imageAlt: 'Maruti Ertiga MPV with spacious seating capacity' },
   { name: 'Tempo Traveller', bags: 8, seats: 12, pricePerKm: 28, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6efb5fd-1765716730341.png", imageAlt: 'Tempo Traveller 12 seater for medium group travel' },
   { name: 'Innova Crysta', bags: 6, seats: 6, pricePerKm: 17, image: "https://img.rocket.new/generatedImages/rocket_gen_img_10b3582ff-1764720422661.png", imageAlt: 'Toyota Innova Crysta luxury MPV in silver color' },
-  { name: 'Maruti Dzire', bags: 3, seats: 4, pricePerKm: 10, image: 'https://images.unsplash.com/photo-1732812606620-76b62e4f263e', imageAlt: 'White Maruti Dzire sedan car with sleek design' }];
+  { name: 'Maruti Dzire', bags: 3, seats: 4, pricePerKm: 10, image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png", imageAlt: 'White Maruti Dzire sedan car with sleek design' }];
 
 
   const specs = vehicleSpecs?.[vehicle?.name] || vehicleSpecs?.['Innova Crysta 7+1'];
@@ -388,25 +388,24 @@ const VehicleDetails = () => {
                     <table className="min-w-full">
                       <thead>
                         <tr className="border-b-2 border-gray-200">
-                          <th className="text-left py-3 sm:py-4 px-2 sm:px-4 text-gray-700 font-bold text-xs sm:text-base whitespace-nowrap">From</th>
-                          <th className="text-left py-3 sm:py-4 px-2 sm:px-4 text-gray-700 font-bold text-xs sm:text-base whitespace-nowrap">To</th>
-                          <th className="text-left py-3 sm:py-4 px-2 sm:px-4 text-gray-700 font-bold text-xs sm:text-base whitespace-nowrap">One Way Price</th>
-                          <th className="text-center py-3 sm:py-4 px-2 sm:px-4 text-gray-700 font-bold text-xs sm:text-base whitespace-nowrap">Book</th>
+                          <th className="text-left py-3 sm:py-4 px-3 sm:px-4 lg:px-6 text-gray-700 font-bold text-xs sm:text-sm lg:text-base whitespace-nowrap">From</th>
+                          <th className="text-left py-3 sm:py-4 px-3 sm:px-4 lg:px-6 text-gray-700 font-bold text-xs sm:text-sm lg:text-base whitespace-nowrap">To</th>
+                          <th className="text-left py-3 sm:py-4 px-3 sm:px-4 lg:px-6 text-gray-700 font-bold text-xs sm:text-sm lg:text-base whitespace-nowrap">One Way Price</th>
+                          <th className="text-center py-3 sm:py-4 px-3 sm:px-4 lg:px-6 text-gray-700 font-bold text-xs sm:text-sm lg:text-base whitespace-nowrap">Book</th>
                         </tr>
                       </thead>
                       <tbody>
                         {routes?.map((route, index) =>
                         <tr key={index} className="border-b border-gray-100 hover:bg-gray-50">
-                            <td className="py-3 sm:py-4 px-2 sm:px-4 text-gray-900 font-medium text-xs sm:text-base whitespace-nowrap">{route?.from}</td>
-                            <td className="py-3 sm:py-4 px-2 sm:px-4 text-gray-900 font-medium text-xs sm:text-base whitespace-nowrap">{route?.to}</td>
-                            <td className="py-3 sm:py-4 px-2 sm:px-4 text-gray-900 font-bold text-xs sm:text-base whitespace-nowrap">
-                              ₹ {route?.price} /- <span className="text-xs text-gray-600 block sm:inline">(Inc. of Taxes*)</span>
+                            <td className="py-3 sm:py-4 px-3 sm:px-4 lg:px-6 text-gray-900 font-medium text-xs sm:text-sm lg:text-base whitespace-nowrap">{route?.from}</td>
+                            <td className="py-3 sm:py-4 px-3 sm:px-4 lg:px-6 text-gray-900 font-medium text-xs sm:text-sm lg:text-base whitespace-nowrap">{route?.to}</td>
+                            <td className="py-3 sm:py-4 px-3 sm:px-4 lg:px-6 text-gray-900 font-bold text-xs sm:text-sm lg:text-base whitespace-nowrap">
+                              ₹ {route?.price} /- <span className="text-xs sm:text-sm text-gray-600 block sm:inline">(Inc. of Taxes*)</span>
                             </td>
-                            <td className="py-3 sm:py-4 px-2 sm:px-4 text-center">
+                            <td className="py-3 sm:py-4 px-3 sm:px-4 lg:px-6 text-center">
                               <button
                               onClick={() => handleBookNow(route)}
-                              className="px-2 sm:px-6 py-1.5 sm:py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors duration-300 text-xs sm:text-sm whitespace-nowrap">
-
+                              className="px-3 sm:px-5 lg:px-6 py-2 sm:py-2.5 lg:py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors duration-300 text-xs sm:text-sm lg:text-base whitespace-nowrap shadow-md hover:shadow-lg">
                                 BOOK NOW
                               </button>
                             </td>

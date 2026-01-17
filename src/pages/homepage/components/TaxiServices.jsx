@@ -86,21 +86,21 @@ const TaxiServices = () => {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-b from-blue-50 to-white">
-      <div className="container mx-auto px-4">
+    <section className="py-12 sm:py-14 md:py-16 bg-gradient-to-b from-blue-50 to-white">
+      <div className="container mx-auto px-3 sm:px-4">
         {/* Main Heading */}
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-8 text-orange-600">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-6 sm:mb-8 text-orange-600 px-4">
           Taxi services in Ludhiana
         </h2>
 
         {/* Value Proposition */}
-        <div className="max-w-5xl mx-auto mb-12">
-          <h3 className="text-2xl md:text-3xl font-semibold text-center mb-6">
+        <div className="max-w-5xl mx-auto mb-8 sm:mb-10 md:mb-12">
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold text-center mb-4 sm:mb-6 px-4">
             Value for satisfaction, value for money, and value for time – the principles defining{' '}
             <span className="text-yellow-400 bg-yellow-200 px-2">Advait Tour and Travels!</span>
           </h3>
           
-          <div className="text-gray-700 space-y-4 text-base md:text-lg leading-relaxed">
+          <div className="text-gray-700 space-y-3 sm:space-y-4 text-sm sm:text-base md:text-lg leading-relaxed px-4">
             <p>
               Traveling to and from Ludhiana or this pristine city can be quite cumbersome. While public transports are abundant, they often need to offer the comfort and satisfaction people seek. So, if you want to make the most out of your travel experience, Advait Tour and Travels is your one-stop destination for taxi services in Ludhiana. Our online cab booking Ludhiana service is customer-centric, punctual, and affordable. We ensure to meet the needs of our customers in every sense and redefine comfort and satisfaction for every one of them. This may be why we have become one of the best taxi service providers in the city. Additionally, with our airport taxi hire service now open 24X7, no one has to get worried about traveling to and from the airport.
             </p>
@@ -111,13 +111,13 @@ const TaxiServices = () => {
         </div>
 
         {/* Why Ride Section */}
-        <div className="max-w-5xl mx-auto mb-12">
-          <h3 className="text-3xl font-bold text-blue-600 mb-6">
+        <div className="max-w-5xl mx-auto mb-8 sm:mb-10 md:mb-12 px-4">
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600 mb-4 sm:mb-6">
             Why ride with Advait Tour and Travels Taxi Service in Ludhiana?
           </h3>
           
-          <div className={`text-gray-700 space-y-4 text-base md:text-lg leading-relaxed overflow-hidden transition-all duration-500 ${expandedContent ? 'max-h-full' : 'max-h-96'}`}>
-            <div className="space-y-4">
+          <div className={`text-gray-700 space-y-3 sm:space-y-4 text-sm sm:text-base md:text-lg leading-relaxed overflow-hidden transition-all duration-500 ${expandedContent ? 'max-h-full' : 'max-h-80 sm:max-h-96'}`}>
+            <div className="space-y-3">
               <div className="flex gap-3">
                 <span className="text-blue-600 font-bold">●</span>
                 <div>
@@ -149,13 +149,13 @@ const TaxiServices = () => {
 
             {expandedContent &&
             <>
-                <h4 className="text-2xl font-bold text-gray-800 mt-8 mb-4">
+                <h4 className="text-xl font-bold text-gray-800 mt-6 mb-3">
                   Book Affordable & Safe Cabs in Ludhiana - Reliable Services
                 </h4>
                 <p>
                   Are you worried about spending hundreds for online cab booking in Ludhiana? If yes, do not worry anymore! At Advait Tour and Travels, we offer reliable cab services to everyone who wishes to travel comfortably and safely. Additionally, our online cab booking Ludhiana fares are dynamic as the amount depends on numerous factors, including:
                 </p>
-                <div className="space-y-2 ml-6">
+                <div className="space-y-2 ml-3">
                   <div className="flex gap-3">
                     <span className="text-blue-600 font-bold">●</span>
                     <span>Distance between the destinations</span>
@@ -177,28 +177,28 @@ const TaxiServices = () => {
                   Nonetheless, our online cab booking Ludhiana services are affordable. We even offer discounts and other offers to keep everyone engaged in our services and excite them whenever they want to book a taxi in the city.
                 </p>
 
-                <h4 className="text-2xl font-bold text-gray-800 mt-8 mb-4">
+                <h4 className="text-xl font-bold text-gray-800 mt-6 mb-3">
                   Get an Airport taxi service in Ludhiana at Your Doorstep Anytime.
                 </h4>
                 <p>
                   With our cab booking airport service now available 24X7, you do not have to worry about getting the best travel option. Our cabs will reach your doorstep at the right time so that you can catch your flight with no hassle. Our airport taxi hire service is most demanded because our fleet is available round the clock. So, whether it is an early morning or a late night flight, we will make the journey more manageable and comfortable.
                 </p>
 
-                <h4 className="text-2xl font-bold text-gray-800 mt-8 mb-4">
+                <h4 className="text-xl font-bold text-gray-800 mt-6 mb-3">
                   Cab Booking In Ludhiana With Advait Tour and Travels
                 </h4>
                 <p>
                   If you want to book an airport taxi in Ludhiana or any other destination, Advait Tour and Travels is here to offer you the best deals. With years of industry experience, we understand people's needs when looking for a reliable cab service. We ensure all our drivers are licensed, experienced, and take their jobs seriously. Furthermore, we also provide cars in their best condition, with clean and hygienic seats, air conditioners, stereo systems, and many other such features.
                 </p>
 
-                <h4 className="text-2xl font-bold text-gray-800 mt-8 mb-4">
+                <h4 className="text-xl font-bold text-gray-800 mt-6 mb-3">
                   Cabs to Destinations near Ludhiana
                 </h4>
                 <p>
                   Finding the best airport taxi service Ludhiana to and from other destinations can be cumbersome. So, we offer on-time and 24X7 cabs to customers traveling to cities nearby Ludhiana. They can avail of our cabs from the airport itself with prior booking to avoid the struggles of standing in long queues.
                 </p>
 
-                <h4 className="text-2xl font-bold text-gray-800 mt-8 mb-4">
+                <h4 className="text-xl font-bold text-gray-800 mt-6 mb-3">
                   Taxi fare in Ludhiana
                 </h4>
                 <p>
@@ -208,40 +208,40 @@ const TaxiServices = () => {
             }
           </div>
 
-          <div className="flex justify-center mt-6">
+          <div className="flex justify-center mt-4 sm:mt-6">
             <button
               onClick={() => setExpandedContent(!expandedContent)}
-              className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-8 py-3 rounded-lg flex items-center gap-2 transition-all duration-300 shadow-lg">
+              className="bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 text-black font-semibold px-6 sm:px-8 py-2.5 sm:py-3 text-sm sm:text-base rounded-lg flex items-center gap-2 transition-all duration-300 shadow-lg touch-manipulation">
 
-              Read More {expandedContent ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+              Read More {expandedContent ? <ChevronUp className="w-4 h-4 sm:w-5 sm:h-5" /> : <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>
 
         {/* Popular Cab Packages */}
-        <div className="max-w-6xl mx-auto mb-16">
-          <h3 className="text-3xl font-bold text-center text-gray-800 mb-8">
+        <div className="max-w-6xl mx-auto mb-12 sm:mb-14 md:mb-16 px-4">
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-center text-gray-800 mb-6 sm:mb-8">
             Popular Cab Packages from Ludhiana
           </h3>
-          <p className="text-center text-gray-600 mb-8 text-lg">
+          <p className="text-center text-gray-600 mb-6 sm:mb-8 text-sm sm:text-base md:text-lg">
             Some of the popular packages we offer for our online cab services in Ludhiana are:
           </p>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
             {popularPackages?.map((pkg, index) =>
             <div
               key={index}
-              className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer">
+              className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer touch-manipulation">
 
-                <div className="h-48 overflow-hidden">
+                <div className="h-40 sm:h-44 md:h-48 overflow-hidden">
                   <img
                   src={pkg?.image}
                   alt={pkg?.alt}
                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-300" />
 
                 </div>
-                <div className="p-4">
-                  <h4 className="text-lg font-semibold text-gray-800 text-center">
+                <div className="p-3 sm:p-4">
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800 text-center">
                     {pkg?.destination}
                   </h4>
                 </div>
@@ -249,7 +249,7 @@ const TaxiServices = () => {
             )}
           </div>
           
-          <p className="text-center text-gray-700 mt-8 text-base">
+          <p className="text-center text-gray-700 mt-6 sm:mt-8 text-sm">
             So, now you can easily book our cabs with affordable packages to these destinations anytime. You can also choose Advait Tour and Travels for cab booking airport from Ludhiana to these most common outstation locations.
           </p>
         </div>
