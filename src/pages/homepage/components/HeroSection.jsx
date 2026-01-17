@@ -226,14 +226,14 @@ const HeroSection = () => {
   }, [selectedService]);
 
   return (
-    <section className="relative min-h-auto py-4 sm:py-6 md:py-8 lg:py-10 flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen sm:min-h-auto py-4 sm:py-6 md:py-8 lg:py-10 flex items-center justify-center overflow-hidden">
       {/* Background with gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-teal-600 via-teal-500 to-orange-500">
         <div className="absolute inset-0 bg-black/30"></div>
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-2.5 sm:px-4 py-4 sm:py-8 md:py-12">
+      <div className="relative z-10 container mx-auto px-2.5 sm:px-4 py-2 sm:py-6 md:py-8 lg:py-10">
         {/* Service Type Buttons */}
         <div className="max-w-7xl mx-auto mb-4 sm:mb-6 md:mb-8 px-2 sm:px-0">
           <div className="flex gap-2 justify-start sm:justify-center overflow-x-auto pb-2">
@@ -258,7 +258,7 @@ const HeroSection = () => {
           {/* ONE WAY, TOUR, TEMPO TRAVELLER, FORCE URBANIA - 4 fields */}
           {['ONE WAY', 'TOUR', 'TEMPO TRAVELLER', 'FORCE URBANIA'].includes(selectedService) && (
             <div className="bg-white/95 backdrop-blur-lg rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-6 shadow-lg border border-white/20">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 md:gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-3 md:gap-2 lg:gap-2">
                 {/* From City Card */}
                 <div className="relative" ref={fromDropdownRef}>
                   <label className="block text-xs sm:text-xs md:text-sm font-bold text-gray-600 mb-1.5">
@@ -384,16 +384,6 @@ const HeroSection = () => {
                     </div>
                   )}
                 </div>
-
-                {/* Search Button for desktop - 5th column */}
-                <div className="hidden lg:flex items-end">
-                  <Button
-                    onClick={handleSearch}
-                    className="w-full px-4 py-2.5 text-sm font-bold bg-yellow-400 hover:bg-yellow-500 text-gray-900 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95"
-                  >
-                    Search {selectedService}
-                  </Button>
-                </div>
               </div>
 
               {/* Search Button for mobile/tablet */}
@@ -405,13 +395,23 @@ const HeroSection = () => {
                   Search {selectedService} Trip
                 </Button>
               </div>
+
+              {/* Search Button for desktop - absolute positioned */}
+              <div className="hidden lg:block absolute right-4 bottom-4 md:right-6 md:bottom-6">
+                <Button
+                  onClick={handleSearch}
+                  className="px-8 md:px-12 py-3 md:py-4 text-sm md:text-base font-bold bg-yellow-400 hover:bg-yellow-500 text-gray-900 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95"
+                >
+                  Search {selectedService} Trip
+                </Button>
+              </div>
             </div>
           )}
 
           {/* LOCAL - 3 fields */}
           {selectedService === 'LOCAL' && (
             <div className="bg-white/95 backdrop-blur-lg rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-6 shadow-lg border border-white/20">
-              <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-3 md:gap-2 lg:gap-2">
                 {/* City Card */}
                 <div className="relative" ref={cityDropdownRef}>
                   <label className="block text-xs sm:text-xs md:text-sm font-bold text-gray-600 mb-1.5">
@@ -506,7 +506,7 @@ const HeroSection = () => {
                   )}
                 </div>
 
-                {/* Search Button for desktop - 4th column */}
+                {/* Search Button for desktop - grid integrated */}
                 <div className="hidden lg:flex items-end">
                   <Button
                     onClick={handleSearch}
@@ -532,7 +532,7 @@ const HeroSection = () => {
           {/* ROUND TRIP - 5 fields */}
           {selectedService === 'ROUND TRIP' && (
             <div className="bg-white/95 backdrop-blur-lg rounded-xl md:rounded-2xl p-3 sm:p-4 md:p-6 shadow-lg border border-white/20">
-              <div className="grid grid-cols-1 sm:grid-cols-5 lg:grid-cols-6 gap-3 sm:gap-4 md:gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-5 lg:grid-cols-5 gap-3 sm:gap-3 md:gap-2 lg:gap-2">
                 {/* From City Card */}
                 <div className="relative" ref={fromDropdownRef}>
                   <label className="block text-xs sm:text-xs md:text-sm font-bold text-gray-600 mb-1.5">
@@ -687,7 +687,7 @@ const HeroSection = () => {
                   )}
                 </div>
 
-                {/* Search Button for desktop - 6th column */}
+                {/* Search Button for desktop - grid integrated */}
                 <div className="hidden lg:flex items-end">
                   <Button
                     onClick={handleSearch}
