@@ -75,6 +75,15 @@ const DatePicker = ({ isOpen, onClose, onSelect, initialDate = '', minDate = '' 
       return;
     }
     setSelectedDate(dateObj?.date);
+    // Auto-close and select when a date is clicked
+    const year = dateObj?.date?.getFullYear();
+    const month = String(dateObj?.date?.getMonth() + 1)?.padStart(2, '0');
+    const day = String(dateObj?.date?.getDate())?.padStart(2, '0');
+    const formattedDate = `${year}-${month}-${day}`;
+    setTimeout(() => {
+      onSelect?.(formattedDate);
+      onClose?.();
+    }, 150);
   };
 
   const handleConfirm = () => {
@@ -197,8 +206,8 @@ const DatePicker = ({ isOpen, onClose, onSelect, initialDate = '', minDate = '' 
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex justify-end gap-4 p-4 bg-white border-t">
+        {/* Action Buttons - Hidden since date closes automatically */}
+        {/* <div className="flex justify-end gap-4 p-4 bg-white border-t">
           <button
             onClick={onClose}
             className="text-blue-500 font-semibold px-6 py-2 hover:bg-blue-50 rounded transition-colors"
@@ -211,7 +220,7 @@ const DatePicker = ({ isOpen, onClose, onSelect, initialDate = '', minDate = '' 
           >
             OK
           </button>
-        </div>
+        </div> */}
       </div>
     </div>
   );
