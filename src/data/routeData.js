@@ -17,7 +17,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 2800,
+      price: 4000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_109a9f6bf-1768379759524.png",
       imageAlt: 'White Maruti Dzire sedan car for Ludhiana to Delhi route'
     },
@@ -27,7 +27,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 3780,
+      price: 5400,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ef04795b-1768380108447.png",
       imageAlt: 'Maruti Brezza SUV for Ludhiana to Delhi route'
     },
@@ -37,7 +37,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 4,
-      price: 4130,
+      price: 5900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ee6c2ff0-1768328894687.png",
       imageAlt: 'Maruti Ertiga MPV for Ludhiana to Delhi route'
     },
@@ -47,7 +47,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 4760,
+      price: 6800,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_10b72f818-1768380109526.png",
       imageAlt: 'Kia Carens premium MPV for Ludhiana to Delhi route'
     },
@@ -57,7 +57,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 5390,
+      price: 7700,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b6b7d81f-1767299092512.png",
       imageAlt: 'Toyota Innova Crysta for Ludhiana to Delhi route'
     },
@@ -67,7 +67,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 5670,
+      price: 8100,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_179ca4a8c-1768360986311.png",
       imageAlt: 'Toyota Innova Crysta 7+1 seater for Ludhiana to Delhi route'
     },
@@ -77,7 +77,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 6650,
+      price: 9500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_18a023f32-1768360986331.png",
       imageAlt: 'Toyota Innova Hycross premium for Ludhiana to Delhi route'
     }],
@@ -116,7 +116,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 1540,
+      price: 2200,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_179ca4a8c-1768360986311.png",
       imageAlt: 'White Maruti Dzire sedan car for Ludhiana to Chandigarh route'
     },
@@ -126,7 +126,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 1820,
+      price: 2600,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_19d89faa6-1768370736021.png",
       imageAlt: 'Maruti Brezza SUV for Ludhiana to Chandigarh route'
     },
@@ -136,7 +136,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 4,
-      price: 2030,
+      price: 2900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1cecda4a3-1768145557954.png",
       imageAlt: 'Maruti Ertiga MPV for Ludhiana to Chandigarh route'
     },
@@ -146,7 +146,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 2310,
+      price: 3300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1505ca721-1768380111459.png",
       imageAlt: 'Kia Carens premium MPV for Ludhiana to Chandigarh route'
     },
@@ -156,7 +156,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 2590,
+      price: 3700,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'Toyota Innova Crysta for Ludhiana to Chandigarh route'
     },
@@ -166,7 +166,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 2800,
+      price: 4000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ce9df03d-1768360986196.png",
       imageAlt: 'Toyota Innova Crysta 7+1 seater for Ludhiana to Chandigarh route'
     },
@@ -214,7 +214,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 2100,
+      price: 3000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_179ca4a8c-1768360986311.png",
       imageAlt: 'White Maruti Dzire sedan car for Ludhiana to Amritsar route'
     },
@@ -224,7 +224,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 2520,
+      price: 3600,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_10cab8e06-1768370735456.png",
       imageAlt: 'Maruti Brezza SUV for Ludhiana to Amritsar route'
     },
@@ -234,7 +234,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 4,
-      price: 2730,
+      price: 3900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ef04795b-1768380108447.png",
       imageAlt: 'Maruti Ertiga MPV for Ludhiana to Amritsar route'
     },
@@ -244,7 +244,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 3150,
+      price: 4500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_118e78774-1768362506599.png",
       imageAlt: 'Kia Carens premium MPV for Ludhiana to Amritsar route'
     },
@@ -254,7 +254,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 3570,
+      price: 5100,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_156e9743f-1768362507117.png",
       imageAlt: 'Toyota Innova Crysta for Ludhiana to Amritsar route'
     },
@@ -264,7 +264,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 3780,
+      price: 5400,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ac5f6034-1767621357232.png",
       imageAlt: 'Toyota Innova Crysta 7+1 seater for Ludhiana to Amritsar route'
     },
@@ -274,7 +274,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 4410,
+      price: 6300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_18a023f32-1768360986331.png",
       imageAlt: 'Toyota Innova Hycross premium for Ludhiana to Amritsar route'
     }],
@@ -312,7 +312,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 2779,
+      price: 3970,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1be7fa069-1768328894291.png",
       imageAlt: 'White Maruti Dzire sedan car for Ludhiana to Shimla route'
     },
@@ -322,7 +322,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 3360,
+      price: 4800,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_128fe23b0-1768380108426.png",
       imageAlt: 'Maruti Brezza SUV for Ludhiana to Shimla route'
     },
@@ -332,7 +332,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 4,
-      price: 3710,
+      price: 5300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1f5d123de-1768362508924.png",
       imageAlt: 'Maruti Ertiga MPV for Ludhiana to Shimla route'
     },
@@ -342,7 +342,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 4270,
+      price: 6100,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ce9df03d-1768360986196.png",
       imageAlt: 'Kia Carens premium MPV for Ludhiana to Shimla route'
     },
@@ -352,7 +352,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 4830,
+      price: 6900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_156e9743f-1768362507117.png",
       imageAlt: 'Toyota Innova Crysta for Ludhiana to Shimla route'
     },
@@ -362,7 +362,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 5110,
+      price: 7300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_179ca4a8c-1768360986311.png",
       imageAlt: 'Toyota Innova Crysta 7+1 seater for Ludhiana to Shimla route'
     },
@@ -372,7 +372,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 5950,
+      price: 8500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'Toyota Innova Hycross premium for Ludhiana to Shimla route'
     }],
@@ -410,7 +410,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 3663,
+      price: 5233,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1be7fa069-1768328894291.png",
       imageAlt: 'White Maruti Dzire sedan car for Ludhiana to Manali route'
     },
@@ -420,7 +420,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 4410,
+      price: 6300,
       image: "https://images.unsplash.com/photo-1642345810417-eecf7dda339b",
       imageAlt: 'Maruti Brezza SUV for Ludhiana to Manali route'
     },
@@ -430,7 +430,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 4,
-      price: 4830,
+      price: 6900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1cecda4a3-1768145557954.png",
       imageAlt: 'Maruti Ertiga MPV for Ludhiana to Manali route'
     },
@@ -440,7 +440,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 5530,
+      price: 7900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_177893f29-1768377418212.png",
       imageAlt: 'Kia Carens premium MPV for Ludhiana to Manali route'
     },
@@ -450,7 +450,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 6230,
+      price: 8900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'Toyota Innova Crysta for Ludhiana to Manali route'
     },
@@ -460,7 +460,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 6580,
+      price: 9400,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_156e9743f-1768362507117.png",
       imageAlt: 'Toyota Innova Crysta 7+1 seater for Ludhiana to Manali route'
     },
@@ -470,7 +470,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 7700,
+      price: 11000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_16b725c90-1768360984929.png",
       imageAlt: 'Toyota Innova Hycross premium for Ludhiana to Manali route'
     }],
@@ -509,7 +509,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 2800,
+      price: 4000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1be7fa069-1768328894291.png",
       imageAlt: 'White Maruti Dzire sedan car for Delhi to Ludhiana route'
     },
@@ -519,7 +519,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 3780,
+      price: 5400,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_19d89faa6-1768370736021.png",
       imageAlt: 'Maruti Brezza SUV for Delhi to Ludhiana route'
     },
@@ -529,7 +529,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 4,
-      price: 4130,
+      price: 5900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1cecda4a3-1768145557954.png",
       imageAlt: 'Maruti Ertiga MPV for Delhi to Ludhiana route'
     },
@@ -539,7 +539,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 4760,
+      price: 6800,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_10b72f818-1768380109526.png",
       imageAlt: 'Kia Carens premium MPV for Delhi to Ludhiana route'
     },
@@ -549,7 +549,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 5390,
+      price: 7700,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_191a16012-1768368473200.png",
       imageAlt: 'Toyota Innova Crysta for Delhi to Ludhiana route'
     },
@@ -559,7 +559,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 5670,
+      price: 8100,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ac5f6034-1767621357232.png",
       imageAlt: 'Toyota Innova Crysta 7+1 seater for Delhi to Ludhiana route'
     },
@@ -569,7 +569,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 6650,
+      price: 9500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_18a023f32-1768360986331.png",
       imageAlt: 'Toyota Innova Hycross premium for Delhi to Ludhiana route'
     }],
@@ -735,7 +735,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 3710,
+      price: 5300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_10b72f818-1768380109526.png",
       imageAlt: 'Kia Carens premium MPV for Chandigarh to Haridwar route'
     },
@@ -755,7 +755,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 4410,
+      price: 6300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_17142d727-1768366661943.png",
       imageAlt: 'Toyota Innova Crysta 7+1 seater for Chandigarh to Haridwar route'
     },
@@ -901,7 +901,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 8750,
+      price: 12500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_156e9743f-1768362507117.png",
       imageAlt: 'White Maruti Dzire sedan car for Chandigarh to Char Dham route'
     },
@@ -911,7 +911,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 10500,
+      price: 15000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ee6c2ff0-1768328894687.png",
       imageAlt: 'Maruti Brezza SUV for Chandigarh to Char Dham route'
     },
@@ -1021,7 +1021,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 4,
-      price: 5530,
+      price: 7900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1be7fa069-1768328894291.png",
       imageAlt: 'Maruti Ertiga MPV for Chandigarh to Jaipur route'
     },
@@ -1231,7 +1231,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 3150,
+      price: 4500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_144916ecb-1768328894297.png",
       imageAlt: 'Innova Crysta for Chandigarh to Shimla route'
     }],
@@ -1306,7 +1306,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 3710,
+      price: 5300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ce9df03d-1768360986196.png",
       imageAlt: 'Kia Carens premium MPV for Delhi to Chandigarh route'
     },
@@ -1326,7 +1326,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 4410,
+      price: 6300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_18a023f32-1768360986331.png",
       imageAlt: 'Toyota Innova Crysta 7+1 seater for Delhi to Chandigarh route'
     },
@@ -1378,7 +1378,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 8750,
+      price: 12500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'White Maruti Dzire sedan car for Chandigarh to Amritsar route'
     },
@@ -1388,7 +1388,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 10500,
+      price: 15000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ee6c2ff0-1768328894687.png",
       imageAlt: 'Maruti Brezza SUV for Chandigarh to Amritsar route'
     },
@@ -1514,7 +1514,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 3710,
+      price: 5300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ce9df03d-1768360986196.png",
       imageAlt: 'Kia Carens for Chandigarh to Mussoorie route'
     },
@@ -1534,7 +1534,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 4760,
+      price: 6800,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_18a023f32-1768360986331.png",
       imageAlt: 'Innova Crysta 7+1 for Chandigarh to Mussoorie route'
     },
@@ -1614,7 +1614,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 3710,
+      price: 5300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ce9df03d-1768360986196.png",
       imageAlt: 'Kia Carens for Chandigarh to Himachal tour'
     },
@@ -1634,7 +1634,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 4410,
+      price: 6300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_18a023f32-1768360986331.png",
       imageAlt: 'Innova Crysta 7+1 for Chandigarh to Himachal tour'
     },
@@ -1704,7 +1704,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 4,
-      price: 5530,
+      price: 7900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_179ca4a8c-1768360986311.png",
       imageAlt: 'Maruti Ertiga for Chandigarh to Agra tour'
     },
@@ -1784,7 +1784,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 8750,
+      price: 12500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'Maruti Dzire for Chandigarh to Char Dham tour'
     },
@@ -1794,7 +1794,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 10500,
+      price: 15000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_179ca4a8c-1768360986311.png",
       imageAlt: 'Brezza for Chandigarh to Char Dham tour'
     },
@@ -2014,7 +2014,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 3150,
+      price: 4500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_144916ecb-1768328894297.png",
       imageAlt: 'Toyota Innova Crysta for Chandigarh to Shimla route'
     }],
@@ -2089,7 +2089,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 3710,
+      price: 5300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1a3a6ed08-1768371331213.png",
       imageAlt: 'Kia Carens premium MPV for Delhi to Chandigarh route'
     },
@@ -2109,7 +2109,7 @@ const routeData = {
       type: 'Car Type',
       seats: 7,
       luggage: 6,
-      price: 4410,
+      price: 6300,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_18a023f32-1768360986331.png",
       imageAlt: 'Toyota Innova Crysta 7+1 seater for Delhi to Chandigarh route'
     },
@@ -2161,7 +2161,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 8750,
+      price: 12500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1bc20140d-1768380108457.png",
       imageAlt: 'White Maruti Dzire sedan car for Chandigarh to Amritsar route'
     },
@@ -2171,7 +2171,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 10500,
+      price: 15000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ee6c2ff0-1768328894687.png",
       imageAlt: 'Maruti Brezza SUV for Chandigarh to Amritsar route'
     },
@@ -2297,7 +2297,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 3150,
+      price: 4500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_144916ecb-1768328894297.png",
       imageAlt: 'Toyota Innova Crysta for Chandigarh to Shimla route'
     }],
@@ -2537,7 +2537,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 3,
-      price: 3150,
+      price: 4500,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ac5f6034-1767621357232.png",
       imageAlt: 'White Maruti Dzire sedan car for Chandigarh to Manali route'
     },
@@ -2547,7 +2547,7 @@ const routeData = {
       type: 'Car Type',
       seats: 4,
       luggage: 4,
-      price: 4130,
+      price: 5900,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_19d89faa6-1768370736021.png",
       imageAlt: 'Maruti Brezza SUV for Chandigarh to Manali route'
     },
@@ -2634,7 +2634,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 5,
-      price: 3360,
+      price: 4800,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1a3a6ed08-1768371331213.png",
       imageAlt: 'Kia Carens premium MPV for Chandigarh to Delhi route'
     },
@@ -2644,7 +2644,7 @@ const routeData = {
       type: 'Car Type',
       seats: 6,
       luggage: 6,
-      price: 3780,
+      price: 5400,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_152c5a234-1768362508795.png",
       imageAlt: 'Toyota Innova Crysta for Chandigarh to Delhi route'
     },
@@ -2766,7 +2766,7 @@ const routeData = {
       type: 'Vehicle Type',
       seats: 16,
       luggage: 16,
-      price: 10500,
+      price: 15000,
       image: "https://img.rocket.new/generatedImages/rocket_gen_img_1d461a4d4-1768082329835.png",
       imageAlt: 'Force Urbania 16 seater for Chandigarh to Shimla'
     }],
