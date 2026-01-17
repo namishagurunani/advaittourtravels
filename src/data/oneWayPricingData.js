@@ -5,39 +5,39 @@ import { calculateOneWayFare } from '../utils/pricingCalculator';
 
 // Vehicle rates per kilometer (updated 2026 rates)
 const vehicleRatesPerKm = {
-  marutiDzire: 50,
-  brezza: 50,
-  marutiErtiga: 60,
-  kiaCarens: 60,
-  innovaCrysta: 70,
-  innovaCrysta7Plus1: 75,
-  innovaHycross: 70,
-  tempoTraveller12: 72,
-  tempoTraveller17: 77,
-  tempoTraveller25: 98,
-  urbania12: 70,
-  urbania16: 85
+  marutiDzire: 35,
+  brezza: 35,
+  marutiErtiga: 42,
+  kiaCarens: 42,
+  innovaCrysta: 49,
+  innovaCrysta7Plus1: 52,
+  innovaHycross: 49,
+  tempoTraveller12: 50,
+  tempoTraveller17: 54,
+  tempoTraveller25: 68,
+  urbania12: 49,
+  urbania16: 59
 };
 
 // Special fixed pricing for specific routes
 const specialRoutePricing = {
   'anandpur-sahib-faridabad': {
-    marutiDzire: 5500,
-    brezza: 6600,
-    marutiErtiga: 7200,
-    kiaCarens: 8300,
-    innovaCrysta: 9400,
-    innovaCrysta7Plus1: 9900,
-    innovaHycross: 11600
+    marutiDzire: 3850,
+    brezza: 4620,
+    marutiErtiga: 5040,
+    kiaCarens: 5810,
+    innovaCrysta: 6580,
+    innovaCrysta7Plus1: 6930,
+    innovaHycross: 8120
   },
   'faridabad-anandpur-sahib': {
-    marutiDzire: 5500,
-    brezza: 6600,
-    marutiErtiga: 7200,
-    kiaCarens: 8300,
-    innovaCrysta: 9400,
-    innovaCrysta7Plus1: 9900,
-    innovaHycross: 11600
+    marutiDzire: 3850,
+    brezza: 4620,
+    marutiErtiga: 5040,
+    kiaCarens: 5810,
+    innovaCrysta: 6580,
+    innovaCrysta7Plus1: 6930,
+    innovaHycross: 8120
   }
 };
 

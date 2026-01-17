@@ -3,20 +3,20 @@
 
 // 2026 Vehicle rates per kilometer (updated market rates)
 export const VEHICLE_RATES_2026 = {
-  marutiDzire: 16,
-  toyotaEtios: 17,
-  brezza: 18,
-  marutiErtiga: 20,
-  kiaCarens: 21,
-  innovaCrysta: 24,
-  innovaCrysta7Plus1: 26,
-  innovaHycross: 26,
-  tempoTraveller12: 28,
-  tempoTraveller17: 33,
-  tempoTraveller25: 42,
-  urbania12: 30,
-  urbania16: 38,
-  forceUrbania: 38
+  marutiDzire: 11,
+  toyotaEtios: 12,
+  brezza: 13,
+  marutiErtiga: 14,
+  kiaCarens: 15,
+  innovaCrysta: 17,
+  innovaCrysta7Plus1: 18,
+  innovaHycross: 18,
+  tempoTraveller12: 19,
+  tempoTraveller17: 23,
+  tempoTraveller25: 30,
+  urbania12: 21,
+  urbania16: 27,
+  forceUrbania: 27
 };
 
 // Vehicle display names
