@@ -70,7 +70,7 @@ const SearchResults = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 pt-16 pb-8">
         {/* Route Header */}
         <div className="bg-gradient-to-r from-teal-600 to-orange-500 rounded-xl p-6 mb-8 text-white">
           <div className="flex items-center justify-between flex-wrap gap-4">

@@ -50,13 +50,13 @@ const HeroSection = () => {
     });
   };
 
-  const filteredFromCities = getCitiesForSearch()?.filter(city =>
+  const filteredFromCities = fromSearchTerm?.trim() ? getCitiesForSearch()?.filter(city =>
     city?.toLowerCase()?.includes(fromSearchTerm?.toLowerCase())
-  );
+  ) : [];
 
-  const filteredToCities = getCitiesForSearch()?.filter(city =>
+  const filteredToCities = toSearchTerm?.trim() ? getCitiesForSearch()?.filter(city =>
     city?.toLowerCase()?.includes(toSearchTerm?.toLowerCase())
-  );
+  ) : [];
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -93,12 +93,22 @@ const HeroSection = () => {
                 <Icon name="MapPin" className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-teal-600" size={18} />
                 <input
                   type="text"
-                  value={fromSearchTerm || formData?.from}
+                  value={fromSearchTerm}
                   onChange={(e) => {
-                    setFromSearchTerm(e?.target?.value);
-                    setShowFromDropdown(true);
+                    const value = e?.target?.value;
+                    setFromSearchTerm(value);
+                    if (value?.trim()) {
+                      setShowFromDropdown(true);
+                    } else {
+                      setShowFromDropdown(false);
+                      setFormData(prev => ({ ...prev, from: '' }));
+                    }
                   }}
-                  onFocus={() => setShowFromDropdown(true)}
+                  onFocus={() => {
+                    if (fromSearchTerm?.trim()) {
+                      setShowFromDropdown(true);
+                    }
+                  }}
                   placeholder="Select pickup city"
                   className="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent touch-manipulation"
                 />
@@ -131,12 +141,22 @@ const HeroSection = () => {
                 <Icon name="MapPin" className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-orange-600" size={18} />
                 <input
                   type="text"
-                  value={toSearchTerm || formData?.to}
+                  value={toSearchTerm}
                   onChange={(e) => {
-                    setToSearchTerm(e?.target?.value);
-                    setShowToDropdown(true);
+                    const value = e?.target?.value;
+                    setToSearchTerm(value);
+                    if (value?.trim()) {
+                      setShowToDropdown(true);
+                    } else {
+                      setShowToDropdown(false);
+                      setFormData(prev => ({ ...prev, to: '' }));
+                    }
                   }}
-                  onFocus={() => setShowToDropdown(true)}
+                  onFocus={() => {
+                    if (toSearchTerm?.trim()) {
+                      setShowToDropdown(true);
+                    }
+                  }}
                   placeholder="Select destination city"
                   className="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent touch-manipulation"
                 />
