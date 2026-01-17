@@ -1,0 +1,29 @@
+{
+  "short_name": "Advait Tours",
+  "name": "Advait Tour and Travels - Best Taxi Service",
+  "description": "Book premium taxi services in Ludhiana. Ludhiana to Delhi taxi, Delhi to Ludhiana cab, Chandigarh to Haridwar one way. 24/7 cab booking service.",
+  "icons": [
+    {
+      "src": "/assets/images/WhatsApp_Image_2026-01-08_at_12.01.09_AM_1_-1768328157523.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/images/image-1768073645428.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1e40af",
+  "background_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["travel", "transportation", "business"],
+  "prefer_related_applications": false
+}
